@@ -1,0 +1,39 @@
+export type PlaceType = 'hike' | 'beach' | 'park' | 'sight' | 'falls';
+export const PLACE_TYPES: PlaceType[] = ['hike', 'beach', 'park', 'sight', 'falls'];
+
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
+/** Compact place from index.geojson - enough for the map and the draw. */
+export type PlaceLite = {
+  id: string;
+  name: string; // original English / te reo name, never translated
+  type: PlaceType;
+  lat: number;
+  lng: number;
+  region: string;
+  durationMin?: number;
+};
+
+/** Full place from public/places/<region>.geojson. */
+export type Place = PlaceLite & {
+  island: 'N' | 'S';
+  difficulty?: Difficulty;
+  summary?: string;
+  source: 'doc' | 'osm' | 'council';
+  sourceUrl?: string;
+};
+
+export type UserStatus = 'want' | 'visited' | 'skip';
+
+export type UserPlace = {
+  placeId: string;
+  status: UserStatus;
+  rating?: 1 | 2 | 3 | 4 | 5;
+  visitedOn?: string; // YYYY-MM-DD
+  note?: string;
+  updatedAt: string; // ISO, used for last-write-wins merge when syncing
+};
+
+export type DrawLog = { placeId: string; drawnAt: string };
+
+export type RegionInfo = { name: string; island: 'N' | 'S' };
