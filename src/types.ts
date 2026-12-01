@@ -19,6 +19,8 @@ export type Place = PlaceLite & {
   island: 'N' | 'S';
   difficulty?: Difficulty;
   summary?: string;
+  /** Sights inside this park, folded in by the data script. */
+  highlights?: string[];
   source: 'doc' | 'osm' | 'council';
   sourceUrl?: string;
 };

@@ -56,6 +56,11 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
           </span>
         </div>
         {detail?.summary && <p className="summary">{detail.summary}</p>}
+        {detail?.highlights?.length ? (
+          <p className="highlights">
+            <b>{t('deck.highlights')}</b> {detail.highlights.join(' · ')}
+          </p>
+        ) : null}
         <div className="card-links">
           {up?.status === 'visited' ? (
             <button type="button" className="link-btn visited" onClick={onCheckIn}>

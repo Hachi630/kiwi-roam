@@ -16,6 +16,7 @@
   "distance": { "km": "约 {{count}} km" },
   "deck": {
     "drawn": "抽中啦!",
+    "highlights": "园内看点:",
     "ready": "准备好了吗?",
     "readyHint": "点「抽一个」或按 ↑,Kiwi 帮你挑个没去过的地方。",
     "drawOne": "抽一个!",

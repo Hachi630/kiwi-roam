@@ -32,6 +32,7 @@ from pathlib import Path
 
 import requests
 from pyproj import Transformer
+from shapely import STRtree
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, shape
 from shapely.ops import linemerge, polygonize, transform, unary_union
 
@@ -74,6 +75,10 @@ DEFAULT_REGIONS = ["auckland", "canterbury"]
 MIN_PARK_AREA_M2 = 50_000  # 5 ha; smaller parks are mostly neighbourhood reserves
 PARK_TILE_DEG = 1.0  # park queries are split into tiles of at most this size
 MERGE_DISTANCE_M = 500
+# Sights inside a park up to this size are folded into the park (Auckland
+# Domain's Wintergardens are part of the Domain). Bigger parks, like regional
+# parks, are too large to treat as one outing, so their sights stay separate.
+MAX_HOST_PARK_M2 = 3_000_000  # 300 ha
 
 to_nztm = Transformer.from_crs("EPSG:4326", "EPSG:2193", always_xy=True).transform
 
@@ -322,7 +327,7 @@ out tags geom;"""
 
     out: dict[str, dict] = {}
 
-    def add(el, ptype, lat, lng):
+    def add(el, ptype, lat, lng, poly=None, area=None):
         pid = f"osm-{el['type']}-{el['id']}"
         tags = el.get("tags", {})
         out[pid] = {
@@ -334,6 +339,9 @@ out tags geom;"""
             "summary": (tags.get("description") or "").strip() or None,
             "source": "osm",
             "sourceUrl": f"https://www.openstreetmap.org/{el['type']}/{el['id']}",
+            # build-time only, stripped by clean()
+            "_poly": poly,
+            "_area": area,
         }
 
     for el in points:
@@ -355,7 +363,8 @@ out tags geom;"""
             continue
         if not poly.is_valid:
             poly = poly.buffer(0)
-        if transform(to_nztm, poly).area < MIN_PARK_AREA_M2:
+        area = transform(to_nztm, poly).area
+        if area < MIN_PARK_AREA_M2:
             small += 1
             continue
         c = poly.centroid
@@ -363,7 +372,7 @@ out tags geom;"""
             c = poly.representative_point()
         # a park tagged as beach/waterfall keeps the more specific type
         ptype = classify(el.get("tags", {})) or "park"
-        add(el, ptype, c.y, c.x)
+        add(el, ptype, c.y, c.x, poly, area)
     log(f"  {slug}: dropped {small} parks under {MIN_PARK_AREA_M2 // 10_000} ha")
     return list(out.values())
 
@@ -388,8 +397,36 @@ def dedupe(places: list[dict]) -> list[dict]:
     return kept
 
 
+def fold_into_parks(places: list[dict]) -> tuple[list[dict], int]:
+    """Drop OSM sights that sit inside a park (up to MAX_HOST_PARK_M2) and list
+    them as that park's highlights instead. The smallest containing park wins."""
+    hosts = [
+        p for p in places
+        if p["type"] == "park" and p.get("_poly") is not None and p["_area"] <= MAX_HOST_PARK_M2
+    ]
+    tree = STRtree([p["_poly"] for p in hosts])
+    kept: list[dict] = []
+    folded = 0
+    for p in places:
+        if p["type"] == "sight" and p["source"] == "osm":
+            pt = Point(p["lng"], p["lat"])
+            inside = [hosts[i] for i in tree.query(pt, predicate="within")]
+            if inside:
+                host = min(inside, key=lambda h: h["_area"])
+                names = host.setdefault("highlights", [])
+                if p["name"] not in names and norm_name(p["name"]) != norm_name(host["name"]):
+                    names.append(p["name"])
+                folded += 1
+                continue
+        kept.append(p)
+    for h in hosts:
+        if "highlights" in h:
+            h["highlights"].sort()
+    return kept, folded
+
+
 def clean(p: dict) -> dict:
-    p = {k: v for k, v in p.items() if v is not None}
+    p = {k: v for k, v in p.items() if v is not None and not k.startswith("_")}
     p["lat"] = round(p["lat"], 5)
     p["lng"] = round(p["lng"], 5)
     return p
@@ -427,6 +464,8 @@ def main() -> None:
         osm_in = osm_places(slug, poly.bounds, args.refresh)
         osm_in = [p for p in osm_in if poly.contains(Point(p["lng"], p["lat"]))]
         merged = dedupe(doc_in + osm_in)
+        merged, folded = fold_into_parks(merged)
+        log(f"  {slug}: folded {folded} sights into their parks")
         merged = [clean({**p, "region": slug, "island": island}) for p in merged]
         merged.sort(key=lambda p: p["id"])
 

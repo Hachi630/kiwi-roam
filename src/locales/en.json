@@ -17,6 +17,7 @@
   "distance": { "km": "~{{count}} km" },
   "deck": {
     "drawn": "Picked!",
+    "highlights": "Inside:",
     "ready": "Ready to roam?",
     "readyHint": "Tap \"Draw one\" or press ↑ and Kiwi will pick somewhere new.",
     "drawOne": "Draw one!",
