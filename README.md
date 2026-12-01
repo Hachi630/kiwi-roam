@@ -22,17 +22,20 @@ scripts/.venv/Scripts/python scripts/build_places.py --regions auckland canterbu
 
 Downloads are cached in `scripts/cache/` (git-ignored); `--refresh` re-downloads. Output goes to `public/places/`.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-Connect the GitHub repo in the Cloudflare dashboard (Workers & Pages -> Create -> Pages -> Connect to Git):
+The site is served as Workers static assets (`wrangler.jsonc` points at `dist`).
+In the Cloudflare dashboard: Compute -> Workers & Pages -> Create -> Import a repository:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | None (or Vite) |
+| Project name | `kiwi-roam` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variable | `VITE_LINZ_KEY` (optional) |
+| Deploy command | `npx wrangler deploy` |
+| Build variable (Advanced settings) | `VITE_LINZ_KEY` (optional) |
 
+`VITE_LINZ_KEY` is read by Vite at build time, so it must be a build variable,
+not a runtime variable or secret. Changing it needs a redeploy.
 Node version comes from `.node-version`. Cache headers are in `public/_headers`.
 
 ## Attribution

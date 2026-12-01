@@ -1,0 +1,8 @@
+// Cloudflare Workers static assets: serve the Vite build output.
+{
+  "name": "kiwi-roam",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
