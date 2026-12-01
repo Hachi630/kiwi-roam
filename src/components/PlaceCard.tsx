@@ -1,0 +1,90 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { haversineKm } from '../lib/draw';
+import { formatDuration, formatKm } from '../lib/format';
+import { loadPlace } from '../lib/places';
+import { useApp } from '../state/AppState';
+import { typeChips } from '../theme/tokens';
+import type { Place, PlaceLite } from '../types';
+import { CardArt } from './icons';
+
+type Props = {
+  place: PlaceLite;
+  sticker?: boolean;
+  compact?: boolean;
+  onCheckIn: () => void;
+};
+
+export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
+  const { t } = useTranslation();
+  const { index, origin, user, setStatus, say } = useApp();
+  const [detail, setDetail] = useState<Place | undefined>();
+  const up = user.get(place.id);
+
+  useEffect(() => {
+    let alive = true;
+    setDetail(undefined);
+    loadPlace(place)
+      .then((d) => alive && setDetail(d))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [place]);
+
+  const chip = typeChips[place.type];
+  const regionName = index?.regions[place.region]?.name ?? place.region;
+  const km = origin ? formatKm(haversineKm(origin, place)) : null;
+
+  return (
+    <article className={compact ? 'place-card compact' : 'place-card'}>
+      {!compact && <CardArt type={place.type} />}
+      {sticker && <div className="sticker">{t('deck.drawn')}</div>}
+      <div className="place-body">
+        <h2 className="place-name">{place.name}</h2>
+        <div className="chips">
+          <span className="chip" style={{ background: chip.bg, color: chip.fg }}>
+            {t(`types.${place.type}`)}
+          </span>
+          {place.durationMin != null && (
+            <span className="chip chip-time">{formatDuration(t, place.durationMin)}</span>
+          )}
+          {detail?.difficulty && <span className="chip chip-diff">{t(`difficulty.${detail.difficulty}`)}</span>}
+          <span className="chip chip-region">
+            {regionName}
+            {km != null && ` · ${t('distance.km', { count: km })}`}
+          </span>
+        </div>
+        {detail?.summary && <p className="summary">{detail.summary}</p>}
+        <div className="card-links">
+          {up?.status === 'visited' ? (
+            <button type="button" className="link-btn visited" onClick={onCheckIn}>
+              {'★'.repeat(up.rating ?? 0)} {t('deck.visitedOn', { date: up.visitedOn ?? '' })}
+            </button>
+          ) : (
+            <button type="button" className="link-btn" onClick={onCheckIn}>
+              {t('deck.checkIn')}
+            </button>
+          )}
+          {detail?.sourceUrl && (
+            <a href={detail.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-btn">
+              {detail.source === 'doc' ? t('deck.details') : t('deck.osm')}
+            </a>
+          )}
+          {up?.status !== 'skip' && up?.status !== 'visited' && (
+            <button
+              type="button"
+              className="link-btn subtle"
+              onClick={() => {
+                void setStatus(place, 'skip');
+                say({ key: 'kiwi.never', params: { name: place.name } });
+              }}
+            >
+              {t('deck.never')}
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

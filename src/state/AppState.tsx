@@ -1,0 +1,215 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { addDraw, deleteUserPlace, loadRecentDraws, loadUserPlaces, putUserPlace } from '../lib/db';
+import { candidates, draw, type DrawFilters, type LatLng, type RelaxHint } from '../lib/draw';
+import { loadIndex, type PlaceIndex } from '../lib/places';
+import type { DrawLog, PlaceLite, UserPlace, UserStatus } from '../types';
+
+export const DRAW_ANIM_MS = 600;
+
+export type Origin = LatLng & { label: string; kind: 'gps' | 'city' };
+
+export type KiwiMsg = { key: string; params?: Record<string, string | number> };
+
+export type DurationKey = 'short' | 'half' | 'day' | 'multi';
+
+export type FilterState = Omit<DrawFilters, 'duration'> & { duration?: DurationKey };
+
+export const DEFAULT_FILTERS: FilterState = {
+  types: [],
+  regions: [],
+  onlyUnvisited: true,
+  nearFirst: false,
+};
+
+const FILTER_KEY = 'kiwi-roam.filters';
+const ORIGIN_KEY = 'kiwi-roam.origin';
+
+function readJSON<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function writeJSON(key: string, v: unknown) {
+  try {
+    if (v === undefined) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    /* storage blocked */
+  }
+}
+
+export type CheckIn = { visitedOn: string; rating?: UserPlace['rating']; note?: string };
+
+type Ctx = {
+  index: PlaceIndex | null;
+  loadError: boolean;
+  user: Map<string, UserPlace>;
+  filters: FilterState;
+  setFilters: (f: FilterState) => void;
+  origin?: Origin;
+  setOrigin: (o?: Origin) => void;
+  matchCount: number;
+  current: PlaceLite | null;
+  /** Bumped on each reveal so the map can fly even to the same place. */
+  revealId: number;
+  drawing: boolean;
+  shuffle: PlaceLite[];
+  kiwi: KiwiMsg;
+  say: (m: KiwiMsg) => void;
+  drawNext: () => void;
+  select: (p: PlaceLite | null) => void;
+  setStatus: (p: PlaceLite, status: UserStatus | null) => Promise<void>;
+  checkIn: (p: PlaceLite, c: CheckIn) => Promise<void>;
+  removeCheckIn: (p: PlaceLite) => Promise<void>;
+};
+
+const AppCtx = createContext<Ctx | null>(null);
+
+export function useApp() {
+  const c = useContext(AppCtx);
+  if (!c) throw new Error('useApp outside provider');
+  return c;
+}
+
+export function toDrawFilters(f: FilterState): DrawFilters {
+  const buckets = { short: [0, 60], half: [60, 240], day: [240, 1440], multi: [1440, Infinity] } as const;
+  const { duration, ...rest } = f;
+  return duration ? { ...rest, duration: { min: buckets[duration][0], max: buckets[duration][1] } } : rest;
+}
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [index, setIndex] = useState<PlaceIndex | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [user, setUser] = useState<Map<string, UserPlace>>(new Map());
+  const [draws, setDraws] = useState<DrawLog[]>([]);
+  const [filters, setFiltersState] = useState<FilterState>(() => readJSON(FILTER_KEY, DEFAULT_FILTERS));
+  const [origin, setOriginState] = useState<Origin | undefined>(() => {
+    const o = readJSON<Origin | null>(ORIGIN_KEY, null);
+    return o && o.kind === 'city' ? o : undefined; // GPS fixes go stale, re-ask
+  });
+  const [current, setCurrent] = useState<PlaceLite | null>(null);
+  const [revealId, setRevealId] = useState(0);
+  const [drawing, setDrawing] = useState(false);
+  const [shuffle, setShuffle] = useState<PlaceLite[]>([]);
+  const [kiwi, say] = useState<KiwiMsg>({ key: 'kiwi.hello' });
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    loadIndex()
+      .then(setIndex)
+      .catch(() => setLoadError(true));
+    loadUserPlaces().then((all) => setUser(new Map(all.map((u) => [u.placeId, u]))));
+    loadRecentDraws().then(setDraws);
+    return () => window.clearTimeout(timer.current);
+  }, []);
+
+  const setFilters = useCallback((f: FilterState) => {
+    setFiltersState(f);
+    writeJSON(FILTER_KEY, f);
+  }, []);
+
+  const setOrigin = useCallback((o?: Origin) => {
+    setOriginState(o);
+    writeJSON(ORIGIN_KEY, o?.kind === 'city' ? o : undefined);
+  }, []);
+
+  const drawCtx = useMemo(
+    () => ({ places: index?.places ?? [], user, recentDraws: draws, origin }),
+    [index, user, draws, origin],
+  );
+
+  const matchCount = useMemo(() => candidates(toDrawFilters(filters), drawCtx).length, [filters, drawCtx]);
+
+  const drawNext = useCallback(() => {
+    if (!index || drawing) return;
+    const f = toDrawFilters(filters);
+    const result = draw(f, drawCtx);
+    if (!result.ok) {
+      setCurrent(null);
+      say({ key: `kiwi.relax_${result.relax ?? 'none'}` satisfies `kiwi.relax_${RelaxHint | 'none'}` });
+      return;
+    }
+    const pool = candidates(f, drawCtx);
+    setShuffle(Array.from({ length: 8 }, () => pool[Math.floor(Math.random() * pool.length)]));
+    setDrawing(true);
+    say({ key: 'kiwi.thinking' });
+    const log = { placeId: result.place.id, drawnAt: new Date().toISOString() };
+    void addDraw(log);
+    setDraws((d) => [...d, log]);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setDrawing(false);
+      setCurrent(result.place);
+      setRevealId((n) => n + 1);
+      say({ key: `kiwi.suggest_${result.place.type}`, params: { name: result.place.name } });
+    }, DRAW_ANIM_MS);
+  }, [index, drawing, filters, drawCtx]);
+
+  const select = useCallback((p: PlaceLite | null) => {
+    setCurrent(p);
+    if (p) setRevealId((n) => n + 1);
+  }, []);
+
+  const save = useCallback(async (up: UserPlace) => {
+    setUser((m) => new Map(m).set(up.placeId, up));
+    await putUserPlace(up);
+  }, []);
+
+  const setStatus = useCallback(
+    async (p: PlaceLite, status: UserStatus | null) => {
+      if (status === null) {
+        setUser((m) => {
+          const n = new Map(m);
+          n.delete(p.id);
+          return n;
+        });
+        await deleteUserPlace(p.id);
+        return;
+      }
+      const prev = user.get(p.id);
+      // keep check-in details if someone marks a visited place as want again
+      await save({ ...prev, placeId: p.id, status, updatedAt: new Date().toISOString() });
+    },
+    [user, save],
+  );
+
+  const checkIn = useCallback(
+    async (p: PlaceLite, c: CheckIn) => {
+      await save({ placeId: p.id, status: 'visited', ...c, updatedAt: new Date().toISOString() });
+    },
+    [save],
+  );
+
+  const removeCheckIn = useCallback(
+    async (p: PlaceLite) => {
+      await setStatus(p, null);
+    },
+    [setStatus],
+  );
+
+  const value: Ctx = {
+    index,
+    loadError,
+    user,
+    filters,
+    setFilters,
+    origin,
+    setOrigin,
+    matchCount,
+    current,
+    revealId,
+    drawing,
+    shuffle,
+    kiwi,
+    say,
+    drawNext,
+    select,
+    setStatus,
+    checkIn,
+    removeCheckIn,
+  };
+  return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+}
