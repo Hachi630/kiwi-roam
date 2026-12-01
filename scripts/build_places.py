@@ -71,7 +71,7 @@ REGIONS: dict[str, tuple[str, int, str]] = {
 }
 DEFAULT_REGIONS = ["auckland", "canterbury"]
 
-MIN_PARK_AREA_M2 = 10_000  # ~1 ha
+MIN_PARK_AREA_M2 = 50_000  # 5 ha; smaller parks are mostly neighbourhood reserves
 PARK_TILE_DEG = 1.0  # park queries are split into tiles of at most this size
 MERGE_DISTANCE_M = 500
 
@@ -304,7 +304,7 @@ out tags center;"""
 out tags geom;"""
 
     points = cached_json(f"osm-points-{slug}.json", fetch_points, refresh)["elements"]
-    # Parks need full geometry (for the 1 ha cut). An area filter plus geometry
+    # Parks need full geometry (for the area cut). An area filter plus geometry
     # times out on big regions, so fetch in small bbox tiles, each cached.
     parks: list[dict] = []
     seen: set[tuple[str, int]] = set()
@@ -364,7 +364,7 @@ out tags geom;"""
         # a park tagged as beach/waterfall keeps the more specific type
         ptype = classify(el.get("tags", {})) or "park"
         add(el, ptype, c.y, c.x)
-    log(f"  {slug}: dropped {small} parks under 1 ha")
+    log(f"  {slug}: dropped {small} parks under {MIN_PARK_AREA_M2 // 10_000} ha")
     return list(out.values())
 
 

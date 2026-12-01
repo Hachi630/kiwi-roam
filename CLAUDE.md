@@ -50,7 +50,7 @@
 **清洗步骤**
 1. DOC 数据是 NZTM（EPSG:2193），统一转成 WGS84
 2. 步道取起点，海滩和公园取中心点
-3. 去掉没有名字的；公园面积小于约 1 公顷的去掉
+3. 去掉没有名字的；公园面积小于 5 公顷的去掉
 4. 同名且距离小于 500 米的合并，优先保留 DOC 版本
 5. 按大区边界补上 `region` 和 `island`（N / S）
 6. 输出：`public/places/<region>.geojson`，外加 `public/places/index.geojson`（全国概要，首屏聚合用）
