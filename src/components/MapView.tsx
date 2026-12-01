@@ -26,6 +26,7 @@ export function MapView({ active }: Props) {
   const mapRef = useRef<MLMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
   const [basemap, setBasemap] = useState<BasemapId>('cozy');
+  const basemapRef = useRef<BasemapId>('cozy');
   const [styleTick, setStyleTick] = useState(0);
   const selectRef = useRef(select);
   selectRef.current = select;
@@ -95,11 +96,12 @@ export function MapView({ active }: Props) {
     };
   }, []);
 
-  // (re)install our layers after every style load
+  // (re)install our layers after every style load. Runs on styleTick only:
+  // the new style is not loaded yet when the basemap state changes.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || styleTick === 0) return;
-    if (basemap === 'cozy') applyCozyColors(map);
+    if (basemapRef.current === 'cozy') applyCozyColors(map);
     addPlaceImages(map);
     if (!map.getSource(SRC)) {
       map.addSource(SRC, {
@@ -146,7 +148,7 @@ export function MapView({ active }: Props) {
         },
       });
     }
-  }, [styleTick, basemap]);
+  }, [styleTick]);
 
   // keep marker states in sync with user data
   useEffect(() => {
@@ -188,6 +190,7 @@ export function MapView({ active }: Props) {
   const switchBasemap = (id: BasemapId) => {
     if (id === basemap || !mapRef.current) return;
     setBasemap(id);
+    basemapRef.current = id;
     mapRef.current.setStyle(basemapStyle(id), { diff: false });
   };
 
