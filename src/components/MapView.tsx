@@ -92,7 +92,16 @@ export function MapView({ active }: Props) {
         [195, -28],
       ],
     });
-    map.addControl(new AttributionControl({ customAttribution: ATTRIBUTION, compact: false }), 'bottom-left');
+    const narrow = window.matchMedia('(max-width: 899px)').matches;
+    map.addControl(new AttributionControl({ customAttribution: ATTRIBUTION, compact: narrow }), narrow ? 'bottom-right' : 'bottom-left');
+    if (narrow) {
+      // start collapsed on phones; the (i) button still opens it
+      map.once('load', () => {
+        const el = box.current?.querySelector('.maplibregl-ctrl-attrib');
+        el?.classList.remove('maplibregl-compact-show');
+        el?.removeAttribute('open');
+      });
+    }
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     mapRef.current = map;
     if (import.meta.env.DEV) (window as unknown as { __map: MLMap }).__map = map;
