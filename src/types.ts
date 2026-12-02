@@ -27,6 +27,8 @@ export type Place = PlaceLite & {
   wildlife?: string[];
   /** A real photo (DOC or Wikimedia Commons), with its credit. */
   photo?: PlacePhoto;
+  /** First sentences of the English Wikipedia article, when there is one. */
+  wiki?: { text: string; url: string };
   source: 'doc' | 'osm' | 'council';
   sourceUrl?: string;
 };

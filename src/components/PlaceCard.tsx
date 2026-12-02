@@ -57,7 +57,18 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
             {km != null && ` · ${t('distance.km', { count: km })}`}
           </span>
         </div>
-        {detail?.summary && <p className="summary">{detail.summary}</p>}
+        {detail?.summary ? (
+          <p className="summary">{detail.summary}</p>
+        ) : detail?.wiki ? (
+          <div className="wiki">
+            <p className="summary" lang="en">
+              {detail.wiki.text}
+            </p>
+            <a className="wiki-src" href={detail.wiki.url} target="_blank" rel="noopener noreferrer">
+              {t('deck.wikipedia')} ↗
+            </a>
+          </div>
+        ) : null}
         {detail?.highlights?.length ? (
           <p className="highlights">
             <b>{t('deck.highlights')}</b> {detail.highlights.join(' · ')}

@@ -58,6 +58,12 @@ GENERIC = set(
 def log(msg: str) -> None:
     print(msg, flush=True)
 
+# photos of other things that share a place's name
+OTHER_THINGS = re.compile(
+    r"\b(cemetery|grave|school|church|station|hospital|house|street|road|bridge|motorway|maps?|sign|signage|"
+    r"plaque|logo|diagram|board|landsat|satellite|aerial|sentinel|bus|train|ferry|stamp|coin|poster)\b"
+)
+
 
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -128,6 +134,8 @@ def file_info(titles: list[str]) -> dict[str, dict]:
         q = data.get("query", {})
         names = {n["to"]: n["from"] for n in q.get("normalized", [])}
         for page in q.get("pages", []):
+            if OTHER_THINGS.search(norm(page.get("title", ""))):
+                continue
             ph = photo_from_page(page)
             if ph:
                 out[names.get(page["title"], page["title"])] = ph
@@ -167,15 +175,15 @@ def geosearch(p: dict) -> dict | None:
     for page in data.get("query", {}).get("pages", []):
         title = norm(page.get("title", ""))
         hits = sum(1 for w in words if re.search(rf"\b{w}", title))
-        if not hits:
+        # every distinctive word must appear, and the photo must not be of
+        # some other kind of place that shares the name
+        if hits < len(words) or OTHER_THINGS.search(title):
             continue
         ph = photo_from_page(page)
         if not ph:
             continue
         landscape = 1 if ph["w"] >= ph["h"] else 0
         score = hits / len(words) + 0.2 * landscape + min(ph["w"], 4000) / 40000
-        if re.search(r"\b(map|sign|signage|plaque|logo|diagram|board)\b", title):
-            score -= 0.5
         if score > best_score:
             best, best_score = ph, score
     return best

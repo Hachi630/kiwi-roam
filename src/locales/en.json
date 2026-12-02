@@ -53,7 +53,8 @@
     "details": "DOC page",
     "keyboard": "Keys: ← skip · → want · ↑ go",
     "loading": "Loading places...",
-    "maps": "View on Google Maps"
+    "maps": "View on Google Maps",
+    "wikipedia": "Wikipedia"
   },
   "kiwi": {
     "name": "Kiwi guide",

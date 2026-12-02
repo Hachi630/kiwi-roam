@@ -195,8 +195,10 @@ a { color: #276b49; }
 .chip-region { background: #f4e9da; color: var(--ink-soft); }
 .summary {
   margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft);
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
 }
+.wiki { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.wiki-src { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .highlights {
   margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-soft);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
