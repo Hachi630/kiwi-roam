@@ -2,8 +2,9 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import zh from './locales/zh.json';
+import { browserLang, type Lang } from './lib/lang';
 
-export type Lang = 'zh' | 'en';
+export type { Lang };
 const KEY = 'kiwi-roam.lang';
 
 function initialLang(): Lang {
@@ -13,13 +14,16 @@ function initialLang(): Lang {
   } catch {
     /* storage blocked */
   }
-  return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return browserLang();
 }
 
+/** Manual switch. Picking the browser's own language clears the override,
+ *  so the site follows the browser again. */
 export function setLang(lang: Lang) {
   void i18n.changeLanguage(lang);
   try {
-    localStorage.setItem(KEY, lang);
+    if (lang === browserLang()) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, lang);
   } catch {
     /* storage blocked */
   }
