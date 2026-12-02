@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ANIMAL_BY_ID } from '../config/animals';
 import { haversineKm } from '../lib/draw';
 import { formatDuration, formatKm } from '../lib/format';
-import { loadPlace } from '../lib/places';
+import { loadPlace, mapsUrl } from '../lib/places';
 import { useApp } from '../state/AppState';
 import { typeChips } from '../theme/tokens';
 import type { Place, PlaceLite } from '../types';
@@ -84,9 +84,13 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
               {t('deck.checkIn')}
             </button>
           )}
-          {detail?.sourceUrl && (
+          {detail?.source === 'doc' && detail.sourceUrl ? (
             <a href={detail.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-btn">
-              {detail.source === 'doc' ? t('deck.details') : t('deck.osm')}
+              {t('deck.details')}
+            </a>
+          ) : (
+            <a href={mapsUrl(place)} target="_blank" rel="noopener noreferrer" className="link-btn">
+              {t('deck.maps')}
             </a>
           )}
           {up?.status !== 'skip' && up?.status !== 'visited' && (

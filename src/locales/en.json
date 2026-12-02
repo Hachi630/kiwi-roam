@@ -51,9 +51,9 @@
     "visitedOn": "Visited {{date}}",
     "editCheckIn": "Edit check-in",
     "details": "DOC page",
-    "osm": "View on OSM",
     "keyboard": "Keys: ← skip · → want · ↑ go",
-    "loading": "Loading places..."
+    "loading": "Loading places...",
+    "maps": "View on Google Maps"
   },
   "kiwi": {
     "name": "Kiwi guide",

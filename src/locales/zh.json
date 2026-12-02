@@ -50,9 +50,9 @@
     "visitedOn": "{{date}} 打卡",
     "editCheckIn": "修改打卡",
     "details": "官网详情",
-    "osm": "在 OSM 查看",
     "keyboard": "键盘:← 跳过 · → 想去 · ↑ 出发",
-    "loading": "加载地点中..."
+    "loading": "加载地点中...",
+    "maps": "在谷歌地图查看"
   },
   "kiwi": {
     "name": "Kiwi 向导",
