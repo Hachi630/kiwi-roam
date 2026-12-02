@@ -171,11 +171,14 @@ a { color: #276b49; }
 /* ---------- place card ---------- */
 .place-card { height: 100%; display: flex; flex-direction: column; position: relative; }
 .card-art { width: 100%; height: 210px; flex: none; display: block; }
-.card-photo, .card-aerial { position: relative; overflow: hidden; background: #cfe9e2; }
-.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.aerial-anchor { position: absolute; left: 50%; top: 50%; }
-.aerial-anchor img { position: absolute; max-width: none; }
-.aerial-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)); }
+.card-photo, .card-map { position: relative; overflow: hidden; background: #cfe9e2; }
+.card-photo img, .card-map img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-map img { animation: map-in 0.35s ease-out; }
+.card-map-wait { position: absolute; inset: 0; background: radial-gradient(#A9DCCB 1.5px, transparent 1.6px) 0 0 / 22px 22px, #BFE6DA; }
+.map-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); filter: drop-shadow(0 3px 2px rgb(90 70 50 / 0.35)); animation: pin-drop 0.5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes map-in { from { opacity: 0; } }
+@keyframes pin-drop { from { transform: translate(-50%, -180%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .card-map img, .map-pin { animation: none; } }
 .photo-credit {
   position: absolute; left: 8px; bottom: 6px; max-width: calc(100% - 16px); padding: 1px 8px; border-radius: 8px;
   background: rgb(0 0 0 / 0.42); color: #fff; font-size: 10.5px; font-weight: 600; text-decoration: none;

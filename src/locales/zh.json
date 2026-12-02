@@ -441,7 +441,7 @@
   },
   "photo": {
     "credit": "照片: {{credit}} · {{licence}}",
-    "aerial": "航拍: LINZ (CC BY 4.0)"
+    "map": "地图 © OpenStreetMap · OpenFreeMap"
   },
   "wardrobe": {
     "all": "全部",

@@ -443,7 +443,7 @@
   },
   "photo": {
     "credit": "Photo: {{credit}} · {{licence}}",
-    "aerial": "Aerial: LINZ (CC BY 4.0)"
+    "map": "Map © OpenStreetMap · OpenFreeMap"
   },
   "wardrobe": {
     "all": "All",

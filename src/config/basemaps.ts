@@ -16,10 +16,6 @@ export const OPENFREEMAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 
 export const hasLinzKey = LINZ_KEY.length > 0;
 
-export function aerialTileUrl(z: number, x: number, y: number): string {
-  return `https://basemaps.linz.govt.nz/v1/tiles/aerial/WebMercatorQuad/${z}/${x}/${y}.webp?api=${LINZ_KEY}`;
-}
-
 export function basemapStyle(id: BasemapId): string | StyleSpecification {
   switch (id) {
     case 'topo':
