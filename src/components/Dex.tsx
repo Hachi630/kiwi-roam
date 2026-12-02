@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { ANIMALS } from '../config/animals';
 import { tierName } from '../lib/achievements';
 import { useApp } from '../state/AppState';
+import { formatPct, useExplored } from '../state/useExplored';
 import { typeChips } from '../theme/tokens';
 import { PLACE_TYPES, type PlaceLite, type UserPlace } from '../types';
 import { AnimalArt } from './animals';
 import { badgeGoal, Medal } from './badges';
-import { TypeIcon } from './icons';
+import { KiwiBird, TypeIcon } from './icons';
+import { Stamp } from './stamps';
 
 function useDexStats() {
   const { index, user } = useApp();
@@ -60,25 +62,72 @@ export function DexWidget({ onOpen }: { onOpen: () => void }) {
 }
 
 type Tab = 'visited' | 'want' | 'skipped';
-type View = 'places' | 'animals' | 'badges';
+type View = 'passport' | 'places' | 'animals' | 'badges';
 type PageProps = { onShow: (p: PlaceLite) => void; onEdit: (p: PlaceLite) => void };
 
 export function DexPage(props: PageProps) {
   const { t } = useTranslation();
-  const [view, setView] = useState<View>('places');
+  const [view, setView] = useState<View>('passport');
   return (
     <div className="dex-page">
       <div className="seg dex-tabs" role="tablist">
-        {(['places', 'animals', 'badges'] as View[]).map((v) => (
+        {(['passport', 'places', 'animals', 'badges'] as View[]).map((v) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}>
             {t(`dex.tab_${v}`)}
           </button>
         ))}
       </div>
+      {view === 'passport' && <PassportView onShow={props.onShow} />}
       {view === 'places' && <PlacesView {...props} />}
       {view === 'animals' && <AnimalsView />}
       {view === 'badges' && <BadgesView />}
     </div>
+  );
+}
+
+function PassportView({ onShow }: { onShow: (p: PlaceLite) => void }) {
+  const { t } = useTranslation();
+  const { index, outfit } = useApp();
+  const { visited } = useDexStats();
+  const explored = useExplored();
+  const regions = Object.entries(index?.regions ?? {});
+  const byRegion = regions
+    .map(([slug, r]) => ({ slug, name: r.name, stamps: visited.filter((v) => v.p.region === slug) }))
+    .filter((r) => r.stamps.length);
+  const unvisited = regions.filter(([slug]) => !byRegion.some((r) => r.slug === slug));
+  return (
+    <>
+      <header className="panel passport-cover">
+        <KiwiBird size={72} outfit={outfit} />
+        <div>
+          <h1>{t('passport.title')}</h1>
+          <p>
+            {t('passport.stats', { stamps: visited.length, regions: byRegion.length })}
+            {explored && ` · ${t('map.explored', { pct: formatPct(explored.pct) })}`}
+          </p>
+        </div>
+      </header>
+      {byRegion.length === 0 && <p className="panel empty-note">{t('passport.empty')}</p>}
+      {byRegion.map((r) => (
+        <section key={r.slug} className="panel passport-page">
+          <h2>
+            {r.name} <span className="seg-n">{r.stamps.length}</span>
+          </h2>
+          <div className="stamp-grid">
+            {r.stamps.map(({ p, u }) => (
+              <button key={p.id} type="button" className="stamp-btn" onClick={() => onShow(p)} title={p.name}>
+                <Stamp id={p.id} name={p.name} type={p.type} date={u.visitedOn} size={112} />
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+      {unvisited.length > 0 && byRegion.length > 0 && (
+        <p className="passport-more">
+          {t('passport.more', { n: unvisited.length })} {unvisited.map(([, r]) => r.name).join(' · ')}
+        </p>
+      )}
+    </>
   );
 }
 

@@ -2,9 +2,12 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ANIMAL_BY_ID } from '../config/animals';
 import { tierName, type BadgeId, type BadgeState, type Tier } from '../lib/achievements';
+import { XP } from '../lib/quests';
 import { useApp } from '../state/AppState';
 import { typeIcons } from '../theme/tokens';
 import { AnimalArt } from './animals';
+import { KiwiBird } from './icons';
+import { Stamp } from './stamps';
 
 const ICONS: Record<BadgeId, string> = {
   explorer:
@@ -54,7 +57,7 @@ export function badgeGoal(s: BadgeState) {
 
 export function UnlockDialog() {
   const { t } = useTranslation();
-  const { unlocks, clearUnlocks } = useApp();
+  const { unlocks, clearUnlocks, outfit } = useApp();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -68,7 +71,26 @@ export function UnlockDialog() {
     <dialog ref={ref} className="dialog unlock" onClose={clearUnlocks} onCancel={clearUnlocks}>
       {unlocks && (
         <>
-          <h2 className="unlock-title">{t('unlock.title')}</h2>
+          <h2 className="unlock-title">
+            {t(
+              unlocks.animals.length || unlocks.badges.length || unlocks.quests.length || unlocks.level
+                ? 'unlock.title'
+                : 'unlock.stamped',
+            )}
+          </h2>
+          {unlocks.stamp && (
+            <div className="unlock-stamp">
+              <Stamp
+                id={unlocks.stamp.id}
+                name={unlocks.stamp.name}
+                type={unlocks.stamp.type}
+                date={unlocks.visitedOn}
+                size={150}
+                className="stamp-in"
+              />
+              <span>{t('unlock.newStamp')}</span>
+            </div>
+          )}
           <div className="unlock-grid">
             {unlocks.animals.map((id, i) => {
               const a = ANIMAL_BY_ID.get(id);
@@ -100,6 +122,30 @@ export function UnlockDialog() {
               );
             })}
           </div>
+          {unlocks.quests.length > 0 && (
+            <ul className="quest-list unlock-quests">
+              {unlocks.quests.map((q) => (
+                <li key={q} className="done">
+                  <span className="quest-check" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span className="quest-name">{t(`quests.${q}`)}</span>
+                  <span className="quest-xp">+{XP.quest} XP</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {unlocks.level && (
+            <div className="unlock-level">
+              <KiwiBird size={96} outfit={unlocks.outfits.length ? unlocks.outfits.slice(-1) : outfit} />
+              <div>
+                <b>{t('unlock.levelUp', { level: unlocks.level })}</b>
+                {unlocks.outfits.length > 0 && (
+                  <span>{t('unlock.newOutfit', { items: unlocks.outfits.map((o) => t(`outfits.${o}`)).join(' · ') })}</span>
+                )}
+              </div>
+            </div>
+          )}
           <div className="dialog-actions">
             <span className="spacer" />
             <button type="button" className="btn btn-small btn-go" onClick={clearUnlocks} autoFocus>

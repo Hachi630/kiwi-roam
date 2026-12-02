@@ -77,7 +77,8 @@
     "relax_recent": "最近 7 天都抽过啦,过几天再来?",
     "relax_none": "这里暂时没有地点了,换个地区看看?",
     "unlock": "哇!你解锁了新东西,快看看!",
-    "rare": "天哪!你遇到了 {{name}}!这可是稀有动物!"
+    "rare": "天哪!你遇到了 {{name}}!这可是稀有动物!",
+    "levelUp": "我升到 Lv.{{level}} 了!点我看看新衣服~"
   },
   "filters": {
     "title": "筛选",
@@ -122,7 +123,11 @@
     "basemap_topo": "地形",
     "basemap_aerial": "卫星",
     "locate": "回到新西兰",
-    "close": "关闭"
+    "close": "关闭",
+    "fog": "迷雾",
+    "fogShow": "显示迷雾",
+    "fogHide": "隐藏迷雾",
+    "explored": "已探索 {{pct}}%"
   },
   "dex": {
     "title": "我的图鉴",
@@ -144,7 +149,8 @@
     "animalsMet": "已遇见 {{met}}/{{total}} 种",
     "badgesEarned": "已获得 {{n}} 枚徽章",
     "badgeNext": "下一级: {{progress}}/{{next}}",
-    "badgeMax": "已满级"
+    "badgeMax": "已满级",
+    "tab_passport": "护照"
   },
   "common": {
     "close": "关闭",
@@ -352,6 +358,49 @@
     "title": "解锁啦!",
     "newAnimal": "新伙伴",
     "newBadge": "新徽章",
-    "ok": "太棒了"
+    "ok": "太棒了",
+    "stamped": "盖章!",
+    "newStamp": "新印章已收进护照",
+    "levelUp": "Kiwi 升到 Lv.{{level}} 啦!",
+    "newOutfit": "衣柜里多了: {{items}}"
+  },
+  "passport": {
+    "title": "Kiwi 护照",
+    "stats": "{{stamps}} 个印章 · {{regions}} 个大区",
+    "empty": "护照还是空的,去打卡第一个地方,盖上第一个章吧!",
+    "more": "还有 {{n}} 个大区等你盖章:"
+  },
+  "quests": {
+    "visit_hike": "走一条徒步路线",
+    "visit_beach": "去一个海滩",
+    "visit_park": "逛一个公园",
+    "visit_sight": "打卡一个景点",
+    "visit_falls": "找到一个瀑布",
+    "visit_two": "打卡 2 个地方",
+    "meet_bird": "遇见一种鸟",
+    "meet_two": "遇见 2 种动物",
+    "write_note": "写一篇打卡笔记",
+    "rate_place": "给一个地方评分",
+    "lucky": "抽中当天就出发",
+    "new_region": "去一个新的大区",
+    "weekend": "周末出门打卡"
+  },
+  "outfits": {
+    "scarf": "围巾",
+    "hat": "渔夫帽",
+    "backpack": "小背包",
+    "sunglasses": "墨镜",
+    "pole": "登山杖",
+    "flower": "小花",
+    "crown": "皇冠"
+  },
+  "kiwiCard": {
+    "open": "查看 Kiwi 的等级和任务",
+    "xp": "{{xp}} / {{next}} XP",
+    "maxLevel": "{{xp}} XP · 已满级",
+    "quests": "本周任务",
+    "resets": "每周一换新任务",
+    "wardrobe": "Kiwi 的衣柜",
+    "unlockAt": "Lv.{{level}} 解锁"
   }
 }

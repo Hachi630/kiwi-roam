@@ -216,6 +216,13 @@ a { color: #276b49; }
 .basemap-switch button { border: 0; background: none; padding: 4px 12px; border-radius: 14px; font-weight: 700; font-size: 13px; color: var(--ink-soft); }
 .basemap-switch button[aria-pressed='true'] { background: var(--primary); color: #fff; }
 
+.fog-chip {
+  position: absolute; left: 10px; bottom: 34px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 14px; border: 0; border-radius: 17px; background: var(--panel); color: var(--ink-soft);
+  font-size: 13px; font-weight: 700; box-shadow: 0 4px 0 var(--panel-lip); cursor: pointer;
+}
+.fog-chip[aria-pressed='true'] svg { color: #8fb7c9; }
+.fog-chip b { color: #276b49; }
 .maplibregl-ctrl-attrib { font-family: var(--font); font-size: 11px; background: rgb(255 248 231 / 0.85) !important; border-radius: 0 10px 0 0; }
 .maplibregl-ctrl-group { border-radius: 14px !important; box-shadow: 0 4px 0 var(--panel-lip) !important; }
 
@@ -390,6 +397,77 @@ a { color: #276b49; }
   from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
+
+/* ---------- passport ---------- */
+.passport-cover {
+  display: flex; align-items: center; gap: 16px; padding: 18px 24px;
+  background: linear-gradient(135deg, #3f7f5c, #2d6b4c); color: #fff8e7; box-shadow: 0 6px 0 #1e5038;
+}
+.passport-cover h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+.passport-cover p { margin: 2px 0 0; font-weight: 700; opacity: 0.9; }
+.passport-page { padding: 16px 20px; background: #fffdf6 repeating-linear-gradient(0deg, transparent 0 27px, #f1e6cc 27px 28px); }
+.passport-page h2 { margin: 0 0 8px; font-size: 18px; }
+.stamp-grid { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.stamp-btn { border: 0; background: none; padding: 2px; cursor: pointer; border-radius: 50%; }
+.stamp-btn:hover .stamp, .stamp-btn:focus-visible .stamp { filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.12)); }
+.passport-more { margin: 0; text-align: center; font-size: 13px; color: var(--ink-soft); }
+.unlock-stamp { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 12px; font-weight: 800; color: var(--ink-soft); }
+.stamp-in { animation: stamp-in 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes stamp-in {
+  0% { opacity: 0; scale: 2.2; }
+  60% { opacity: 1; scale: 0.92; }
+  100% { scale: 1; }
+}
+
+/* ---------- kiwi level, quests, wardrobe ---------- */
+.kiwi-btn { position: relative; flex: none; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 20px; }
+.kiwi-btn .kiwi-bird { transition: transform 160ms; }
+.kiwi-btn:hover .kiwi-bird { transform: translateY(-2px) rotate(-3deg); }
+.quest-dot {
+  position: absolute; right: 0; top: 2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  background: var(--sticker); color: #fff; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center;
+  box-shadow: 0 2px 0 var(--sticker-lip);
+}
+.level-tag {
+  display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 9px; background: #fdf0c2; color: #7a5410;
+  font-size: 12px; font-weight: 800; vertical-align: 1px;
+}
+.kiwi-dialog { width: min(460px, calc(100vw - 32px)); }
+.kiwi-profile { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.kiwi-level { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.kiwi-level h2 { margin: 0 !important; }
+.xp-text { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.quest-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.quest-list li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #fff;
+  box-shadow: 0 3px 0 var(--panel-lip); font-weight: 700;
+}
+.quest-list li.done { background: #e8f6ec; }
+.quest-check {
+  width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--panel-lip); display: grid;
+  place-items: center; color: #fff; font-size: 13px;
+}
+.quest-list li.done .quest-check { background: var(--primary); border-color: var(--primary); }
+.quest-name { flex: 1; }
+.quest-list li.done .quest-name { color: var(--ink-soft); }
+.quest-xp { font-size: 12px; color: #7a5410; }
+.quest-reset { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); }
+.wardrobe { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+.wardrobe-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border: 2px solid transparent;
+  border-radius: 16px; background: #fff; box-shadow: 0 3px 0 var(--panel-lip); font: inherit; font-size: 12px;
+  font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.wardrobe-item[aria-pressed='true'] { border-color: var(--primary); background: #e8f6ec; }
+.wardrobe-item:disabled { cursor: default; color: var(--ink-soft); background: var(--panel-deep); }
+.wardrobe-art.locked { filter: grayscale(1) opacity(0.4); }
+.unlock-quests { margin: 0 auto 12px; max-width: 360px; text-align: left; }
+.unlock-level {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 12px; padding: 10px 16px;
+  max-width: 360px; border-radius: 20px; background: #fdf0c2; text-align: left; animation: pop-in 420ms both;
+}
+.unlock-level div { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-soft); }
+.unlock-level b { font-size: 18px; color: #7a5410; }
 
 /* ---------- mobile ---------- */
 .bottom-nav { display: none; }

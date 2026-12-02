@@ -29,6 +29,7 @@ export const colors = {
   cardBack1: '#FBE8C4',
   cardBack2: '#F5D9A8',
   selected: '#FFE38A',
+  fog: '#FBF6EA', // unexplored land and sea on the island map
   visitedBg: '#F1E6CC',
   visitedIcon: '#B8A27E',
 } as const;

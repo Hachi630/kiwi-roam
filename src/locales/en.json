@@ -78,7 +78,8 @@
     "relax_recent": "You've drawn them all this week - come back in a few days?",
     "relax_none": "No places here yet - try another region?",
     "unlock": "Ooh, you unlocked something new!",
-    "rare": "No way, a {{name}}! That one is rare!"
+    "rare": "No way, a {{name}}! That one is rare!",
+    "levelUp": "I'm Lv.{{level}} now! Tap me to try my new outfit."
   },
   "filters": {
     "title": "Filters",
@@ -124,7 +125,11 @@
     "basemap_topo": "Topo",
     "basemap_aerial": "Aerial",
     "locate": "Back to NZ",
-    "close": "Close"
+    "close": "Close",
+    "fog": "Fog",
+    "fogShow": "Show fog",
+    "fogHide": "Hide fog",
+    "explored": "{{pct}}% explored"
   },
   "dex": {
     "title": "My dex",
@@ -146,7 +151,8 @@
     "animalsMet": "Met {{met}} of {{total}}",
     "badgesEarned": "{{n}} badges earned",
     "badgeNext": "Next: {{progress}}/{{next}}",
-    "badgeMax": "Maxed out"
+    "badgeMax": "Maxed out",
+    "tab_passport": "Passport"
   },
   "common": {
     "close": "Close",
@@ -354,6 +360,49 @@
     "title": "Unlocked!",
     "newAnimal": "New friend",
     "newBadge": "New badge",
-    "ok": "Awesome"
+    "ok": "Awesome",
+    "stamped": "Stamped!",
+    "newStamp": "New stamp added to your passport",
+    "levelUp": "Kiwi reached Lv.{{level}}!",
+    "newOutfit": "New in the wardrobe: {{items}}"
+  },
+  "passport": {
+    "title": "Kiwi passport",
+    "stats": "{{stamps}} stamps · {{regions}} regions",
+    "empty": "Your passport is empty. Check in somewhere to get your first stamp!",
+    "more": "{{n}} regions still waiting for a stamp:"
+  },
+  "quests": {
+    "visit_hike": "Walk a track",
+    "visit_beach": "Visit a beach",
+    "visit_park": "Visit a park",
+    "visit_sight": "Visit a sight",
+    "visit_falls": "Find a waterfall",
+    "visit_two": "Check in at 2 places",
+    "meet_bird": "Meet a bird",
+    "meet_two": "Meet 2 animals",
+    "write_note": "Write a check-in note",
+    "rate_place": "Rate a place",
+    "lucky": "Go on the day you draw it",
+    "new_region": "Visit a new region",
+    "weekend": "Check in on the weekend"
+  },
+  "outfits": {
+    "scarf": "Scarf",
+    "hat": "Bucket hat",
+    "backpack": "Backpack",
+    "sunglasses": "Sunglasses",
+    "pole": "Walking pole",
+    "flower": "Flower",
+    "crown": "Crown"
+  },
+  "kiwiCard": {
+    "open": "See Kiwi's level and quests",
+    "xp": "{{xp}} / {{next}} XP",
+    "maxLevel": "{{xp}} XP · max level",
+    "quests": "This week's quests",
+    "resets": "New quests every Monday",
+    "wardrobe": "Kiwi's wardrobe",
+    "unlockAt": "Unlocks at Lv.{{level}}"
   }
 }

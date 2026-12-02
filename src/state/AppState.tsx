@@ -4,6 +4,16 @@ import { badgeStates, levelUps, metAnimals, type BadgeState } from '../lib/achie
 import { addDraw, deleteUserPlace, loadRecentDraws, loadUserPlaces, putUserPlace } from '../lib/db';
 import { candidates, draw, type DrawFilters, type LatLng, type RelaxHint } from '../lib/draw';
 import { todayISO } from '../lib/format';
+import {
+  completedQuests,
+  OUTFITS,
+  progressOf,
+  toggleOutfit,
+  weekQuests,
+  weekStart,
+  type Progress,
+  type QuestState,
+} from '../lib/quests';
 import { loadIndex, type PlaceIndex } from '../lib/places';
 import type { DrawLog, PlaceLite, UserPlace, UserStatus } from '../types';
 
@@ -26,6 +36,7 @@ export const DEFAULT_FILTERS: FilterState = {
 
 const FILTER_KEY = 'kiwi-roam.filters';
 const ORIGIN_KEY = 'kiwi-roam.origin';
+const OUTFIT_KEY = 'kiwi-roam.outfit';
 
 function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -47,7 +58,15 @@ function writeJSON(key: string, v: unknown) {
 export type CheckIn = { visitedOn: string; rating?: UserPlace['rating']; note?: string; seen?: string[] };
 
 /** What a check-in just unlocked, for the celebration popup. */
-export type Unlocks = { animals: string[]; badges: BadgeState[] };
+export type Unlocks = {
+  stamp?: PlaceLite;
+  visitedOn?: string;
+  animals: string[];
+  badges: BadgeState[];
+  quests: string[]; // quest ids finished by this check-in
+  level?: number; // new Kiwi level, if it went up
+  outfits: string[]; // wardrobe items unlocked by that level
+};
 
 type Ctx = {
   index: PlaceIndex | null;
@@ -75,6 +94,10 @@ type Ctx = {
   met: Set<string>;
   unlocks: Unlocks | null;
   clearUnlocks: () => void;
+  progress: Progress;
+  quests: QuestState[];
+  outfit: string[];
+  wearOutfit: (id: string) => void;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -108,6 +131,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [kiwi, say] = useState<KiwiMsg>({ key: 'kiwi.hello' });
   const timer = useRef<number | undefined>(undefined);
   const [unlocks, setUnlocks] = useState<Unlocks | null>(null);
+  const [outfit, setOutfit] = useState<string[]>(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(OUTFIT_KEY) ?? '[]');
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  });
 
   useEffect(() => {
     loadIndex()
@@ -190,7 +221,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const badgeCtx = useCallback(
     (u: Map<string, UserPlace>) => ({
-      user: u.values(),
+      user: [...u.values()],
       byId: index?.byId ?? new Map(),
       regions: index?.regions ?? {},
       animals: ANIMAL_BY_ID,
@@ -199,6 +230,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
   const badges = useMemo(() => badgeStates(badgeCtx(user)), [badgeCtx, user]);
   const met = useMemo(() => metAnimals(user.values()), [user]);
+  const progress = useMemo(() => progressOf(badgeCtx(user)), [badgeCtx, user]);
+  const quests = useMemo(() => weekQuests(badgeCtx(user), weekStart(todayISO())), [badgeCtx, user]);
+  // only show items the current level allows, in case data was removed
+  const worn = useMemo(
+    () => outfit.filter((id) => (OUTFITS.find((o) => o.id === id)?.level ?? Infinity) <= progress.level),
+    [outfit, progress.level],
+  );
+  const wearOutfit = useCallback((id: string) => {
+    setOutfit((w) => {
+      const next = toggleOutfit(w, id);
+      writeJSON(OUTFIT_KEY, next);
+      return next;
+    });
+  }, []);
 
   const checkIn = useCallback(
     async (p: PlaceLite, c: CheckIn) => {
@@ -212,19 +257,41 @@ export function AppProvider({ children }: { children: ReactNode }) {
         lucky: lucky || user.get(p.id)?.lucky || undefined,
         updatedAt: new Date().toISOString(),
       };
+      const firstVisit = user.get(p.id)?.status !== 'visited';
       const next = new Map(user).set(p.id, up);
       const newAnimals = [...metAnimals(next.values())].filter((a) => !met.has(a));
       const newBadges = levelUps(badges, badgeStates(badgeCtx(next)));
+      const doneBefore = completedQuests(badgeCtx(user));
+      const newQuests = [...completedQuests(badgeCtx(next))]
+        .filter((q) => !doneBefore.has(q))
+        .map((q) => q.split(':')[1]);
+      const after = progressOf(badgeCtx(next));
+      const levelUp = after.level > progress.level ? after.level : undefined;
+      const newOutfits = levelUp
+        ? OUTFITS.filter((o) => o.level > progress.level && o.level <= after.level).map((o) => o.id)
+        : [];
       await save(up);
-      if (newAnimals.length || newBadges.length) {
-        setUnlocks({ animals: newAnimals, badges: newBadges });
+      const news = newAnimals.length + newBadges.length + newQuests.length + (levelUp ? 1 : 0);
+      if (firstVisit || news) {
+        setUnlocks({
+          stamp: firstVisit ? p : undefined,
+          visitedOn: c.visitedOn,
+          animals: newAnimals,
+          badges: newBadges,
+          quests: newQuests,
+          level: levelUp,
+          outfits: newOutfits,
+        });
         const rare = newAnimals.find((a) => ANIMAL_BY_ID.get(a)?.rarity === 'rare');
-        say(rare ? { key: 'kiwi.rare', params: { name: ANIMAL_BY_ID.get(rare)!.mi } } : { key: 'kiwi.unlock' });
+        if (rare) say({ key: 'kiwi.rare', params: { name: ANIMAL_BY_ID.get(rare)!.mi } });
+        else if (levelUp) say({ key: 'kiwi.levelUp', params: { level: levelUp } });
+        else if (news) say({ key: 'kiwi.unlock' });
+        else say({ key: 'kiwi.visited' });
         return true;
       }
       return false;
     },
-    [save, draws, user, met, badges, badgeCtx],
+    [save, draws, user, met, badges, badgeCtx, progress.level],
   );
 
   const removeCheckIn = useCallback(
@@ -258,6 +325,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     met,
     unlocks,
     clearUnlocks: () => setUnlocks(null),
+    progress,
+    quests,
+    outfit: worn,
+    wearOutfit,
   };
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

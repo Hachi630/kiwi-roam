@@ -92,6 +92,35 @@ export function addPlaceImages(map: MLMap) {
   }
 }
 
+/** Soft cloud puffs tiled over the fog. */
+export function addCloudPattern(map: MLMap) {
+  if (map.hasImage('kr-cloud')) return;
+  const size = 160;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d')!;
+  const puff = (x: number, y: number, r: number) => {
+    for (const [dx, dy, k] of [
+      [0, 0, 1],
+      [-r * 0.9, r * 0.25, 0.7],
+      [r * 0.9, r * 0.25, 0.75],
+      [-r * 0.3, -r * 0.45, 0.75],
+      [r * 0.45, -r * 0.35, 0.65],
+    ]) {
+      g.beginPath();
+      g.arc(x + dx, y + dy, r * k, 0, Math.PI * 2);
+      g.fill();
+    }
+  };
+  g.fillStyle = 'rgba(255,255,255,0.9)';
+  puff(44, 46, 16);
+  puff(122, 108, 20);
+  g.fillStyle = 'rgba(255,255,255,0.6)';
+  puff(118, 30, 10);
+  puff(36, 128, 12);
+  map.addImage('kr-cloud', g.getImageData(0, 0, size, size), { pixelRatio: 2 });
+}
+
 /** First font used by the style's own labels, so cluster counts render on any basemap. */
 export function styleFont(map: MLMap, fallback: string[]): string[] {
   const stacks: string[][] = [];

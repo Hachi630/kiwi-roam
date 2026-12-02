@@ -13,7 +13,7 @@ type Props = { onCheckIn: () => void; keyboard: boolean };
 
 export function CardDeck({ onCheckIn, keyboard }: Props) {
   const { t } = useTranslation();
-  const { index, current, drawing, shuffle, drawNext, setStatus, say, user } = useApp();
+  const { index, current, drawing, shuffle, drawNext, setStatus, say, user, outfit } = useApp();
   const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
   const [fly, setFly] = useState<Dir | null>(null);
   const start = useRef<{ x: number; y: number; id: number } | null>(null);
@@ -103,7 +103,7 @@ export function CardDeck({ onCheckIn, keyboard }: Props) {
             <PlaceCard key={current.id} place={current} sticker onCheckIn={onCheckIn} />
           ) : (
             <div className="ready-card">
-              <KiwiBird size={120} bob />
+              <KiwiBird size={120} bob outfit={outfit} />
               <h2>{index ? t('deck.ready') : t('deck.loading')}</h2>
               <p>{t('deck.readyHint')}</p>
             </div>
@@ -140,13 +140,14 @@ export function CardDeck({ onCheckIn, keyboard }: Props) {
 
 function Shuffler({ names }: { names: string[] }) {
   const [i, setI] = useState(0);
+  const { outfit } = useApp();
   useEffect(() => {
     const id = window.setInterval(() => setI((n) => n + 1), 75);
     return () => window.clearInterval(id);
   }, []);
   return (
     <div className="shuffler" aria-live="polite">
-      <KiwiBird size={90} bob />
+      <KiwiBird size={90} bob outfit={outfit} />
       <div className="shuffle-name">{names[i % Math.max(names.length, 1)] ?? '...'}</div>
     </div>
   );

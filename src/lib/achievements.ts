@@ -4,7 +4,7 @@ import type { PlaceLite, PlaceType, RegionInfo, UserPlace } from '../types';
 /** Everything badges are computed from. All derived from check-ins, so old
  *  records unlock badges too and nothing extra is stored. */
 export type BadgeCtx = {
-  user: Iterable<UserPlace>;
+  user: readonly UserPlace[];
   byId: Map<string, PlaceLite>;
   regions: Record<string, RegionInfo>;
   animals: Map<string, Animal>;
