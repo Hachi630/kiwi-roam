@@ -5,7 +5,29 @@ export type LatLng = { lat: number; lng: number };
 /** Duration buckets in minutes; [min, max) with max = Infinity for open end. */
 export type DurationRange = { min: number; max: number };
 
+/** How picky the draw is: only the best places, good ones, or everything. */
+export type Tier = 'top' | 'rec' | 'all';
+
+/** Ready-made trip ideas; each one narrows the pool on top of the filters. */
+export type SceneKey = 'halfDay' | 'sunset' | 'family' | 'hardcore' | 'rainy';
+
+export const SCENES: Record<SceneKey, (p: PlaceLite) => boolean> = {
+  // back by dinner: short or unknown durations
+  halfDay: (p) => p.type !== 'hike' || (p.durationMin != null && p.durationMin <= 240),
+  // somewhere to watch the sun go down
+  sunset: (p) => p.type === 'beach' || p.type === 'sight',
+  // easy outings for small legs
+  family: (p) => p.type === 'beach' || p.type === 'park' || ((p.type === 'hike' || p.type === 'falls') && p.durationMin != null && p.durationMin <= 90),
+  // a proper day (or more) on the hill
+  hardcore: (p) => p.type === 'hike' && p.durationMin != null && p.durationMin >= 300,
+  // waterfalls are at their best after rain; short bush walks stay sheltered
+  rainy: (p) => p.type === 'falls' || (p.type === 'hike' && p.durationMin != null && p.durationMin <= 120),
+};
+export const SCENE_KEYS = Object.keys(SCENES) as SceneKey[];
+
 export type DrawFilters = {
+  tier: Tier;
+  scene?: SceneKey;
   types: PlaceType[]; // empty = all types
   regions: string[]; // empty = all regions
   duration?: DurationRange; // places without a duration always match
@@ -23,7 +45,7 @@ export type DrawContext = {
   rng?: () => number;
 };
 
-export type RelaxHint = 'types' | 'regions' | 'duration' | 'distance' | 'onlyUnvisited' | 'recent';
+export type RelaxHint = 'tier' | 'scene' | 'types' | 'regions' | 'duration' | 'distance' | 'onlyUnvisited' | 'recent';
 
 export type DrawResult =
   | { ok: true; place: PlaceLite; candidates: number }
@@ -31,6 +53,8 @@ export type DrawResult =
 
 export const RECENT_DAYS = 7;
 export const WANT_WEIGHT = 3;
+/** Score at which a place is twice as likely to be drawn as a score-0 one. */
+export const SCORE_DOUBLE = 25;
 /** Distance at which the near-first factor halves (km). */
 export const NEAR_HALF_KM = 30;
 
@@ -57,6 +81,8 @@ function buildChecks(f: DrawFilters, ctx: DrawContext): Record<RelaxHint, Check>
   const types = new Set(f.types);
   const regions = new Set(f.regions);
   return {
+    tier: (p) => f.tier === 'all' || p.tier === 'top' || (f.tier === 'rec' && p.tier === 'rec'),
+    scene: (p) => !f.scene || SCENES[f.scene](p),
     types: (p) => types.size === 0 || types.has(p.type),
     regions: (p) => regions.size === 0 || regions.has(p.region),
     duration: (p) =>
@@ -76,6 +102,7 @@ export function candidates(f: DrawFilters, ctx: DrawContext): PlaceLite[] {
 
 export function weightOf(p: PlaceLite, f: DrawFilters, ctx: DrawContext): number {
   let w = ctx.user.get(p.id)?.status === 'want' ? WANT_WEIGHT : 1;
+  w *= 1 + (p.score ?? 0) / SCORE_DOUBLE;
   if (f.nearFirst && ctx.origin) {
     const km = haversineKm(ctx.origin, p);
     w *= 1 / (1 + km / NEAR_HALF_KM);

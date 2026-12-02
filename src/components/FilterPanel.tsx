@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CITIES } from '../config/cities';
+import type { Tier } from '../lib/draw';
 import { DEFAULT_FILTERS, useApp, type DurationKey } from '../state/AppState';
 import { PLACE_TYPES } from '../types';
 import { TypeIcon } from './icons';
 
 const DURATIONS: DurationKey[] = ['short', 'half', 'day', 'multi'];
 const DISTANCES = [10, 30, 100, 300];
+const TIERS: Tier[] = ['top', 'rec', 'all'];
 
 type Props = { open: boolean; onClose: () => void };
 
@@ -51,6 +53,24 @@ export function FilterPanel({ open, onClose }: Props) {
   return (
     <dialog ref={ref} className="dialog filters" onClose={onClose} onCancel={onClose}>
       <h2>{t('filters.title')}</h2>
+
+      <section>
+        <h3>{t('filters.tier')}</h3>
+        <div className="pill-row">
+          {TIERS.map((tier) => (
+            <button
+              key={tier}
+              type="button"
+              className="pill"
+              aria-pressed={filters.tier === tier}
+              onClick={() => setFilters({ ...filters, tier })}
+            >
+              {t(`filters.tier_${tier}`)}
+            </button>
+          ))}
+        </div>
+        <p className="hint">{t(`filters.tier_${filters.tier}_hint`)}</p>
+      </section>
 
       <section>
         <h3>{t('filters.types')}</h3>

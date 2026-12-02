@@ -79,7 +79,9 @@
     "relax_none": "这里暂时没有地点了,换个地区看看?",
     "unlock": "哇!你解锁了新东西,快看看!",
     "rare": "天哪!你遇到了 {{name}}!这可是稀有动物!",
-    "levelUp": "我升到 Lv.{{level}} 了!点我看看新衣服~"
+    "levelUp": "我升到 Lv.{{level}} 了!点我看看新衣服~",
+    "relax_tier": "试试把「精选」放宽到「推荐」或「全部」?",
+    "relax_scene": "这个场景附近没有了,换个场景或关掉试试?"
   },
   "filters": {
     "title": "筛选",
@@ -101,7 +103,14 @@
     "nearFirst": "近的优先",
     "matches": "{{count}} 个地方符合",
     "reset": "重置",
-    "done": "好了"
+    "done": "好了",
+    "tier": "精选程度",
+    "tier_top": "精选",
+    "tier_rec": "推荐",
+    "tier_all": "全部",
+    "tier_top_hint": "只抽口碑最好的地方:旅游攻略常推荐、维基热门、DOC 招牌步道。",
+    "tier_rec_hint": "精选再加上不错的地方,选择更多。",
+    "tier_all_hint": "所有地点都可能抽到,包括冷门小公园。"
   },
   "checkIn": {
     "title": "打卡",
@@ -549,5 +558,25 @@
     "animals": "动物伙伴",
     "explored": "已探索",
     "recent": "最近的印章"
+  },
+  "scenes": {
+    "label": "场景",
+    "halfDay": "半日游",
+    "sunset": "看日落",
+    "family": "带娃轻松走",
+    "hardcore": "硬核徒步",
+    "rainy": "雨后看瀑布",
+    "halfDay_hint": "4 小时内能玩完",
+    "sunset_hint": "海滩和观景点",
+    "family_hint": "海滩、公园和 1.5 小时内的短途",
+    "hardcore_hint": "5 小时以上的徒步",
+    "rainy_hint": "瀑布和 2 小时内的林间短途"
+  },
+  "why": {
+    "title": "为什么值得去",
+    "greatWalk": "DOC 十大 Great Walks 之一",
+    "wikiViews": "维基百科一年被浏览 {{n}} 次",
+    "highlights": "里面有 {{count}} 个景点",
+    "guide": "攻略常推荐: {{text}}"
   }
 }

@@ -6,7 +6,7 @@ import { formatDuration, formatKm } from '../lib/format';
 import { loadPlace, mapsUrl } from '../lib/places';
 import { useApp } from '../state/AppState';
 import { typeChips } from '../theme/tokens';
-import type { Place, PlaceLite } from '../types';
+import type { Place, PlaceLite, WhyReason } from '../types';
 import { AnimalArt } from './animals';
 import { PlaceCover } from './PlaceCover';
 
@@ -57,6 +57,7 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
             {km != null && ` · ${t('distance.km', { count: km })}`}
           </span>
         </div>
+        {detail?.why?.length ? <WhyBox why={detail.why} /> : null}
         {detail?.summary ? (
           <p className="summary">{detail.summary}</p>
         ) : detail?.wiki ? (
@@ -119,5 +120,32 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
         </div>
       </div>
     </article>
+  );
+}
+
+function WhyBox({ why }: { why: WhyReason[] }) {
+  const { t, i18n } = useTranslation();
+  const zh = i18n.language.startsWith('zh');
+  const line = (r: WhyReason) => {
+    switch (r.k) {
+      case 'greatWalk':
+        return t('why.greatWalk');
+      case 'guide':
+        return t('why.guide', { text: zh ? r.zh : r.en });
+      case 'wikiViews':
+        return t('why.wikiViews', { n: new Intl.NumberFormat(i18n.language, { notation: 'compact' }).format(r.v) });
+      case 'highlights':
+        return t('why.highlights', { count: r.v });
+    }
+  };
+  return (
+    <div className="why">
+      <b>{t('why.title')}</b>
+      <ul>
+        {why.slice(0, 3).map((r, i) => (
+          <li key={i}>{line(r)}</li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -12,7 +12,18 @@ export type PlaceLite = {
   lng: number;
   region: string;
   durationMin?: number;
+  /** 0-100, how worth visiting (Wikipedia views, forums, DOC...). */
+  score?: number;
+  /** 'top' = best picks, 'rec' = recommended, absent = everything else. */
+  tier?: 'top' | 'rec';
 };
+
+/** A reason a place is worth the trip, shown on its card. */
+export type WhyReason =
+  | { k: 'greatWalk' }
+  | { k: 'guide'; zh: string; en: string }
+  | { k: 'wikiViews'; v: number }
+  | { k: 'highlights'; v: number };
 
 export type PlacePhoto = { url: string; credit: string; licence: string; page?: string };
 
@@ -29,6 +40,7 @@ export type Place = PlaceLite & {
   photo?: PlacePhoto;
   /** First sentences of the English Wikipedia article, when there is one. */
   wiki?: { text: string; url: string };
+  why?: WhyReason[];
   source: 'doc' | 'osm' | 'council';
   sourceUrl?: string;
 };

@@ -80,7 +80,9 @@
     "relax_none": "No places here yet - try another region?",
     "unlock": "Ooh, you unlocked something new!",
     "rare": "No way, a {{name}}! That one is rare!",
-    "levelUp": "I'm Lv.{{level}} now! Tap me to try my new outfit."
+    "levelUp": "I'm Lv.{{level}} now! Tap me to try my new outfit.",
+    "relax_tier": "Try widening Top picks to Recommended or Everything?",
+    "relax_scene": "Nothing left for this trip idea - try another one or turn it off?"
   },
   "filters": {
     "title": "Filters",
@@ -102,7 +104,14 @@
     "nearFirst": "Nearby first",
     "matches": "{{count}} places match",
     "reset": "Reset",
-    "done": "Done"
+    "done": "Done",
+    "tier": "How picky",
+    "tier_top": "Top picks",
+    "tier_rec": "Recommended",
+    "tier_all": "Everything",
+    "tier_top_hint": "Only the best-loved places: travel-guide favourites, well-known on Wikipedia, DOC's flagship walks.",
+    "tier_rec_hint": "Top picks plus other good places, for more variety.",
+    "tier_all_hint": "Anything can come up, including small local parks."
   },
   "checkIn": {
     "title": "Check in",
@@ -551,5 +560,25 @@
     "animals": "animals",
     "explored": "explored",
     "recent": "Latest stamps"
+  },
+  "scenes": {
+    "label": "Trip ideas",
+    "halfDay": "Half day",
+    "sunset": "Sunset",
+    "family": "Easy with kids",
+    "hardcore": "Big hike",
+    "rainy": "After rain",
+    "halfDay_hint": "Done within 4 hours",
+    "sunset_hint": "Beaches and lookouts",
+    "family_hint": "Beaches, parks and walks under 1.5 hours",
+    "hardcore_hint": "Hikes of 5 hours or more",
+    "rainy_hint": "Waterfalls and bush walks under 2 hours"
+  },
+  "why": {
+    "title": "Why go",
+    "greatWalk": "One of DOC's Great Walks",
+    "wikiViews": "{{n}} Wikipedia views a year",
+    "highlights": "{{count}} sights inside",
+    "guide": "Travel guides love it: {{text}}"
   }
 }

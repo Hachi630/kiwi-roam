@@ -1,0 +1,1433 @@
+[
+ {
+  "region": "northland",
+  "name": "Cape Reinga",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "新西兰最北端灯塔两海交汇",
+  "why_en": "Northern tip lighthouse where two seas meet",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Ninety Mile Beach",
+  "type": "beach",
+  "strength": 3,
+  "why_zh": "能开车的超长沙滩",
+  "why_en": "Endless beach you can drive along",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Te Paki Sand Dunes",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "巨型金色沙丘可滑沙",
+  "why_en": "Giant golden dunes for sandboarding",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Tāne Mahuta",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "森林之王巨型贝壳杉",
+  "why_en": "Lord of the Forest giant kauri tree",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Waipoua Forest",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "原始贝壳杉森林",
+  "why_en": "Ancient kauri rainforest",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Whangarei Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_zh": "城边落差26米的瀑布",
+  "why_en": "26 m waterfall right by the city",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Haruru Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "马蹄形瀑布可划船",
+  "why_en": "Horseshoe falls reachable by kayak",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Rainbow Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "凯里凯里的彩虹瀑布",
+  "why_en": "Kerikeri waterfall with rainbows",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Flagstaff Hill",
+  "type": "sight",
+  "strength": 1,
+  "why_zh": "俯瞰岛屿湾全景",
+  "why_en": "Panoramic view over the Bay of Islands",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Paihia Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "岛屿湾出海基地海滩",
+  "why_en": "Bay of Islands base town beach",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Matapouri Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "图图卡卡海岸白沙湾",
+  "why_en": "White-sand bay on the Tutukaka Coast",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Whale Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "林间小径通往秘境海湾",
+  "why_en": "Bush walk to a hidden cove",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Mount Manaia",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "登顶看旺阿雷港湾",
+  "why_en": "Summit views over Whangarei Harbour",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Urupukapuka Island",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "岛屿湾里的徒步小岛",
+  "why_en": "Walking island in the Bay of Islands",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Koutu Boulders",
+  "type": "sight",
+  "strength": 1,
+  "why_zh": "海滩上的巨型圆石",
+  "why_en": "Giant round boulders on the shore",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Rarawa Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "纯白硅砂海滩",
+  "why_en": "Pure white silica sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Tapotupotu Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "最北端旁的隐秘海湾",
+  "why_en": "Secluded bay near Cape Reinga",
+  "source": "zh"
+ },
+ {
+  "region": "northland",
+  "name": "Trounson Kauri Park",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "夜探奇异鸟的贝壳杉林",
+  "why_en": "Kauri forest with night kiwi spotting",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Mount Eden",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "火山口俯瞰奥克兰全城",
+  "why_en": "Volcanic crater with city-wide views",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Rangitoto Summit Track",
+  "type": "hike",
+  "strength": 3,
+  "why_zh": "熔岩火山岛登顶",
+  "why_en": "Climb a lava-field volcanic island",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Piha Beach",
+  "type": "beach",
+  "strength": 3,
+  "why_zh": "最出名的黑沙滩",
+  "why_en": "Auckland's most famous black-sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Lion Rock",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "黑沙滩上的狮子岩",
+  "why_en": "Lion-shaped rock on Piha beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Muriwai Gannet Colony",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "近距离看塘鹅鸟岛",
+  "why_en": "Close-up gannet colony on the cliffs",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Muriwai Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "狂野的西海岸黑沙滩",
+  "why_en": "Wild west coast black-sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Karekare Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "黑沙滩旁的林间瀑布",
+  "why_en": "Bush waterfall near a black-sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Karekare Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "钢琴课取景地黑沙滩",
+  "why_en": "Black-sand beach from The Piano",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Kitekite Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "皮哈附近三层瀑布",
+  "why_en": "Three-tier waterfall near Piha",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Bethells Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "沙丘湖泊黑沙滩",
+  "why_en": "Black sand, dunes and a lake",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Lake Wainamu",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "沙丘尽头的湖可滑沙",
+  "why_en": "Lake behind dunes, great for sliding",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Te Henga Walkway",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "西海岸悬崖步道",
+  "why_en": "Clifftop west coast walkway",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "One Tree Hill",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "一树山火山看城市",
+  "why_en": "Volcanic summit with city views",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Cornwall Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "市区大草坪和羊群",
+  "why_en": "City parkland with grazing sheep",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Mount Victoria",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "德文港火山看海港",
+  "why_en": "Devonport volcano with harbour views",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Mission Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "市区最热闹的海滩",
+  "why_en": "Lively city beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Takapuna Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "北岸海滩远眺火山岛",
+  "why_en": "North Shore beach facing Rangitoto",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Goat Island Marine Reserve",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "浮潜看鱼的海洋保护区",
+  "why_en": "Snorkel among fish in a marine reserve",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Tawharanui Regional Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "白沙滩加野生鸟类",
+  "why_en": "White sand beaches and native birds",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Shakespear Regional Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "海边草地看孔雀和鸟",
+  "why_en": "Seaside park with birds and views",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Onetangi Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "激流岛最长的海滩",
+  "why_en": "Waiheke Island's longest beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Hunua Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "火山口潭边的瀑布",
+  "why_en": "Waterfall plunging into a crater pool",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Tiritiri Matangi Island",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "珍稀鸟类保护岛",
+  "why_en": "Open sanctuary island for rare birds",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Anawhata Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "原始小众黑沙滩",
+  "why_en": "Remote, untouched black-sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "auckland",
+  "name": "Whatipu Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "港口入口的荒野沙滩",
+  "why_en": "Wild beach at the harbour mouth",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Cathedral Cove",
+  "type": "beach",
+  "strength": 3,
+  "why_zh": "拱形海蚀洞和碧绿海水",
+  "why_en": "Sea arch and turquoise water",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Hot Water Beach",
+  "type": "beach",
+  "strength": 3,
+  "why_zh": "沙滩挖坑泡温泉",
+  "why_en": "Dig your own hot pool in the sand",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Hahei Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "粉白沙滩看海上小岛",
+  "why_en": "Pinkish sand and offshore islets",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "New Chums Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "需步行抵达的秘境海滩",
+  "why_en": "Walk-in secluded beach",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Shakespeare Cliff Lookout",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "俯瞰科罗曼德海湾",
+  "why_en": "Lookout over Mercury Bay",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Pinnacles Track",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "科罗曼德山脊尖峰",
+  "why_en": "Climb to Coromandel's rocky pinnacles",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Karangahake Gorge Historic Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "金矿隧道和峡谷吊桥",
+  "why_en": "Gold-mine tunnels and gorge bridges",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Owharoa Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "路边易达的小瀑布",
+  "why_en": "Easy roadside waterfall",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Mount Paku",
+  "type": "sight",
+  "strength": 1,
+  "why_zh": "登顶俯瞰泰鲁阿双湾",
+  "why_en": "Summit view over Tairua",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Hamilton Gardens",
+  "type": "park",
+  "strength": 3,
+  "why_zh": "多国主题花园",
+  "why_en": "Themed gardens from around the world",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Bridal Veil Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_zh": "55米婚纱瀑布",
+  "why_en": "55 m veil-like waterfall",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Ngarunui Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "拉格伦冲浪黑沙滩",
+  "why_en": "Raglan's surf black-sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Huka Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_zh": "湖蓝激流奔腾的瀑布",
+  "why_en": "Roaring ice-blue rapids",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Aratiatia Rapids",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "定时开闸看激流",
+  "why_en": "Timed dam release rapids",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Craters of the Moon",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "冒烟的地热步道",
+  "why_en": "Steaming geothermal walkway",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Spa Thermal Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "免费天然温泉溪",
+  "why_en": "Free natural hot stream",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Mine Bay Maori Rock Carvings",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "湖边巨型毛利石雕",
+  "why_en": "Giant Maori carvings on lake cliffs",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Mount Tauhara",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "登顶俯瞰陶波湖",
+  "why_en": "Summit view over Lake Taupo",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Blue Spring",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "清澈见底的蓝泉",
+  "why_en": "Crystal-clear blue spring water",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Te Waihou Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "沿蓝泉河的平缓步道",
+  "why_en": "Easy walk along the Blue Spring river",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Ruakuri Walk",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "免费溶洞峡谷步道",
+  "why_en": "Free limestone gorge walk",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Mangapohue Natural Bridge",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "天然石灰岩拱桥",
+  "why_en": "Natural limestone arch",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Marokopa Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "北岛最美瀑布之一",
+  "why_en": "One of the North Island's finest falls",
+  "source": "zh"
+ },
+ {
+  "region": "waikato",
+  "name": "Wairere Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "北岛最高瀑布之一",
+  "why_en": "One of the North Island's tallest falls",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Mount Maunganui Summit Track",
+  "type": "hike",
+  "strength": 3,
+  "why_zh": "登顶看海湾和长沙滩",
+  "why_en": "Summit views of bay and long beach",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Mount Maunganui Main Beach",
+  "type": "beach",
+  "strength": 3,
+  "why_zh": "火山脚下的金色沙滩",
+  "why_en": "Golden beach below the volcano",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Mauao Base Track",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "环山海边平缓步道",
+  "why_en": "Easy coastal loop round the mount",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "McLaren Falls Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "秋色湖景和萤火虫",
+  "why_en": "Autumn colours and glowworms",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Kaiate Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "可戏水的林间瀑布",
+  "why_en": "Bush waterfall with swimming holes",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Whakarewarewa Forest",
+  "type": "park",
+  "strength": 3,
+  "why_zh": "免费红木森林",
+  "why_en": "Towering free redwood forest",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Lake Tikitapu",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "火山湖泊蓝湖",
+  "why_en": "Blue Lake volcanic crater lake",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Lake Rotokakahi",
+  "type": "sight",
+  "strength": 1,
+  "why_zh": "与蓝湖相邻的绿湖",
+  "why_en": "Green Lake next to the Blue Lake",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Government Gardens",
+  "type": "park",
+  "strength": 3,
+  "why_zh": "湖边英式建筑花园",
+  "why_en": "Lakeside gardens and Tudor building",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Kuirau Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "免费冒泡地热公园",
+  "why_en": "Free bubbling geothermal park",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Lake Rotorua",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "城边大湖看黑天鹅",
+  "why_en": "City lake with black swans",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Okere Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "激流和古老步道",
+  "why_en": "Rapids and a historic track",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Hamurana Springs",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "清澈泉水和红木林",
+  "why_en": "Clear springs and redwoods",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Wai-O-Tapu Thermal Wonderland",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "彩色香槟池",
+  "why_en": "Colourful Champagne Pool",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Waiotapu Mud Pools",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "免费看冒泡泥浆池",
+  "why_en": "Free bubbling mud pools",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Kerosene Creek",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "林中天然温泉溪",
+  "why_en": "Natural hot stream in the bush",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Waimangu Volcanic Valley",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "年轻火山谷地热湖",
+  "why_en": "Young volcanic valley with hot lakes",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Tarawera Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "从岩壁中涌出的瀑布",
+  "why_en": "Falls bursting from a cliff face",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Rainbow Mountain",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "彩色火山登顶",
+  "why_en": "Climb a colourful volcanic peak",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Ohope Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "新西兰最美海滩之一",
+  "why_en": "One of NZ's best-loved beaches",
+  "source": "zh"
+ },
+ {
+  "region": "bay-of-plenty",
+  "name": "Papamoa Hills Regional Park",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "毛利古堡遗址看海景",
+  "why_en": "Pa site hilltop with sea views",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Rere Rockslide",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "天然岩石水滑梯",
+  "why_en": "Natural rock waterslide",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Rere Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "可走到水帘后的瀑布",
+  "why_en": "Waterfall you can walk behind",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Tolaga Bay Wharf",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "南半球最长码头之一",
+  "why_en": "One of the longest wharves down under",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Cooks Cove Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "海边山丘到库克湾",
+  "why_en": "Coastal hills to historic Cooks Cove",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Wainui Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "冲浪金沙滩",
+  "why_en": "Golden surf beach",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Makorori Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "小众冲浪海滩",
+  "why_en": "Quiet surf beach",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Titirangi Reserve",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "俯瞰吉斯本港湾",
+  "why_en": "Hilltop view over Gisborne",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Eastwoodhill Arboretum",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "秋色绚烂的植物园",
+  "why_en": "Arboretum with brilliant autumn colour",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Mount Hikurangi",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "全球最早看日出的山",
+  "why_en": "First mountain to greet the sunrise",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Waikanae Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "城边家庭海滩",
+  "why_en": "Family beach by town",
+  "source": "zh"
+ },
+ {
+  "region": "gisborne",
+  "name": "Tatapouri Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "退潮看黄貂鱼",
+  "why_en": "Meet stingrays at low tide",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Te Mata Peak",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "沉睡巨人山顶全景",
+  "why_en": "Sleeping giant summit panorama",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Marine Parade",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "纳皮尔海滨长廊",
+  "why_en": "Napier's seaside promenade",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Bluff Hill Lookout",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "俯瞰纳皮尔港",
+  "why_en": "Lookout over Napier port",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Cape Kidnappers",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "悬崖上的塘鹅群",
+  "why_en": "Cliff-top gannet colony",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Lake Waikaremoana Great Walk",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "原始森林湖畔步道",
+  "why_en": "Great Walk round a forest lake",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Shine Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "霍克斯湾最高瀑布",
+  "why_en": "Hawke's Bay's tallest waterfall",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Ocean Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "白沙长滩",
+  "why_en": "Long white-sand beach",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Waimarama Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "小众冲浪海滩",
+  "why_en": "Quiet surf beach",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Lake Tūtira",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "湖边野餐露营",
+  "why_en": "Lakeside picnics and camping",
+  "source": "zh"
+ },
+ {
+  "region": "hawkes-bay",
+  "name": "Westshore Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "纳皮尔城边海滩",
+  "why_en": "Napier's town beach",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Pouakai Tarns",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "高山湖倒映塔拉纳基山",
+  "why_en": "Alpine tarn mirroring Mt Taranaki",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Pouakai Crossing",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "北岛最美一日徒步之一",
+  "why_en": "One of the best day hikes in the north",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Te Rewa Rewa Bridge",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "鲸骨桥框住雪山",
+  "why_en": "Whale-bone bridge framing the mountain",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "New Plymouth Coastal Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "海边骑行步道",
+  "why_en": "Seaside walking and cycling path",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Pukekura Park",
+  "type": "park",
+  "strength": 3,
+  "why_zh": "湖景花园和夜灯节",
+  "why_en": "Lake gardens and festival of lights",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Lake Mangamahoe",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "湖面倒映雪山",
+  "why_en": "Lake with mountain reflections",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Wilkies Pools",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "森林岩石天然水池",
+  "why_en": "Forest rock pools",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Dawson Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "雪山脚下森林瀑布",
+  "why_en": "Forest waterfall below the mountain",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Bells Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_zh": "山间瀑布步道",
+  "why_en": "Mountain waterfall walk",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "The Three Sisters",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "退潮可见的海蚀柱",
+  "why_en": "Sea stacks seen at low tide",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "White Cliffs Walkway",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "白色悬崖海景步道",
+  "why_en": "Walk above white sea cliffs",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Paritutu Rock",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "攀登海边火山岩",
+  "why_en": "Scramble up a seaside volcanic plug",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Back Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "黑沙滩和海岛日落",
+  "why_en": "Black sand and island sunsets",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Fitzroy Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "城边冲浪海滩",
+  "why_en": "Town surf beach",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Ōākura Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "冲浪公路上的海滩",
+  "why_en": "Surf Highway beach",
+  "source": "zh"
+ },
+ {
+  "region": "taranaki",
+  "name": "Mount Taranaki Summit",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "登顶完美锥形火山",
+  "why_en": "Summit the perfect cone volcano",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Tongariro Alpine Crossing",
+  "type": "hike",
+  "strength": 3,
+  "why_zh": "穿越火山的最美一日徒步",
+  "why_en": "Iconic volcanic day hike",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Emerald Lakes",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "火山口翡翠绿湖",
+  "why_en": "Emerald crater lakes",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Taranaki Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_zh": "火山脚下环线瀑布",
+  "why_en": "Waterfall loop below the volcanoes",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Tawhai Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_zh": "指环王咕噜池",
+  "why_en": "Gollum's Pool from the films",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Waitonga Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_zh": "鲁阿佩胡最高瀑布",
+  "why_en": "Tallest falls on Mt Ruapehu",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Mangawhero Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_zh": "路边易达的瀑布",
+  "why_en": "Easy roadside waterfall",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Mount Ngauruhoe",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "末日火山取景地",
+  "why_en": "Mount Doom of the films",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Tama Lakes",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "两座火山口湖",
+  "why_en": "Twin crater lakes walk",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Silica Rapids",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "乳白色硅华急流",
+  "why_en": "Creamy silica-terraced stream",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Tongariro Northern Circuit",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "火山环线大徒步",
+  "why_en": "Multi-day volcanic Great Walk",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Lake Rotopounamu",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "森林环湖步道",
+  "why_en": "Forest loop round a hidden lake",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Old Coach Road",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "古老铁路高架桥步道",
+  "why_en": "Historic viaduct trail",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Bridge to Nowhere",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "丛林深处的无路之桥",
+  "why_en": "Bridge lost deep in the bush",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Te Apiti Manawatu Gorge",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "峡谷森林步道看风车",
+  "why_en": "Gorge bush walk with wind farm views",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Victoria Esplanade",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "北帕默斯顿城市花园",
+  "why_en": "Palmerston North city gardens",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Bason Botanic Gardens",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "山茶和水仙花园",
+  "why_en": "Camellias and daffodils",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Bushy Park Forest Reserve",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "新西兰最大瑞塔树",
+  "why_en": "Home of a giant northern rata",
+  "source": "zh"
+ },
+ {
+  "region": "manawatu-whanganui",
+  "name": "Virginia Lake",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "旺格努伊湖畔散步",
+  "why_en": "Lakeside stroll in Whanganui",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Mount Victoria Lookout",
+  "type": "sight",
+  "strength": 3,
+  "why_zh": "360度俯瞰惠灵顿",
+  "why_en": "360-degree view over Wellington",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Wellington Botanic Garden",
+  "type": "park",
+  "strength": 3,
+  "why_zh": "玫瑰园和缆车山顶",
+  "why_en": "Rose garden by the cable car top",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Oriental Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_zh": "城市海滨沙滩",
+  "why_en": "City-side harbour beach",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Wellington Waterfront",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "海港散步长廊",
+  "why_en": "Harbourside promenade",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Red Rocks Coastal Walk",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "红色岩石看海豹",
+  "why_en": "Red rocks and seals",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Zealandia",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "城市里的生态保护区",
+  "why_en": "Urban eco-sanctuary",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Putangirua Pinnacles",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "指环王取景石柱",
+  "why_en": "Rock pinnacles from the films",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Cape Palliser Lighthouse",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "海豹群和灯塔台阶",
+  "why_en": "Seal colony and lighthouse steps",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Castlepoint Lighthouse",
+  "type": "sight",
+  "strength": 2,
+  "why_zh": "礁石上的海边灯塔",
+  "why_en": "Lighthouse on a rocky reef",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Kaitoke Regional Park",
+  "type": "park",
+  "strength": 2,
+  "why_zh": "精灵谷取景地",
+  "why_en": "Rivendell filming location",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Paekākāriki Escarpment Track",
+  "type": "hike",
+  "strength": 2,
+  "why_zh": "悬崖阶梯和吊桥",
+  "why_en": "Cliff stairs and swing bridges",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Lyall Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_zh": "冲浪看飞机起降",
+  "why_en": "Surf and plane-spotting beach",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Otari-Wilton's Bush",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "本土植物森林",
+  "why_en": "Native plant forest",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Mount Kaukau",
+  "type": "hike",
+  "strength": 1,
+  "why_zh": "惠灵顿最高观景点",
+  "why_en": "Wellington's highest lookout",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Kapiti Island",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "珍稀鸟类保护岛",
+  "why_en": "Island sanctuary for rare birds",
+  "source": "zh"
+ },
+ {
+  "region": "wellington",
+  "name": "Matiu/Somes Island",
+  "type": "park",
+  "strength": 1,
+  "why_zh": "港湾中的历史小岛",
+  "why_en": "Historic island in the harbour",
+  "source": "zh"
+ }
+]

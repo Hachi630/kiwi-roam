@@ -23,7 +23,7 @@ const places: PlaceLite[] = [
   { id: 'e', name: 'Kitekite Falls', type: 'falls', region: 'auckland', lat: -36.95, lng: 174.5, durationMin: 30 },
 ];
 
-const baseFilters: DrawFilters = { types: [], regions: [], onlyUnvisited: false, nearFirst: false };
+const baseFilters: DrawFilters = { tier: 'all', types: [], regions: [], onlyUnvisited: false, nearFirst: false };
 const NOW = new Date('2026-12-01T12:00:00Z');
 
 function ctx(over: Partial<DrawContext> = {}): DrawContext {
@@ -154,5 +154,41 @@ describe('draw', () => {
   it('returns null relax when nothing would help', () => {
     const u = user(places.map((p) => [p.id, 'skip']));
     expect(bestRelax(baseFilters, ctx({ user: u }))).toBeNull();
+  });
+});
+
+describe('quality tiers and scenes', () => {
+  const ranked: PlaceLite[] = [
+    { ...places[0], tier: 'top', score: 60 },
+    { ...places[1], tier: 'rec', score: 20 },
+    { ...places[2], score: 3 },
+    places[3],
+    { ...places[4], tier: 'top', score: 40 },
+  ];
+  const c = (over: Partial<DrawContext> = {}) => ctx({ places: ranked, ...over });
+
+  it('top keeps only top picks, rec adds recommended ones', () => {
+    expect(ids(candidates({ ...baseFilters, tier: 'top' }, c()))).toEqual(['a', 'e']);
+    expect(ids(candidates({ ...baseFilters, tier: 'rec' }, c()))).toEqual(['a', 'b', 'e']);
+    expect(candidates({ ...baseFilters, tier: 'all' }, c())).toHaveLength(5);
+  });
+
+  it('higher scores weigh more', () => {
+    expect(weightOf(ranked[0], baseFilters, c())).toBeGreaterThan(weightOf(ranked[2], baseFilters, c()));
+    expect(weightOf(ranked[3], baseFilters, c())).toBe(1);
+  });
+
+  it('scenes narrow the pool', () => {
+    expect(ids(candidates({ ...baseFilters, scene: 'hardcore' }, c()))).toEqual(['d']);
+    expect(ids(candidates({ ...baseFilters, scene: 'rainy' }, c()))).toEqual(['b', 'e']);
+    expect(ids(candidates({ ...baseFilters, scene: 'family' }, c()))).toEqual(['a', 'c', 'e']);
+  });
+
+  it('suggests widening the tier when the top picks run out', () => {
+    const u = user([
+      ['a', 'skip'],
+      ['e', 'skip'],
+    ]);
+    expect(bestRelax({ ...baseFilters, tier: 'top' }, c({ user: u }))).toBe('tier');
   });
 });

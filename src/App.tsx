@@ -7,6 +7,7 @@ import { DexPage, DexWidget } from './components/Dex';
 import { FilterPanel } from './components/FilterPanel';
 import { KiwiLogo, TypeIcon } from './components/icons';
 import { KiwiBubble } from './components/KiwiBubble';
+import { SceneBar } from './components/SceneBar';
 import { MapView } from './components/MapView';
 import { PlaceCard } from './components/PlaceCard';
 import { setLang, type Lang } from './i18n';
@@ -49,6 +50,7 @@ export default function App() {
     (filters.duration ? 1 : 0) +
     (filters.maxDistanceKm ? 1 : 0) +
     (filters.nearFirst ? 1 : 0) +
+    (filters.tier !== DEFAULT_FILTERS.tier ? 1 : 0) +
     (filters.onlyUnvisited !== DEFAULT_FILTERS.onlyUnvisited ? 1 : 0);
 
   const showOnMap = (p: PlaceLite) => {
@@ -99,6 +101,7 @@ export default function App() {
               {filterCount > 0 && <span className="badge">{filterCount}</span>}
               <span className="filter-count">{t('filters.matches', { count: matchCount })}</span>
             </button>
+            <SceneBar />
             <CardDeck onCheckIn={() => current && setCheckInFor(current)} keyboard={tab === 'draw'} />
           </section>
         )}

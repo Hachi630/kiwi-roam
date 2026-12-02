@@ -27,6 +27,7 @@ export type DurationKey = 'short' | 'half' | 'day' | 'multi';
 export type FilterState = Omit<DrawFilters, 'duration'> & { duration?: DurationKey };
 
 export const DEFAULT_FILTERS: FilterState = {
+  tier: 'top',
   types: [],
   regions: [],
   onlyUnvisited: true,

@@ -1,0 +1,1559 @@
+[
+ {
+  "region": "tasman",
+  "name": "Abel Tasman Coast Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Golden beaches and clear bays on a coastal walk",
+  "why_zh": "金沙海湾海岸步道",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Wharariki Beach",
+  "type": "beach",
+  "strength": 3,
+  "why_en": "Wild dunes, arches and seal pups",
+  "why_zh": "沙丘拱门和小海豹",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Te Waikoropupū Springs",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Crystal-clear sacred spring water",
+  "why_zh": "清澈见底的神圣泉水",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Pupu Hydro Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Easy loop along an old water race",
+  "why_zh": "沿旧水渠的轻松环线",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Wainui Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_en": "Short bush walk to a big waterfall",
+  "why_zh": "林间短走到大瀑布",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Split Apple Rock",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Iconic split boulder in the sea",
+  "why_zh": "海中裂开的苹果石",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Kaiteriteri Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Golden sand gateway to Abel Tasman",
+  "why_zh": "亚伯塔斯曼门户金沙滩",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Totaranui",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Quiet golden beach at the park's north",
+  "why_zh": "公园北端安静金沙滩",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Anchorage Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Sheltered turquoise bay on the track",
+  "why_zh": "步道上的碧绿海湾",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Cleopatra's Pool",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Natural rock pool with a water slide",
+  "why_zh": "带天然滑道的岩池",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Robert Ridge Route",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Alpine ridge walk above Lake Rotoiti",
+  "why_zh": "罗托伊蒂湖上的山脊",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Mount Robert Circuit",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Lake Rotoiti views without a full day",
+  "why_zh": "短时间看遍湖景",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Travers-Sabine Circuit",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Classic tramp past Blue Lake",
+  "why_zh": "途经蓝湖的经典徒步",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Harwoods Hole",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Huge marble sinkhole on Takaka Hill",
+  "why_zh": "塔卡卡山巨型天坑",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Hawkes Lookout",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Marble outcrop with valley views",
+  "why_zh": "大理石岩上看山谷",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Grove Scenic Reserve",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Rata roots and limestone passages",
+  "why_zh": "石灰岩缝与古树根",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Labyrinth Rocks Park",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Fun maze of limestone rocks",
+  "why_zh": "好玩的石灰岩迷宫",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Farewell Spit",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Long sand spit full of birds",
+  "why_zh": "候鸟云集的长沙嘴",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Pillar Point Lighthouse",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Lighthouse views over Farewell Spit",
+  "why_zh": "灯塔俯瞰告别沙嘴",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Heaphy Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Tussock tops to nikau palm coast",
+  "why_zh": "从草原走到棕榈海岸",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Rawhiti Cave",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Cave mouth with hanging stalactites",
+  "why_zh": "洞口垂满钟乳石",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Mount Arthur Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Kahurangi summit with huge views",
+  "why_zh": "卡胡朗吉山顶大景",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Rabbit Island",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Long pine-backed beach near Nelson",
+  "why_zh": "松林背景长沙滩",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Riwaka Resurgence",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Clear river emerging from a cave",
+  "why_zh": "从洞中涌出的清河",
+  "source": "en"
+ },
+ {
+  "region": "tasman",
+  "name": "Paynes Ford Scenic Reserve",
+  "type": "park",
+  "strength": 1,
+  "why_en": "Limestone cliffs and swimming holes",
+  "why_zh": "石灰岩崖和游泳潭",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Centre of New Zealand",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Short climb to city and bay views",
+  "why_zh": "短爬俯瞰城市海湾",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Tahunanui Beach",
+  "type": "beach",
+  "strength": 3,
+  "why_en": "Wide family beach near the city",
+  "why_zh": "城边宽阔亲子沙滩",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Cable Bay Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Coastal farm ridge with sea views",
+  "why_zh": "沿海牧场山脊步道",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Dun Mountain Trail",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Old railway route into the hills",
+  "why_zh": "古铁路线进山",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Brook Waimārama Sanctuary",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Predator-free forest full of birdsong",
+  "why_zh": "无天敌森林鸟鸣多",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Grampians Reserve",
+  "type": "park",
+  "strength": 1,
+  "why_en": "Hilltop lookout over Nelson",
+  "why_zh": "山顶俯瞰尼尔森",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Boulder Bank Scenic Reserve",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Natural boulder bar and lighthouse",
+  "why_zh": "天然卵石堤与灯塔",
+  "source": "en"
+ },
+ {
+  "region": "nelson",
+  "name": "Queens Gardens",
+  "type": "park",
+  "strength": 1,
+  "why_en": "Pretty heritage garden in town",
+  "why_zh": "城中精致老花园",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Queen Charlotte Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Ridge walk above the Sounds",
+  "why_zh": "峡湾上方山脊步道",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Pelorus Bridge Scenic Reserve",
+  "type": "park",
+  "strength": 3,
+  "why_en": "Clear river swimming and old forest",
+  "why_zh": "清澈河水与原始林",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Snout Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Easy ridge walk from Picton",
+  "why_zh": "皮克顿出发山脊步道",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Tirohanga Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Lookout above Picton harbour",
+  "why_zh": "俯瞰皮克顿港",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Wither Hills Farm Park",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Rolling hill walks over Blenheim",
+  "why_zh": "布莱尼姆山丘步道",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Nydia Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Quiet bays and bush in the Sounds",
+  "why_zh": "峡湾里的静谧海湾",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Ship Cove",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Historic cove where the track starts",
+  "why_zh": "步道起点历史海湾",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Mistletoe Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Calm bay for swimming and kayaking",
+  "why_zh": "适合游泳划艇的湾",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Whites Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Sheltered sandy cove near Rarangi",
+  "why_zh": "避风沙湾",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Cullen Point",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Short lookout over Havelock",
+  "why_zh": "哈夫洛克短途观景",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "French Pass",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Wild tidal rapids at a remote pass",
+  "why_zh": "偏远海峡激流",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Mount Stokes",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Highest peak in the Sounds",
+  "why_zh": "峡湾最高峰",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Rarangi Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Pebble beach with Kaikoura views",
+  "why_zh": "卵石滩远眺凯库拉",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Marfells Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Remote coast near Cape Campbell",
+  "why_zh": "坎贝尔角偏远海岸",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Bob's Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Short walk to a Picton cove",
+  "why_zh": "皮克顿短走小海湾",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Lake Chalice",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Hidden lake in a bush-clad valley",
+  "why_zh": "林间隐秘湖泊",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Wairau Lagoons Walkway",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Flat walk past a wreck and birds",
+  "why_zh": "沉船与水鸟平路",
+  "source": "en"
+ },
+ {
+  "region": "marlborough",
+  "name": "Momorangi Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Pretty swimming bay on the Sounds",
+  "why_zh": "峡湾游泳小湾",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Pancake Rocks and Blowholes Walk",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Layered rocks and roaring blowholes",
+  "why_zh": "千层岩与喷水洞",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Hokitika Gorge",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Milky turquoise river in a gorge",
+  "why_zh": "乳蓝色峡谷河水",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Lake Matheson",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Mirror reflections of the Alps",
+  "why_zh": "湖面倒映南阿尔卑斯",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Ōpārara Arches",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Giant limestone arches in rainforest",
+  "why_zh": "雨林中的巨型石拱",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Thunder Creek Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_en": "Tall falls a step from the road",
+  "why_zh": "路边高瀑布",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Roberts Point Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Swing bridges to a glacier view",
+  "why_zh": "吊桥通往冰川观景",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Franz Josef Glacier Walk",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Valley walk to the glacier face",
+  "why_zh": "山谷走近冰川",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Truman Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Rainforest to a wild coast cove",
+  "why_zh": "雨林通往狂野海湾",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Pororari River Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Limestone gorge and nikau palms",
+  "why_zh": "石灰岩峡谷棕榈林",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Cape Foulwind Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Cliff walk to a seal colony",
+  "why_zh": "悬崖走到海豹群",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Tauranga Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Seal colony and surf beach",
+  "why_zh": "海豹栖息地冲浪滩",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Charming Creek Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Old rail line with tunnels and falls",
+  "why_zh": "旧铁路隧道和瀑布",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Denniston Plateau",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Eerie old coal mining plateau",
+  "why_zh": "荒凉的老煤矿高原",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Dorothy Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_en": "Roadside falls by Lake Kaniere",
+  "why_zh": "卡尼埃湖边瀑布",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Lake Kaniere",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Calm bush-ringed lake for a swim",
+  "why_zh": "林环静湖可游泳",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Glowworm Dell",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Free glowworms right by town",
+  "why_zh": "免费看萤火虫",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Alex Knob Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Steep climb for glacier panoramas",
+  "why_zh": "陡爬换冰川全景",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Tatare Tunnels Walk",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Headlamp walk through old tunnels",
+  "why_zh": "头灯穿越老隧道",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Okarito Trig Walk",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Lagoon and Alps from a hilltop",
+  "why_zh": "山顶看泻湖与雪山",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Gillespies Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Remote beach with mountain views",
+  "why_zh": "偏远海滩看雪山",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Monro Beach Walk",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Rainforest to a penguin beach",
+  "why_zh": "雨林走到企鹅海滩",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Ship Creek",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Dunes and swamp forest by the sea",
+  "why_zh": "海边沙丘与沼泽林",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Fantail Falls",
+  "type": "falls",
+  "strength": 2,
+  "why_en": "Easy falls stop on Haast Pass",
+  "why_zh": "哈斯特山口轻松瀑布",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Paparoa Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Escarpment views over the coast",
+  "why_zh": "悬崖俯瞰海岸",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Otira Viaduct Lookout",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Viaduct and rugged mountain views",
+  "why_zh": "高架桥与群山",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Scotts Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Wild nikau-fringed Heaphy coast",
+  "why_zh": "棕榈环绕的狂野海滩",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Roaring Billy Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_en": "Short bush walk to river falls",
+  "why_zh": "林间短走看河瀑",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Coal Creek Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_en": "Swimmable falls near Greymouth",
+  "why_zh": "可游泳的瀑布",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Kaniere Water Race Walkway",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Bush walk beside a gold water race",
+  "why_zh": "淘金水渠林间步道",
+  "source": "en"
+ },
+ {
+  "region": "west-coast",
+  "name": "Hokitika Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Driftwood art and sunsets",
+  "why_zh": "浮木艺术与日落",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Hooker Valley Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Glacier lake views of Aoraki",
+  "why_zh": "冰川湖遥望库克山",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mueller Hut Route",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Hard climb to a hut under glaciers",
+  "why_zh": "苦爬到冰川下小屋",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Sealy Tarns Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Steep steps to alpine tarns",
+  "why_zh": "陡梯通往高山小湖",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Avalanche Peak Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Big alpine summit at Arthur's Pass",
+  "why_zh": "亚瑟隘口高山峰顶",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Devils Punchbowl Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_en": "Tall falls a short walk from town",
+  "why_zh": "小镇旁的高瀑布",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Kura Tāwhiti Conservation Area",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Giant limestone boulders to explore",
+  "why_zh": "巨石阵探险",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Cave Stream Scenic Reserve",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Wade through a dark stream cave",
+  "why_zh": "涉水穿越溪流洞",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Kaikoura Peninsula Walkway",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Cliffs, seals and mountain sea views",
+  "why_zh": "悬崖海豹山海同框",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Tasman Glacier View",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Icebergs on the glacier lake",
+  "why_zh": "冰川湖上的浮冰",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Red Tarns Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Short climb to red-weeded tarns",
+  "why_zh": "短爬到红色小湖",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Kea Point Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Easy walk to a Mueller Glacier view",
+  "why_zh": "轻松看穆勒冰川",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mount John Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Lake Tekapo views from the summit",
+  "why_zh": "山顶俯瞰蒂卡波湖",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Lake Tekapo",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Turquoise lake and lupins",
+  "why_zh": "碧蓝湖水和鲁冰花",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Peters Lookout",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Classic Aoraki view over Lake Pukaki",
+  "why_zh": "普卡基湖远眺库克山",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Clay Cliffs Paritea",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Jagged clay pinnacles to wander",
+  "why_zh": "锯齿状黏土尖峰",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Bealey Spur Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Beech forest to tussock views",
+  "why_zh": "山毛榉林到草原",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mount Sunday",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Lone hill in a vast alpine valley",
+  "why_zh": "高山谷中孤丘",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mount Somers Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Volcanic gorges and hut tramp",
+  "why_zh": "火山峡谷徒步",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Rakaia Gorge Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Blue braided river gorge views",
+  "why_zh": "蓝色辫状河峡谷",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mount Fyffe Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Big climb above Kaikoura coast",
+  "why_zh": "高爬俯瞰凯库拉",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Ohau Point Seal Colony",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Seals right beside the highway",
+  "why_zh": "公路边的海豹",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Godley Head Loop Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Coastal loop with harbour views",
+  "why_zh": "海岸环线看港湾",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Crater Rim Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Port Hills ridge over the harbour",
+  "why_zh": "山脊俯瞰港湾",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Taylors Mistake Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Surf beach with coastal tracks",
+  "why_zh": "冲浪滩与海岸步道",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Okains Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Quiet Banks Peninsula sandy bay",
+  "why_zh": "半岛静谧沙湾",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Hinewai Reserve",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Regenerating forest and waterfalls",
+  "why_zh": "再生森林与瀑布",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Hagley Park",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Huge green park in the city",
+  "why_zh": "市中心大片绿地",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Christchurch Botanic Gardens",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Lovely gardens by the Avon",
+  "why_zh": "雅芳河畔植物园",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Peel Forest Park",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Giant totara and easy bush walks",
+  "why_zh": "巨型罗汉松林间步道",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Bridle Path",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Historic climb over the Port Hills",
+  "why_zh": "历史古道翻山",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mount Herbert Walkway",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Highest point on Banks Peninsula",
+  "why_zh": "半岛最高点",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Le Bons Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Secluded surf bay near Akaroa",
+  "why_zh": "阿卡罗阿隐秘海湾",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Mount Isobel Track",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Hanmer views from a high ridge",
+  "why_zh": "山脊俯瞰汉默",
+  "source": "en"
+ },
+ {
+  "region": "canterbury",
+  "name": "Sharplin Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_en": "Pretty falls in a bush gorge",
+  "why_zh": "林间峡谷小瀑布",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Roys Peak Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Famous ridge view over Lake Wanaka",
+  "why_zh": "瓦纳卡湖名景山脊",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Isthmus Peak Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Two-lake views with fewer crowds",
+  "why_zh": "双湖美景人更少",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Rob Roy Glacier Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Hanging glacier above a bush valley",
+  "why_zh": "林谷上的悬冰川",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Ben Lomond Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Big summit above Queenstown",
+  "why_zh": "皇后镇上的大山顶",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Routeburn Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Alpine valleys and waterfalls",
+  "why_zh": "高山谷地与瀑布",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Blue Pools Walk",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Glacier-blue pools under a bridge",
+  "why_zh": "吊桥下冰川蓝池",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Tunnel Beach Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Sea arch and hand-cut tunnel",
+  "why_zh": "海蚀拱与手凿隧道",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Nugget Point Lighthouse",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Lighthouse above rocky islets",
+  "why_zh": "灯塔俯瞰海中礁石",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Purakaunui Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_en": "Classic tiered falls in the Catlins",
+  "why_zh": "卡特林斯经典阶梯瀑",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Moeraki Boulders",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Giant round boulders on the beach",
+  "why_zh": "海滩上的巨型圆石",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "McLean Falls",
+  "type": "falls",
+  "strength": 3,
+  "why_en": "Tall tiered falls in rainforest",
+  "why_zh": "雨林中的高阶瀑布",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Diamond Lake Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Short climb with Wanaka views",
+  "why_zh": "短爬看瓦纳卡全景",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Mount Iron Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Quick summit view of Wanaka",
+  "why_zh": "快速登顶看瓦纳卡",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Queenstown Hill Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Town and lake views close to town",
+  "why_zh": "离城近看湖景",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Lake Hayes Walkway",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Flat loop around a mirror lake",
+  "why_zh": "平坦环湖倒影",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Moke Lake Loop Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Peaceful lake loop near Queenstown",
+  "why_zh": "皇后镇旁宁静湖",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Bob's Cove Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Turquoise cove on Lake Wakatipu",
+  "why_zh": "瓦卡蒂普湖碧绿湾",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Lake Alta Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Alpine lake under the Remarkables",
+  "why_zh": "卓越山下高山湖",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Breast Hill Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Steep climb over Lake Hawea",
+  "why_zh": "陡爬俯瞰哈威亚湖",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "That Wanaka Tree",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Famous lone willow in the lake",
+  "why_zh": "湖中著名孤树",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Sandfly Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Dunes and sea lions on the coast",
+  "why_zh": "沙丘与海狮",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Allans Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Wild beach with sea lions",
+  "why_zh": "海狮出没的野滩",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "St Clair Beach",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "City surf beach with a promenade",
+  "why_zh": "城市冲浪滩",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Organ Pipes Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Basalt columns above Dunedin",
+  "why_zh": "达尼丁玄武岩柱",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Ross Creek Reservoir",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Leafy reservoir walks in the city",
+  "why_zh": "城中水库林荫步道",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Cathedral Caves",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Huge sea caves at low tide",
+  "why_zh": "低潮时的巨型海洞",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Florence Hill Lookout",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Sweeping view of Tautuku Bay",
+  "why_zh": "俯瞰陶图库湾",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "St Bathans Blue Lake",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Blue lake in old gold sluicings",
+  "why_zh": "淘金遗址蓝湖",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Jacks Blowhole",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Inland blowhole in farmland",
+  "why_zh": "牧场里的喷水洞",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Surat Bay",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Sea lions lounging on the sand",
+  "why_zh": "沙滩上的海狮",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Glenorchy Lagoon Walkway",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Boardwalk with mountain reflections",
+  "why_zh": "木栈道山影倒映",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Katiki Point Lighthouse",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Penguins and seals by a lighthouse",
+  "why_zh": "灯塔旁企鹅海豹",
+  "source": "en"
+ },
+ {
+  "region": "otago",
+  "name": "Elephant Rocks",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Odd limestone rocks in farmland",
+  "why_zh": "牧场中奇特石灰岩",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Key Summit Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Short alpine climb with big views",
+  "why_zh": "短爬高山大景",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Lake Marian Track",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Rough climb to an alpine lake",
+  "why_zh": "崎岖爬到高山湖",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Milford Sound",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Iconic fiord with sheer peaks",
+  "why_zh": "峭壁环绕的峡湾",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Gertrude Saddle Route",
+  "type": "hike",
+  "strength": 3,
+  "why_en": "Hard climb with fiord views",
+  "why_zh": "苦爬远眺峡湾",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Curio Bay",
+  "type": "sight",
+  "strength": 3,
+  "why_en": "Petrified forest and dolphins",
+  "why_zh": "石化森林与海豚",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Mirror Lakes",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Still lakes reflecting mountains",
+  "why_zh": "倒映群山的静湖",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "The Chasm",
+  "type": "falls",
+  "strength": 2,
+  "why_en": "River-carved rock bowls",
+  "why_zh": "河水雕琢的岩石",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Kepler Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Ridge to Luxmore Hut views",
+  "why_zh": "山脊直通卢克斯莫",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Milford Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Famous Fiordland valley walk",
+  "why_zh": "著名峡湾山谷步道",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Porpoise Bay",
+  "type": "beach",
+  "strength": 2,
+  "why_en": "Swim with Hector's dolphins",
+  "why_zh": "可遇赫氏海豚",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Slope Point",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Southernmost point of the island",
+  "why_zh": "南岛最南端",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Waipapa Point Lighthouse",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Lighthouse with sea lions",
+  "why_zh": "灯塔与海狮",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Ulva Island",
+  "type": "park",
+  "strength": 2,
+  "why_en": "Bird sanctuary island",
+  "why_zh": "无天敌鸟岛",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Rakiura Track",
+  "type": "hike",
+  "strength": 2,
+  "why_en": "Beaches and bush on Stewart Island",
+  "why_zh": "斯图尔特岛海滩丛林",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Doubtful Sound",
+  "type": "sight",
+  "strength": 2,
+  "why_en": "Remote quiet fiord",
+  "why_zh": "偏远宁静峡湾",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Lake Gunn Nature Walk",
+  "type": "hike",
+  "strength": 1,
+  "why_en": "Mossy beech forest loop",
+  "why_zh": "苔藓山毛榉林环线",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Humboldt Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_en": "Tall falls in Hollyford Valley",
+  "why_zh": "霍利福德高瀑布",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Niagara Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_en": "Tiny falls with a cheeky name",
+  "why_zh": "名字调皮的小瀑布",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Stirling Point",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Signpost at the end of the road",
+  "why_zh": "公路尽头路标",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Bluff Hill Lookout",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Views over Foveaux Strait",
+  "why_zh": "远眺福沃海峡",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Gemstone Beach",
+  "type": "beach",
+  "strength": 1,
+  "why_en": "Hunt for gemstones on the shore",
+  "why_zh": "海滩寻宝石",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Clifden Suspension Bridge",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Historic bridge over the Waiau",
+  "why_zh": "历史悬索桥",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Waipohatu Falls",
+  "type": "falls",
+  "strength": 1,
+  "why_en": "Rainforest track to twin falls",
+  "why_zh": "雨林通往双瀑",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Observation Rock",
+  "type": "sight",
+  "strength": 1,
+  "why_en": "Sunset view over Halfmoon Bay",
+  "why_zh": "半月湾日落",
+  "source": "en"
+ },
+ {
+  "region": "southland",
+  "name": "Mavora Lakes",
+  "type": "park",
+  "strength": 1,
+  "why_en": "Quiet lakes for camping",
+  "why_zh": "宁静湖畔露营",
+  "source": "en"
+ }
+]
