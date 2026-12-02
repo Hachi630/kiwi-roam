@@ -1,6 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ANIMAL_BY_ID } from '../config/animals';
+import { badgeStates, levelUps, metAnimals, type BadgeState } from '../lib/achievements';
 import { addDraw, deleteUserPlace, loadRecentDraws, loadUserPlaces, putUserPlace } from '../lib/db';
 import { candidates, draw, type DrawFilters, type LatLng, type RelaxHint } from '../lib/draw';
+import { todayISO } from '../lib/format';
 import { loadIndex, type PlaceIndex } from '../lib/places';
 import type { DrawLog, PlaceLite, UserPlace, UserStatus } from '../types';
 
@@ -41,7 +44,10 @@ function writeJSON(key: string, v: unknown) {
   }
 }
 
-export type CheckIn = { visitedOn: string; rating?: UserPlace['rating']; note?: string };
+export type CheckIn = { visitedOn: string; rating?: UserPlace['rating']; note?: string; seen?: string[] };
+
+/** What a check-in just unlocked, for the celebration popup. */
+export type Unlocks = { animals: string[]; badges: BadgeState[] };
 
 type Ctx = {
   index: PlaceIndex | null;
@@ -62,8 +68,13 @@ type Ctx = {
   drawNext: () => void;
   select: (p: PlaceLite | null) => void;
   setStatus: (p: PlaceLite, status: UserStatus | null) => Promise<void>;
-  checkIn: (p: PlaceLite, c: CheckIn) => Promise<void>;
+  /** Resolves true when something was unlocked (Kiwi already cheered). */
+  checkIn: (p: PlaceLite, c: CheckIn) => Promise<boolean>;
   removeCheckIn: (p: PlaceLite) => Promise<void>;
+  badges: BadgeState[];
+  met: Set<string>;
+  unlocks: Unlocks | null;
+  clearUnlocks: () => void;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -96,6 +107,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [shuffle, setShuffle] = useState<PlaceLite[]>([]);
   const [kiwi, say] = useState<KiwiMsg>({ key: 'kiwi.hello' });
   const timer = useRef<number | undefined>(undefined);
+  const [unlocks, setUnlocks] = useState<Unlocks | null>(null);
 
   useEffect(() => {
     loadIndex()
@@ -176,11 +188,43 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [user, save],
   );
 
+  const badgeCtx = useCallback(
+    (u: Map<string, UserPlace>) => ({
+      user: u.values(),
+      byId: index?.byId ?? new Map(),
+      regions: index?.regions ?? {},
+      animals: ANIMAL_BY_ID,
+    }),
+    [index],
+  );
+  const badges = useMemo(() => badgeStates(badgeCtx(user)), [badgeCtx, user]);
+  const met = useMemo(() => metAnimals(user.values()), [user]);
+
   const checkIn = useCallback(
     async (p: PlaceLite, c: CheckIn) => {
-      await save({ placeId: p.id, status: 'visited', ...c, updatedAt: new Date().toISOString() });
+      // drawn and visited on the same day counts as a lucky draw
+      const lucky = draws.some((d) => d.placeId === p.id && todayISO(new Date(d.drawnAt)) === c.visitedOn);
+      const up: UserPlace = {
+        placeId: p.id,
+        status: 'visited',
+        ...c,
+        seen: c.seen?.length ? c.seen : undefined,
+        lucky: lucky || user.get(p.id)?.lucky || undefined,
+        updatedAt: new Date().toISOString(),
+      };
+      const next = new Map(user).set(p.id, up);
+      const newAnimals = [...metAnimals(next.values())].filter((a) => !met.has(a));
+      const newBadges = levelUps(badges, badgeStates(badgeCtx(next)));
+      await save(up);
+      if (newAnimals.length || newBadges.length) {
+        setUnlocks({ animals: newAnimals, badges: newBadges });
+        const rare = newAnimals.find((a) => ANIMAL_BY_ID.get(a)?.rarity === 'rare');
+        say(rare ? { key: 'kiwi.rare', params: { name: ANIMAL_BY_ID.get(rare)!.mi } } : { key: 'kiwi.unlock' });
+        return true;
+      }
+      return false;
     },
-    [save],
+    [save, draws, user, met, badges, badgeCtx],
   );
 
   const removeCheckIn = useCallback(
@@ -210,6 +254,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setStatus,
     checkIn,
     removeCheckIn,
+    badges,
+    met,
+    unlocks,
+    clearUnlocks: () => setUnlocks(null),
   };
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

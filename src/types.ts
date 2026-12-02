@@ -21,6 +21,8 @@ export type Place = PlaceLite & {
   summary?: string;
   /** Sights inside this park, folded in by the data script. */
   highlights?: string[];
+  /** Animal ids often seen nearby (iNaturalist), most sightings first. */
+  wildlife?: string[];
   source: 'doc' | 'osm' | 'council';
   sourceUrl?: string;
 };
@@ -33,6 +35,10 @@ export type UserPlace = {
   rating?: 1 | 2 | 3 | 4 | 5;
   visitedOn?: string; // YYYY-MM-DD
   note?: string;
+  /** Animal ids the user met on this visit. */
+  seen?: string[];
+  /** Checked in on the same day the place was drawn. */
+  lucky?: boolean;
   updatedAt: string; // ISO, used for last-write-wins merge when syncing
 };
 

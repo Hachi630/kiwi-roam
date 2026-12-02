@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ANIMAL_BY_ID } from '../config/animals';
 import { haversineKm } from '../lib/draw';
 import { formatDuration, formatKm } from '../lib/format';
 import { loadPlace } from '../lib/places';
 import { useApp } from '../state/AppState';
 import { typeChips } from '../theme/tokens';
 import type { Place, PlaceLite } from '../types';
+import { AnimalArt } from './animals';
 import { CardArt } from './icons';
 
 type Props = {
@@ -60,6 +62,17 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
           <p className="highlights">
             <b>{t('deck.highlights')}</b> {detail.highlights.join(' · ')}
           </p>
+        ) : null}
+        {detail?.wildlife?.length ? (
+          <div className="wildlife" title={t('wildlife.credit')}>
+            <b>{t('wildlife.mightMeet')}</b>
+            {detail.wildlife.slice(0, 4).map((id) => (
+              <span key={id} className="wildlife-chip">
+                <AnimalArt id={id} size={22} />
+                {ANIMAL_BY_ID.get(id)?.mi ?? id}
+              </span>
+            ))}
+          </div>
         ) : null}
         <div className="card-links">
           {up?.status === 'visited' ? (

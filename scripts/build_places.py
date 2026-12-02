@@ -70,7 +70,7 @@ REGIONS: dict[str, tuple[str, int, str]] = {
     "otago": ("Otago", 1640138, "S"),
     "southland": ("Southland", 1640159, "S"),
 }
-DEFAULT_REGIONS = ["auckland", "canterbury"]
+DEFAULT_REGIONS = list(REGIONS)  # all 16 regions
 
 MIN_PARK_AREA_M2 = 50_000  # 5 ha; smaller parks are mostly neighbourhood reserves
 PARK_TILE_DEG = 1.0  # park queries are split into tiles of at most this size

@@ -1,8 +1,27 @@
 {
-  "app": { "name": "Kiwi Roam", "tagline": "Random adventures across Aotearoa" },
-  "nav": { "draw": "Draw", "map": "Island map", "dex": "My dex", "dexShort": "Dex", "language": "Language" },
-  "types": { "hike": "Hike", "beach": "Beach", "park": "Park", "sight": "Sight", "falls": "Falls" },
-  "difficulty": { "easy": "Easy", "medium": "Medium", "hard": "Hard" },
+  "app": {
+    "name": "Kiwi Roam",
+    "tagline": "Random adventures across Aotearoa"
+  },
+  "nav": {
+    "draw": "Draw",
+    "map": "Island map",
+    "dex": "My dex",
+    "dexShort": "Dex",
+    "language": "Language"
+  },
+  "types": {
+    "hike": "Hike",
+    "beach": "Beach",
+    "park": "Park",
+    "sight": "Sight",
+    "falls": "Falls"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
   "duration": {
     "min": "{{count}} min",
     "hr": "{{count}} hr",
@@ -14,7 +33,9 @@
     "day_bucket": "4 hr+",
     "multi": "Multi-day"
   },
-  "distance": { "km": "~{{count}} km" },
+  "distance": {
+    "km": "~{{count}} km"
+  },
   "deck": {
     "drawn": "Picked!",
     "highlights": "Inside:",
@@ -55,7 +76,9 @@
     "relax_distance": "Try a bigger distance?",
     "relax_onlyUnvisited": "Try turning off \"Only new places\"?",
     "relax_recent": "You've drawn them all this week - come back in a few days?",
-    "relax_none": "No places here yet - try another region?"
+    "relax_none": "No places here yet - try another region?",
+    "unlock": "Ooh, you unlocked something new!",
+    "rare": "No way, a {{name}}! That one is rare!"
   },
   "filters": {
     "title": "Filters",
@@ -89,7 +112,10 @@
     "cancel": "Cancel",
     "remove": "Remove check-in",
     "star": "{{count}} star",
-    "star_other": "{{count}} stars"
+    "star_other": "{{count}} stars",
+    "met": "Who did you meet?",
+    "moreAnimals": "More animals",
+    "fewerAnimals": "Show fewer"
   },
   "map": {
     "legend": "Legend",
@@ -113,7 +139,221 @@
     "empty_skipped": "Nothing hidden.",
     "restore": "Restore",
     "show": "Show on map",
-    "stats": "{{visited}} visited · {{want}} saved"
+    "stats": "{{visited}} visited · {{want}} saved",
+    "tab_places": "Places",
+    "tab_animals": "Animals",
+    "tab_badges": "Badges",
+    "animalsMet": "Met {{met}} of {{total}}",
+    "badgesEarned": "{{n}} badges earned",
+    "badgeNext": "Next: {{progress}}/{{next}}",
+    "badgeMax": "Maxed out"
   },
-  "common": { "close": "Close", "error": "Something went wrong, please refresh" }
+  "common": {
+    "close": "Close",
+    "error": "Something went wrong, please refresh"
+  },
+  "animals": {
+    "tui": {
+      "name": "Tūī",
+      "fact": "Two white throat tufts and a voice that mimics almost anything, even phone ringtones.",
+      "hint": "Common in city parks and forests. Check flowering trees."
+    },
+    "kereru": {
+      "name": "NZ pigeon",
+      "fact": "Big, round and noisy in flight. It spreads the seeds of native trees.",
+      "hint": "Forests and leafy suburbs, often eating fruit in tall trees."
+    },
+    "piwakawaka": {
+      "name": "Fantail",
+      "fact": "Loves to follow walkers and snap up the insects they stir up.",
+      "hint": "On almost every bush walk. It will find you."
+    },
+    "korimako": {
+      "name": "Bellbird",
+      "fact": "Its song rings like bells. A star of the dawn chorus.",
+      "hint": "Bush and scrub. Listen for it early in the morning."
+    },
+    "miromiro": {
+      "name": "Tomtit",
+      "fact": "A tiny black-and-white ball of curiosity.",
+      "hint": "Native forest, often on low branches."
+    },
+    "pukeko": {
+      "name": "Pūkeko",
+      "fact": "Bright blue with a red face shield, flicking its white tail as it walks.",
+      "hint": "Wetlands, paddocks and lake edges, even roadsides."
+    },
+    "putangitangi": {
+      "name": "Paradise shelduck",
+      "fact": "Females have white heads, males dark. Usually seen in pairs.",
+      "hint": "Paddocks, lakes and rivers."
+    },
+    "kotare": {
+      "name": "Sacred kingfisher",
+      "fact": "Perches on wires, then dives on its prey.",
+      "hint": "Coasts, estuaries and open country."
+    },
+    "kekeno": {
+      "name": "NZ fur seal",
+      "fact": "Expert sunbathers. Keep 20 metres away.",
+      "hint": "Rocky coasts, especially in the South Island."
+    },
+    "kea": {
+      "name": "Kea",
+      "fact": "The world's only alpine parrot. Clever, cheeky and fond of wiper blades.",
+      "hint": "South Island mountains, like Arthur's Pass."
+    },
+    "kaka": {
+      "name": "Kākā",
+      "fact": "A noisy forest parrot with orange-red underwings.",
+      "hint": "Large native forests and sanctuaries."
+    },
+    "toutouwai": {
+      "name": "NZ robin",
+      "fact": "So bold it may hop right up to your boots.",
+      "hint": "Native forest tracks. Stop and wait a moment."
+    },
+    "weka": {
+      "name": "Weka",
+      "fact": "Flightless and a known thief. Guard your sandwich.",
+      "hint": "Campsites on the West Coast and around the Sounds."
+    },
+    "ruru": {
+      "name": "Morepork",
+      "fact": "Named after its call, \"more-pork\". Comes out at night.",
+      "hint": "Forest edges after dark. Listen for it."
+    },
+    "korora": {
+      "name": "Little penguin",
+      "fact": "The world's smallest penguin, waddling ashore at dusk.",
+      "hint": "Coasts and harbours around dusk."
+    },
+    "takapu": {
+      "name": "Australasian gannet",
+      "fact": "Dives into the sea like an arrow to catch fish.",
+      "hint": "Gannet colonies like Muriwai."
+    },
+    "titiwai": {
+      "name": "Glowworm",
+      "fact": "A fly larva that fishes with glowing threads.",
+      "hint": "Damp banks and caves. Turn off your torch after dark."
+    },
+    "weta": {
+      "name": "Wētā",
+      "fact": "NZ's giant crickets. Some outweigh a mouse.",
+      "hint": "Tree holes and under rocks, busier at night."
+    },
+    "kiwi": {
+      "name": "Kiwi",
+      "fact": "NZ's national bird, with nostrils at the tip of its beak.",
+      "hint": "Night tours or sanctuaries. Rare to spot in the wild."
+    },
+    "hoiho": {
+      "name": "Yellow-eyed penguin",
+      "fact": "One of the rarest penguins, with a yellow band around its eyes.",
+      "hint": "Otago and Catlins coasts. Watch from hides."
+    },
+    "whio": {
+      "name": "Blue duck",
+      "fact": "A duck of fast rivers, featured on the NZ $10 note.",
+      "hint": "Fast-flowing mountain rivers."
+    },
+    "whakahao": {
+      "name": "NZ sea lion",
+      "fact": "The world's rarest sea lion, often napping on beaches.",
+      "hint": "Beaches in Otago and the Catlins."
+    },
+    "tupoupou": {
+      "name": "Hector's dolphin",
+      "fact": "One of the smallest dolphins, with a rounded dorsal fin.",
+      "hint": "Akaroa Harbour and the West Coast."
+    },
+    "tuatara": {
+      "name": "Tuatara",
+      "fact": "A living fossil from the age of dinosaurs that can live past 100.",
+      "hint": "Sanctuaries and predator-free islands."
+    }
+  },
+  "rarity": {
+    "common": "Common",
+    "uncommon": "Uncommon",
+    "rare": "Rare"
+  },
+  "badges": {
+    "explorer": {
+      "name": "Explorer",
+      "desc": "Check in at {{n}} places"
+    },
+    "type_hike": {
+      "name": "Trail walker",
+      "desc": "Walk {{n}} tracks"
+    },
+    "type_beach": {
+      "name": "Beach bum",
+      "desc": "Visit {{n}} beaches"
+    },
+    "type_park": {
+      "name": "Park stroller",
+      "desc": "Visit {{n}} parks"
+    },
+    "type_sight": {
+      "name": "Sightseer",
+      "desc": "Visit {{n}} sights"
+    },
+    "type_falls": {
+      "name": "Waterfall hunter",
+      "desc": "Visit {{n}} waterfalls"
+    },
+    "regions": {
+      "name": "Region hopper",
+      "desc": "Visit {{n}} regions"
+    },
+    "islands": {
+      "name": "Both islands",
+      "desc": "Visit both islands"
+    },
+    "animals": {
+      "name": "Animal friend",
+      "desc": "Meet {{n}} animals"
+    },
+    "birds": {
+      "name": "Birdwatcher",
+      "desc": "Meet {{n}} birds"
+    },
+    "sea": {
+      "name": "Friend of the sea",
+      "desc": "Meet {{n}} sea creatures"
+    },
+    "rare": {
+      "name": "Rare find",
+      "desc": "Meet {{n}} rare animals"
+    },
+    "notes": {
+      "name": "Travel diary",
+      "desc": "Write {{n}} check-in notes"
+    },
+    "lucky": {
+      "name": "Spur of the moment",
+      "desc": "Check in on the day you drew it, {{n}} times"
+    },
+    "weekends": {
+      "name": "Weekend roamer",
+      "desc": "Check in on {{n}} weekends in a row"
+    }
+  },
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold"
+  },
+  "wildlife": {
+    "mightMeet": "You might meet:",
+    "credit": "Sightings from iNaturalist"
+  },
+  "unlock": {
+    "title": "Unlocked!",
+    "newAnimal": "New friend",
+    "newBadge": "New badge",
+    "ok": "Awesome"
+  }
 }

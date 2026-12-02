@@ -17,7 +17,8 @@
   --sticker-lip: #962f3c;
   --card-back1: #fbe8c4;
   --card-back2: #f5d9a8;
-  --font: 'Baloo 2', 'Noto Sans SC', system-ui, sans-serif;
+  /* Nunito is loaded with only ĀāĒēĪīŌōŪū, so it only draws te reo macrons */
+  --font: 'Nunito', 'Baloo 2', 'Noto Sans SC', system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -329,6 +330,65 @@ a { color: #276b49; }
   .bubble { min-height: 0; padding: 8px 14px; }
   .kiwi-row .kiwi-bird { width: 66px; height: 60px; }
   .map-panel { min-height: 0; }
+}
+
+/* ---------- animals & badges ---------- */
+.animal-art.locked { filter: brightness(0) opacity(0.18); }
+.rarity-pill {
+  display: inline-block; padding: 1px 10px; border-radius: 10px; font-size: 12px; font-weight: 800;
+  background: #e8f3ea; color: #276b49;
+}
+.rarity-pill.uncommon { background: #e3eefb; color: #2d6099; }
+.rarity-pill.rare { background: #f8e1f0; color: #8e2f6c; }
+.rarity-pill.tier-bronze { background: #f6e1cc; color: #7a4517; }
+.rarity-pill.tier-silver { background: #e6ebef; color: #46525d; }
+.rarity-pill.tier-gold { background: #fdf0c2; color: #7a5410; }
+
+.wildlife { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--ink-soft); }
+.wildlife b { color: var(--ink); }
+.wildlife-chip { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; }
+
+.met { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.met legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 14px; color: var(--ink-soft); }
+.met-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.met-chip {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px 12px 2px 4px; border: 2px solid var(--panel-lip);
+  border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.met-chip[aria-pressed='true'] { background: #d9f2df; border-color: var(--primary); color: #1e6640; }
+
+.dex-tabs { justify-content: center; }
+.animal-grid, .badge-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.animal-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.animal-card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 12px; gap: 2px; }
+.animal-card .rarity-pill { position: absolute; top: 10px; right: 10px; }
+.animal-card p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+.animal-mi { font-size: 19px; }
+.animal-name { font-size: 13px; font-weight: 700; color: var(--ink-soft); min-height: 1.2em; }
+.animal-card.locked { background: var(--panel-deep); }
+.credit { margin: 0; text-align: center; font-size: 12px; color: var(--ink-soft); }
+.badge-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.badge-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.badge-card.locked .medal { opacity: 0.8; }
+.badge-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-soft); }
+.badge-body b { display: flex; align-items: center; gap: 6px; font-size: 16px; color: var(--ink); }
+.badge-body .bar.small { flex: none; }
+.badge-next { font-weight: 700; }
+
+.unlock { text-align: center; }
+.unlock-title { font-size: 30px !important; color: var(--sticker); }
+.unlock-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 10px; }
+.unlock-item {
+  width: 170px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px;
+  border-radius: 24px; background: #fff; box-shadow: 0 5px 0 var(--panel-lip); font-size: 13px; color: var(--ink-soft);
+  animation: pop-in 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.unlock-item b { font-size: 18px; color: var(--ink); }
+.unlock-item.rarity-rare { box-shadow: 0 5px 0 #e2a8cf, 0 0 0 3px #f8e1f0; }
+.unlock-kind { font-weight: 800; color: var(--sticker); }
+@keyframes pop-in {
+  from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
 /* ---------- mobile ---------- */

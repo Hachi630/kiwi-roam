@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { UnlockDialog } from './components/badges';
 import { CardDeck } from './components/CardDeck';
 import { CheckInDialog } from './components/CheckInDialog';
 import { DexPage, DexWidget } from './components/Dex';
@@ -151,6 +152,7 @@ export default function App() {
 
       <FilterPanel open={filtersOpen} onClose={() => setFiltersOpen(false)} />
       <CheckInDialog place={checkInFor} onClose={() => setCheckInFor(null)} />
+      <UnlockDialog />
     </div>
   );
 }

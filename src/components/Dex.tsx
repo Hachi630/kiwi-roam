@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ANIMALS } from '../config/animals';
+import { tierName } from '../lib/achievements';
 import { useApp } from '../state/AppState';
 import { typeChips } from '../theme/tokens';
 import { PLACE_TYPES, type PlaceLite, type UserPlace } from '../types';
+import { AnimalArt } from './animals';
+import { badgeGoal, Medal } from './badges';
 import { TypeIcon } from './icons';
 
 function useDexStats() {
@@ -56,8 +60,98 @@ export function DexWidget({ onOpen }: { onOpen: () => void }) {
 }
 
 type Tab = 'visited' | 'want' | 'skipped';
+type View = 'places' | 'animals' | 'badges';
+type PageProps = { onShow: (p: PlaceLite) => void; onEdit: (p: PlaceLite) => void };
 
-export function DexPage({ onShow, onEdit }: { onShow: (p: PlaceLite) => void; onEdit: (p: PlaceLite) => void }) {
+export function DexPage(props: PageProps) {
+  const { t } = useTranslation();
+  const [view, setView] = useState<View>('places');
+  return (
+    <div className="dex-page">
+      <div className="seg dex-tabs" role="tablist">
+        {(['places', 'animals', 'badges'] as View[]).map((v) => (
+          <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}>
+            {t(`dex.tab_${v}`)}
+          </button>
+        ))}
+      </div>
+      {view === 'places' && <PlacesView {...props} />}
+      {view === 'animals' && <AnimalsView />}
+      {view === 'badges' && <BadgesView />}
+    </div>
+  );
+}
+
+function AnimalsView() {
+  const { t } = useTranslation();
+  const { met } = useApp();
+  return (
+    <>
+      <header className="panel dex-hero">
+        <h1>{t('dex.tab_animals')}</h1>
+        <p>{t('dex.animalsMet', { met: met.size, total: ANIMALS.length })}</p>
+        <div className="bar">
+          <div style={{ width: `${(met.size / ANIMALS.length) * 100}%` }} />
+        </div>
+      </header>
+      <ul className="animal-grid">
+        {ANIMALS.map((a) => {
+          const got = met.has(a.id);
+          return (
+            <li key={a.id} className={got ? 'panel animal-card' : 'panel animal-card locked'}>
+              <span className={`rarity-pill ${a.rarity}`}>{t(`rarity.${a.rarity}`)}</span>
+              <AnimalArt id={a.id} size={84} locked={!got} />
+              <b className="animal-mi">{got ? a.mi : '???'}</b>
+              <span className="animal-name">{got ? t(`animals.${a.id}.name`) : ''}</span>
+              <p>{got ? t(`animals.${a.id}.fact`) : t(`animals.${a.id}.hint`)}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="credit">{t('wildlife.credit')}</p>
+    </>
+  );
+}
+
+function BadgesView() {
+  const { t } = useTranslation();
+  const { badges } = useApp();
+  const earned = badges.reduce((n, b) => n + b.level, 0);
+  return (
+    <>
+      <header className="panel dex-hero">
+        <h1>{t('dex.tab_badges')}</h1>
+        <p>{t('dex.badgesEarned', { n: earned })}</p>
+      </header>
+      <ul className="badge-grid">
+        {badges.map((b) => {
+          const goal = badgeGoal(b);
+          const tier = tierName(b.def, b.level);
+          return (
+            <li key={b.def.id} className={b.level ? 'panel badge-card' : 'panel badge-card locked'}>
+              <Medal state={b} />
+              <div className="badge-body">
+                <b>
+                  {t(`badges.${b.def.id}.name`)}
+                  {tier && <span className={`rarity-pill tier-${tier}`}>{t(`tiers.${tier}`)}</span>}
+                </b>
+                <span>{t(`badges.${b.def.id}.desc`, { n: goal })}</span>
+                <div className="bar small">
+                  <div style={{ width: `${Math.min(1, b.progress / goal) * 100}%` }} />
+                </div>
+                <span className="badge-next">
+                  {b.next != null ? t('dex.badgeNext', { progress: b.progress, next: b.next }) : t('dex.badgeMax')}
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+function PlacesView({ onShow, onEdit }: PageProps) {
   const { t } = useTranslation();
   const { index, setStatus } = useApp();
   const stats = useDexStats();
@@ -77,7 +171,7 @@ export function DexPage({ onShow, onEdit }: { onShow: (p: PlaceLite) => void; on
   const list = stats[tab];
 
   return (
-    <div className="dex-page">
+    <>
       <header className="panel dex-hero">
         <h1>{t('dex.title')}</h1>
         <p>{t('dex.stats', { visited: stats.visited.length, want: stats.want.length })}</p>
@@ -164,6 +258,6 @@ export function DexPage({ onShow, onEdit }: { onShow: (p: PlaceLite) => void; on
           ))}
         </ul>
       )}
-    </div>
+    </>
   );
 }

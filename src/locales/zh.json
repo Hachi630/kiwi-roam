@@ -1,8 +1,27 @@
 {
-  "app": { "name": "Kiwi Roam", "tagline": "新西兰随机探索" },
-  "nav": { "draw": "抽签", "map": "岛屿地图", "dex": "我的图鉴", "dexShort": "图鉴", "language": "语言" },
-  "types": { "hike": "徒步", "beach": "海滩", "park": "公园", "sight": "景点", "falls": "瀑布" },
-  "difficulty": { "easy": "简单", "medium": "中等", "hard": "困难" },
+  "app": {
+    "name": "Kiwi Roam",
+    "tagline": "新西兰随机探索"
+  },
+  "nav": {
+    "draw": "抽签",
+    "map": "岛屿地图",
+    "dex": "我的图鉴",
+    "dexShort": "图鉴",
+    "language": "语言"
+  },
+  "types": {
+    "hike": "徒步",
+    "beach": "海滩",
+    "park": "公园",
+    "sight": "景点",
+    "falls": "瀑布"
+  },
+  "difficulty": {
+    "easy": "简单",
+    "medium": "中等",
+    "hard": "困难"
+  },
   "duration": {
     "min": "{{count}} 分钟",
     "hr": "{{count}} 小时",
@@ -13,7 +32,9 @@
     "day_bucket": "4 小时以上",
     "multi": "多日"
   },
-  "distance": { "km": "约 {{count}} km" },
+  "distance": {
+    "km": "约 {{count}} km"
+  },
   "deck": {
     "drawn": "抽中啦!",
     "highlights": "园内看点:",
@@ -54,7 +75,9 @@
     "relax_distance": "试试把距离放远一点?",
     "relax_onlyUnvisited": "试试关掉「只抽没去过的」?",
     "relax_recent": "最近 7 天都抽过啦,过几天再来?",
-    "relax_none": "这里暂时没有地点了,换个地区看看?"
+    "relax_none": "这里暂时没有地点了,换个地区看看?",
+    "unlock": "哇!你解锁了新东西,快看看!",
+    "rare": "天哪!你遇到了 {{name}}!这可是稀有动物!"
   },
   "filters": {
     "title": "筛选",
@@ -87,7 +110,10 @@
     "save": "保存",
     "cancel": "取消",
     "remove": "取消打卡",
-    "star": "{{count}} 星"
+    "star": "{{count}} 星",
+    "met": "这次遇到了谁?",
+    "moreAnimals": "更多动物",
+    "fewerAnimals": "收起"
   },
   "map": {
     "legend": "图例",
@@ -111,7 +137,221 @@
     "empty_skipped": "没有被排除的地点。",
     "restore": "恢复",
     "show": "在地图上看",
-    "stats": "{{visited}} 处打卡 · {{want}} 处想去"
+    "stats": "{{visited}} 处打卡 · {{want}} 处想去",
+    "tab_places": "地点",
+    "tab_animals": "动物",
+    "tab_badges": "徽章",
+    "animalsMet": "已遇见 {{met}}/{{total}} 种",
+    "badgesEarned": "已获得 {{n}} 枚徽章",
+    "badgeNext": "下一级: {{progress}}/{{next}}",
+    "badgeMax": "已满级"
   },
-  "common": { "close": "关闭", "error": "出错了,请刷新重试" }
+  "common": {
+    "close": "关闭",
+    "error": "出错了,请刷新重试"
+  },
+  "animals": {
+    "tui": {
+      "name": "簇胸吸蜜鸟",
+      "fact": "喉咙有两团白色绒毛,会模仿各种声音,连手机铃声都学得来。",
+      "hint": "城市公园和森林里很常见,开花的树上找找。"
+    },
+    "kereru": {
+      "name": "新西兰鸠",
+      "fact": "体型大又圆,飞起来翅膀呼呼作响,是森林的播种员。",
+      "hint": "森林和郊区的大树上,吃果子时最容易看到。"
+    },
+    "piwakawaka": {
+      "name": "灰扇尾鹟",
+      "fact": "喜欢跟着徒步的人飞,捉被你惊起的小虫子。",
+      "hint": "几乎每条森林步道都有,它会自己找上你。"
+    },
+    "korimako": {
+      "name": "新西兰钟鸟",
+      "fact": "歌声像铃铛一样清脆,早晨的森林合唱主力。",
+      "hint": "森林和灌木林,清晨听声音找。"
+    },
+    "miromiro": {
+      "name": "小雀鹟",
+      "fact": "黑白配色的小圆球,好奇心很强。",
+      "hint": "原生森林里,常停在低枝上。"
+    },
+    "pukeko": {
+      "name": "紫水鸡",
+      "fact": "亮蓝色羽毛配红色额头,走路时尾巴一翘一翘。",
+      "hint": "湿地、草地和湖边,路边也常见。"
+    },
+    "putangitangi": {
+      "name": "天堂麻鸭",
+      "fact": "雌鸟是白头,雄鸟是黑头,总是成双成对。",
+      "hint": "草地、湖泊和河边。"
+    },
+    "kotare": {
+      "name": "圣翠鸟",
+      "fact": "喜欢停在电线上,看准了就俯冲抓猎物。",
+      "hint": "海边、河口和开阔地带。"
+    },
+    "kekeno": {
+      "name": "新西兰海狗",
+      "fact": "晒太阳的高手,请保持 20 米距离。",
+      "hint": "岩石海岸,南岛尤其多。"
+    },
+    "kea": {
+      "name": "啄羊鹦鹉",
+      "fact": "世界上唯一的高山鹦鹉,聪明又调皮,会拆你的雨刷。",
+      "hint": "南岛高山地区,如亚瑟隘口。"
+    },
+    "kaka": {
+      "name": "卡卡鹦鹉",
+      "fact": "叫声很吵的森林鹦鹉,翅膀下面是橙红色。",
+      "hint": "大片原生森林和保护区。"
+    },
+    "toutouwai": {
+      "name": "新西兰鸲鹟",
+      "fact": "胆子很大,可能会跳到你的鞋子旁边。",
+      "hint": "原生森林步道,停下来等一等。"
+    },
+    "weka": {
+      "name": "新西兰秧鸡",
+      "fact": "不会飞但很会偷东西,看好你的三明治。",
+      "hint": "南岛西海岸和峡湾一带的营地。"
+    },
+    "ruru": {
+      "name": "布克鹰鸮",
+      "fact": "名字来自它的叫声\"more-pork\",晚上才出来。",
+      "hint": "森林边缘,天黑后听声音。"
+    },
+    "korora": {
+      "name": "小蓝企鹅",
+      "fact": "世界上最小的企鹅,傍晚上岸回家。",
+      "hint": "海岸和港湾,黄昏时分。"
+    },
+    "takapu": {
+      "name": "澳洲鲣鸟",
+      "fact": "从高空像箭一样扎进海里抓鱼。",
+      "hint": "鲣鸟繁殖地,如 Muriwai。"
+    },
+    "titiwai": {
+      "name": "新西兰萤火虫",
+      "fact": "其实是一种小虫的幼虫,用发光的丝线捕食。",
+      "hint": "潮湿的河岸和洞穴,天黑后关掉手电。"
+    },
+    "weta": {
+      "name": "沙螽",
+      "fact": "新西兰的\"大号蟋蟀\",有的比老鼠还重。",
+      "hint": "森林里的树洞和石头下,晚上更活跃。"
+    },
+    "kiwi": {
+      "name": "几维鸟",
+      "fact": "新西兰的国鸟,鼻孔长在喙尖上,靠闻找吃的。",
+      "hint": "夜间导览或保护区,野外很难遇到。"
+    },
+    "hoiho": {
+      "name": "黄眼企鹅",
+      "fact": "世界上最稀有的企鹅之一,眼睛周围有一圈黄色。",
+      "hint": "奥塔哥和卡特林斯海岸,请在观鸟屋里看。"
+    },
+    "whio": {
+      "name": "蓝鸭",
+      "fact": "只生活在湍急河流里的鸭子,印在新西兰 10 元纸币上。",
+      "hint": "山区湍急的河流。"
+    },
+    "whakahao": {
+      "name": "新西兰海狮",
+      "fact": "世界上最稀有的海狮,常在沙滩上打瞌睡。",
+      "hint": "奥塔哥和卡特林斯的沙滩。"
+    },
+    "tupoupou": {
+      "name": "贺氏海豚",
+      "fact": "世界上最小的海豚之一,背鳍圆圆的。",
+      "hint": "坎特伯雷 Akaroa 港和西海岸。"
+    },
+    "tuatara": {
+      "name": "楔齿蜥",
+      "fact": "恐龙时代留下的活化石,可以活 100 多年。",
+      "hint": "保护区和无天敌的小岛。"
+    }
+  },
+  "rarity": {
+    "common": "常见",
+    "uncommon": "少见",
+    "rare": "稀有"
+  },
+  "badges": {
+    "explorer": {
+      "name": "探险家",
+      "desc": "打卡 {{n}} 个地方"
+    },
+    "type_hike": {
+      "name": "步道行者",
+      "desc": "走完 {{n}} 条徒步路线"
+    },
+    "type_beach": {
+      "name": "海滩达人",
+      "desc": "打卡 {{n}} 个海滩"
+    },
+    "type_park": {
+      "name": "公园漫步",
+      "desc": "打卡 {{n}} 个公园"
+    },
+    "type_sight": {
+      "name": "景点收藏家",
+      "desc": "打卡 {{n}} 个景点"
+    },
+    "type_falls": {
+      "name": "瀑布猎人",
+      "desc": "打卡 {{n}} 个瀑布"
+    },
+    "regions": {
+      "name": "大区旅人",
+      "desc": "去过 {{n}} 个大区"
+    },
+    "islands": {
+      "name": "南来北往",
+      "desc": "南北岛都去过"
+    },
+    "animals": {
+      "name": "动物朋友",
+      "desc": "遇见 {{n}} 种动物"
+    },
+    "birds": {
+      "name": "观鸟家",
+      "desc": "遇见 {{n}} 种鸟"
+    },
+    "sea": {
+      "name": "海洋之友",
+      "desc": "遇见 {{n}} 种海洋动物"
+    },
+    "rare": {
+      "name": "稀有发现",
+      "desc": "遇见 {{n}} 种稀有动物"
+    },
+    "notes": {
+      "name": "旅行日记",
+      "desc": "写 {{n}} 篇打卡笔记"
+    },
+    "lucky": {
+      "name": "说走就走",
+      "desc": "抽中当天就去打卡 {{n}} 次"
+    },
+    "weekends": {
+      "name": "周末不宅",
+      "desc": "连续 {{n}} 个周末出门打卡"
+    }
+  },
+  "tiers": {
+    "bronze": "铜",
+    "silver": "银",
+    "gold": "金"
+  },
+  "wildlife": {
+    "mightMeet": "这里可能遇到:",
+    "credit": "动物记录来自 iNaturalist"
+  },
+  "unlock": {
+    "title": "解锁啦!",
+    "newAnimal": "新伙伴",
+    "newBadge": "新徽章",
+    "ok": "太棒了"
+  }
 }
