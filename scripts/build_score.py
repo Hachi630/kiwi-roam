@@ -62,7 +62,13 @@ GUIDE_BOTH = 4
 # a region always gets a few top picks, so drawing there still feels curated
 TOP_SCORE = 22
 REC_SCORE = 12
+TWIN_KM = 3.0  # entries this close that share a guide entry or article are one attraction
 TOP_PER_REGION_MIN = 8
+
+
+def dist_km(a: dict, b: dict) -> float:
+    dx = (a["lng"] - b["lng"]) * math.cos(math.radians((a["lat"] + b["lat"]) / 2))
+    return 111.2 * math.hypot(a["lat"] - b["lat"], dx)
 
 
 def load_json(path: Path, default):
@@ -265,12 +271,33 @@ def main() -> None:
     by_region: dict[str, list[dict]] = defaultdict(list)
     for p in places:
         by_region[p["region"]].append(p)
+    def same_spot(a: dict, b: dict) -> bool:
+        """Two entries for one attraction (a beach and its lookout, an OSM
+        node and the DOC walk): close together and sharing a guide entry or a
+        Wikipedia article."""
+        if dist_km(a, b) > TWIN_KM:
+            return False
+        ga = {w.get("en") for w in whys[a["id"]] if w["k"] == "guide"}
+        gb = {w.get("en") for w in whys[b["id"]] if w["k"] == "guide"}
+        ta, tb = titles.get(a["id"]), titles.get(b["id"])
+        na, nb = norm(a["name"]).strip(), norm(b["name"]).strip()
+        named_alike = bool(na and nb) and (na in nb or nb in na)
+        return bool(ga & gb) or (ta is not None and ta == tb) or named_alike
+
+    twins = 0
     for pool in by_region.values():
         ranked = sorted(pool, key=lambda p: -scores[p["id"]])
+        tops: list[dict] = []
         for i, p in enumerate(ranked):
             sc = scores[p["id"]]
             # a top pick must have something to say on its card
             if whys[p["id"]] and (sc >= TOP_SCORE or (i < TOP_PER_REGION_MIN and sc >= REC_SCORE)):
+                # the same attraction is drawn once: only its best entry is top
+                if any(same_spot(p, q) for q in tops):
+                    tier[p["id"]] = "rec"
+                    twins += 1
+                    continue
+                tops.append(p)
                 tier[p["id"]] = "top"
             elif sc >= REC_SCORE:
                 tier[p["id"]] = "rec"
@@ -303,6 +330,7 @@ def main() -> None:
     counts = defaultdict(lambda: defaultdict(int))
     for p in places:
         counts[p["region"]][tier.get(p["id"], "all")] += 1
+    log(f"duplicate top picks demoted: {twins}")
     for r in sorted(counts):
         c = counts[r]
         log(f"  {r:20} top {c['top']:4}  rec {c['rec']:4}  other {c['all']:4}")
