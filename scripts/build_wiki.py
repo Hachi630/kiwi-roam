@@ -112,12 +112,11 @@ def geosearch(p: dict) -> str | None:
             "gslimit": 50,
         },
     )
-    best, best_score = None, 0
+    # only exact names: "Bexley Park" must not borrow the article on the suburb Bexley
     for r in data.get("query", {}).get("geosearch", []):
-        sc = title_score(p["name"], r["title"])
-        if sc > best_score:
-            best, best_score = r["title"], sc
-    return best
+        if title_score(p["name"], r["title"]) == 3:
+            return r["title"]
+    return None
 
 
 def main() -> None:
