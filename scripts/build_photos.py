@@ -84,12 +84,15 @@ session.headers.update(HEADERS)
 
 def api(url: str, params: dict) -> dict:
     params = {"format": "json", "formatversion": 2, "maxlag": 5, **params}
-    for attempt in range(6):
+    for attempt in range(8):
         try:
             r = session.get(url, params=params, timeout=40)
             if r.status_code == 200:
                 data = r.json()
                 if data.get("error", {}).get("code") == "maxlag":
+                    # Wikidata's lag can sit above 5 s for hours (query service
+                    # lag); we only read, so accept a little more each time
+                    params["maxlag"] = min(30, params["maxlag"] + 5)
                     raise RuntimeError("maxlag")
                 time.sleep(PAUSE_S)
                 return data

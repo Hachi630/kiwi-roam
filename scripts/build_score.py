@@ -33,7 +33,7 @@ import urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
-from build_photos import CACHE, PLACES, log, norm, osm_tags, session
+from build_photos import CACHE, GENERIC, PLACES, log, norm, osm_tags, session
 from build_wiki import geosearch as wiki_geosearch
 from build_wiki import title_score
 
@@ -50,16 +50,19 @@ GREAT_WALKS = {
     Hump Ridge Track|Tuatapere Hump Ridge Track""".split("|")
 }
 
-DULL = re.compile(r"\b(memorial|pump|reservoir|cemetery|substation|observation post|carpark|car park|toilets?|depot|quarry)\b")
+DULL = re.compile(
+    r"\b(memorial|pump|reservoir|cemetery|substation|observation post|carpark|car park|toilets?|depot|quarry|"
+    r"tours?|cruises?|hire|rentals?|ltd|limited|cafe|shop|store|motel|lodge|holiday park)\b"
+)
 
 GUIDE_POINTS = {1: 6, 2: 10, 3: 14}
 # listed by both the English and the Chinese lists
 GUIDE_BOTH = 4
 
 # a region always gets a few top picks, so drawing there still feels curated
-TOP_SCORE = 30
+TOP_SCORE = 22
 REC_SCORE = 12
-TOP_PER_REGION_MIN = 6
+TOP_PER_REGION_MIN = 8
 
 
 def load_json(path: Path, default):
@@ -93,6 +96,24 @@ def forum_entries() -> list[dict]:
     return out
 
 
+DIRECTIONS = {"north", "south", "east", "west", "upper", "lower", "inner", "outer"}
+
+
+def name_keys(name: str) -> set[frozenset[str]]:
+    """Distinctive-word sets of a name and of each part of a dual name
+    ("Te Henga / Bethells Beach"). Type words, directions and short words
+    are left out, so "Kitekite Falls" ~ "Kitekite Track"."""
+    parts = [name, *re.split(r"\s*/\s*|\s+-\s+|\s*\(", name)]
+    keys = set()
+    for part in parts:
+        words = frozenset(
+            w for w in norm(part.replace(")", "")).split() if len(w) >= 3 and w not in GENERIC and w not in DIRECTIONS
+        )
+        if words:
+            keys.add(words)
+    return keys
+
+
 def match_forum(entries: list[dict], places: list[dict]) -> dict[str, list[dict]]:
     """place id -> forum entries that name it (same region first, else anywhere)."""
     by_region: dict[str, list[dict]] = defaultdict(list)
@@ -101,20 +122,39 @@ def match_forum(entries: list[dict], places: list[dict]) -> dict[str, list[dict]
     hits: dict[str, list[dict]] = defaultdict(list)
     unmatched = []
     for e in entries:
-        # "Maungawhau / Mount Eden", "Te Apiti - Manawatu Gorge": try each part too
-        names = [e["name"], *(x.strip() for x in re.split(r"\s*/\s*|\s+-\s+", e["name"]) if x.strip())]
+        wants = name_keys(e["name"])
 
-        def find(pool):
-            for want in (3, 2):
-                got = [p for p in pool if any(title_score(n, p["name"]) == want for n in names)]
-                if got:
-                    return got
-            return []
+        def find(pool, loose=True):
+            # exact name first, else the same distinctive words ("Piha Beach" ~ "North Piha Beach")
+            # exact, or a te reo name in front of the English one ("Mautohe Cathedral Cove")
+            tail = " " + norm(e["name"]).strip()
+            exact = [
+                p
+                for p in pool
+                if title_score(e["name"], p["name"]) == 3
+                or (not DULL.search(norm(p["name"])) and (" " + norm(p["name"]).strip()).endswith(tail))
+            ]
+            if exact or not loose:
+                return exact
+            # every distinctive word of the list's name appears in the place's name
+            # ("Cathedral Cove" ~ "Mautohe Cathedral Cove Track"), but not for
+            # commercial spots, and not when the name fits too many places
+            got = [
+                p
+                for p in pool
+                if not DULL.search(norm(p["name"]))
+                # a single word ("Pukaki", "Cave") is too loose to be found inside a longer name:
+                # then the distinctive words must be exactly the same
+                and any((w <= k if len(w) > 1 else w == k) for w in wants for k in name_keys(p["name"]))
+            ]
+            same_type = [p for p in got if p["type"] == e.get("type")]
+            got = same_type or got
+            return got if len(got) <= 3 else []
 
         found = find(by_region.get(e.get("region", ""), []))
         if not found:
             # the list may file a place under a neighbouring region; only trust a unique name
-            anywhere = find(places)
+            anywhere = find(places, loose=False)
             found = anywhere if len({p["region"] for p in anywhere}) == 1 else []
         if not found:
             unmatched.append(f"{e['source']}:{e.get('region')}:{e['name']}")
@@ -173,7 +213,7 @@ def main() -> None:
         why: list[dict] = []
         n = norm(p["name"]).strip()
 
-        if n in GREAT_WALKS:
+        if n in GREAT_WALKS and p["type"] == "hike":
             s += 30
             why.append({"k": "greatWalk"})
 
@@ -214,6 +254,8 @@ def main() -> None:
             s += 2
         if DULL.search(norm(p["name"])):
             s -= 8
+        if p.get("source") == "osm" and p["name"] == p["name"].lower():
+            s -= 10  # all-lower-case OSM names are usually signs or stray tags
 
         scores[pid] = max(0, min(100, round(s)))
         whys[pid] = why
@@ -227,7 +269,8 @@ def main() -> None:
         ranked = sorted(pool, key=lambda p: -scores[p["id"]])
         for i, p in enumerate(ranked):
             sc = scores[p["id"]]
-            if sc >= TOP_SCORE or (i < TOP_PER_REGION_MIN and sc >= REC_SCORE):
+            # a top pick must have something to say on its card
+            if whys[p["id"]] and (sc >= TOP_SCORE or (i < TOP_PER_REGION_MIN and sc >= REC_SCORE)):
                 tier[p["id"]] = "top"
             elif sc >= REC_SCORE:
                 tier[p["id"]] = "rec"
