@@ -150,7 +150,8 @@
     "badgesEarned": "已获得 {{n}} 枚徽章",
     "badgeNext": "下一级: {{progress}}/{{next}}",
     "badgeMax": "已满级",
-    "tab_passport": "护照"
+    "tab_passport": "护照",
+    "tab_shelf": "纪念品"
   },
   "common": {
     "close": "关闭",
@@ -362,7 +363,9 @@
     "stamped": "盖章!",
     "newStamp": "新印章已收进护照",
     "levelUp": "Kiwi 升到 Lv.{{level}} 啦!",
-    "newOutfit": "衣柜里多了: {{items}}"
+    "newOutfit": "衣柜里多了: {{items}}",
+    "newSouvenir": "新纪念品",
+    "newItem": "新装扮"
   },
   "passport": {
     "title": "Kiwi 护照",
@@ -391,8 +394,40 @@
     "backpack": "小背包",
     "sunglasses": "墨镜",
     "pole": "登山杖",
+    "beanie": "毛线帽",
     "flower": "小花",
-    "crown": "皇冠"
+    "map": "纸地图",
+    "crown": "皇冠",
+    "compass": "指南针项链",
+    "golden": "金色羽毛",
+    "bandana": "三角巾",
+    "aurora": "南极光背景",
+    "explorer": "探险帽",
+    "lantern": "小提灯",
+    "midnight": "午夜羽毛",
+    "headlamp": "头灯",
+    "stars": "星空背景",
+    "starcrown": "星星头冠",
+    "iceaxe": "冰镐",
+    "surfboard": "冲浪板",
+    "picnic": "野餐篮",
+    "camera": "相机",
+    "leafbrella": "叶子伞",
+    "alps": "雪山背景",
+    "binoculars": "望远镜",
+    "notebook": "手账本",
+    "clover": "四叶草",
+    "keafeather": "Kea 羽毛",
+    "tuituft": "Tūī 白绒球",
+    "ocean": "海蓝羽毛",
+    "beachball": "沙滩球",
+    "kete": "编织包",
+    "kite": "风筝",
+    "goldpan": "淘金盘",
+    "goggles": "滑雪镜",
+    "pohutukawa": "Pōhutukawa 花冠",
+    "autumnleaf": "秋叶",
+    "starcape": "Matariki 星星斗篷"
   },
   "kiwiCard": {
     "open": "查看 Kiwi 的等级和任务",
@@ -401,6 +436,117 @@
     "quests": "本周任务",
     "resets": "每周一换新任务",
     "wardrobe": "Kiwi 的衣柜",
-    "unlockAt": "Lv.{{level}} 解锁"
+    "unlockAt": "解锁条件: {{how}}"
+  },
+  "photo": {
+    "credit": "照片: {{credit}} · {{licence}}",
+    "aerial": "航拍: LINZ (CC BY 4.0)"
+  },
+  "wardrobe": {
+    "all": "全部",
+    "slots": {
+      "head": "头饰",
+      "face": "脸部",
+      "neck": "颈部",
+      "back": "背部",
+      "hand": "手持",
+      "colour": "毛色",
+      "bg": "背景"
+    },
+    "count": "已解锁 {{n}}/{{total}}",
+    "level": "Lv.{{level}}",
+    "badge": "{{badge}}{{tier}}章",
+    "animal": "遇见 {{name}}",
+    "region": "去 {{region}}",
+    "season": {
+      "pohutukawa": "12-1 月打卡",
+      "autumnleaf": "3-5 月打卡",
+      "starcape": "Matariki 期间打卡"
+    },
+    "limited": "限时",
+    "new": "新"
+  },
+  "souvenirs": {
+    "northland": {
+      "name": "灯塔",
+      "desc": "最北端的灯塔守着两片海交汇的地方。"
+    },
+    "auckland": {
+      "name": "城市塔",
+      "desc": "从帆船之都的高塔上俯瞰海港。"
+    },
+    "waikato": {
+      "name": "萤火虫罐",
+      "desc": "地下洞穴里的点点蓝光。"
+    },
+    "bay-of-plenty": {
+      "name": "地热喷泉",
+      "desc": "咕嘟咕嘟冒着热气的地热区。"
+    },
+    "gisborne": {
+      "name": "第一缕日出",
+      "desc": "世界上最早看到日出的城市之一。"
+    },
+    "hawkes-bay": {
+      "name": "装饰艺术扇",
+      "desc": "Napier 满城的装饰艺术风建筑。"
+    },
+    "taranaki": {
+      "name": "雪顶火山",
+      "desc": "形状几乎完美的圆锥形火山。"
+    },
+    "manawatu-whanganui": {
+      "name": "河上船桨",
+      "desc": "在 Whanganui 河上划船的回忆。"
+    },
+    "wellington": {
+      "name": "红色缆车",
+      "desc": "风城的缆车爬上植物园的山坡。"
+    },
+    "tasman": {
+      "name": "海上皮划艇",
+      "desc": "金色海滩之间划皮划艇。"
+    },
+    "nelson": {
+      "name": "阳光苹果",
+      "desc": "阳光最充足的地方长出的苹果。"
+    },
+    "marlborough": {
+      "name": "一串葡萄",
+      "desc": "一望无际的葡萄园。"
+    },
+    "west-coast": {
+      "name": "千层饼岩",
+      "desc": "像一摞松饼的海边岩石。"
+    },
+    "canterbury": {
+      "name": "小绵羊",
+      "desc": "大平原上悠闲的绵羊。"
+    },
+    "otago": {
+      "name": "山间缆车",
+      "desc": "坐缆车看湖光山色。"
+    },
+    "southland": {
+      "name": "生蚝",
+      "desc": "最南端的海里捞上来的生蚝。"
+    }
+  },
+  "shelf": {
+    "title": "Kiwi 的纪念品架",
+    "count": "{{n}}/{{total}} 个大区",
+    "hint": "每去一个新大区打卡,就能带回一件当地纪念品。",
+    "locked": "去 {{region}} 打卡解锁"
+  },
+  "share": {
+    "button": "分享护照",
+    "making": "生成中...",
+    "title": "我的新西兰护照",
+    "subtitle": "和 Kiwi 一起探索 Aotearoa",
+    "stamps": "印章",
+    "regions": "大区",
+    "animals": "动物伙伴",
+    "explored": "已探索",
+    "recent": "最近的印章"
   }
 }

@@ -7,6 +7,7 @@ import { useApp } from '../state/AppState';
 import { typeIcons } from '../theme/tokens';
 import { AnimalArt } from './animals';
 import { KiwiBird } from './icons';
+import { REGION_NAMES, SouvenirArt } from './souvenirs';
 import { Stamp } from './stamps';
 
 const ICONS: Record<BadgeId, string> = {
@@ -73,7 +74,12 @@ export function UnlockDialog() {
         <>
           <h2 className="unlock-title">
             {t(
-              unlocks.animals.length || unlocks.badges.length || unlocks.quests.length || unlocks.level
+              unlocks.animals.length ||
+                unlocks.badges.length ||
+                unlocks.quests.length ||
+                unlocks.outfits.length ||
+                unlocks.souvenir ||
+                unlocks.level
                 ? 'unlock.title'
                 : 'unlock.stamped',
             )}
@@ -121,6 +127,25 @@ export function UnlockDialog() {
                 </div>
               );
             })}
+            {unlocks.souvenir && (
+              <div className="unlock-item" style={{ animationDelay: `${(unlocks.animals.length + unlocks.badges.length) * 120}ms` }}>
+                <span className="unlock-kind">{t('unlock.newSouvenir')}</span>
+                <SouvenirArt region={unlocks.souvenir} size={84} />
+                <b>{t(`souvenirs.${unlocks.souvenir}.name`)}</b>
+                <span>{REGION_NAMES[unlocks.souvenir]}</span>
+              </div>
+            )}
+            {unlocks.outfits.map((id, i) => (
+              <div
+                key={id}
+                className="unlock-item"
+                style={{ animationDelay: `${(unlocks.animals.length + unlocks.badges.length + 1 + i) * 120}ms` }}
+              >
+                <span className="unlock-kind">{t('unlock.newItem')}</span>
+                <KiwiBird size={84} outfit={[id]} scene />
+                <b>{t(`outfits.${id}`)}</b>
+              </div>
+            ))}
           </div>
           {unlocks.quests.length > 0 && (
             <ul className="quest-list unlock-quests">
@@ -137,12 +162,9 @@ export function UnlockDialog() {
           )}
           {unlocks.level && (
             <div className="unlock-level">
-              <KiwiBird size={96} outfit={unlocks.outfits.length ? unlocks.outfits.slice(-1) : outfit} />
+              <KiwiBird size={96} outfit={outfit} scene />
               <div>
                 <b>{t('unlock.levelUp', { level: unlocks.level })}</b>
-                {unlocks.outfits.length > 0 && (
-                  <span>{t('unlock.newOutfit', { items: unlocks.outfits.map((o) => t(`outfits.${o}`)).join(' · ') })}</span>
-                )}
               </div>
             </div>
           )}

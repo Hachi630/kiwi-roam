@@ -1,6 +1,7 @@
 import type { Animal } from '../config/animals';
 import type { PlaceLite, PlaceType, UserPlace } from '../types';
 import { badgeStates, metAnimals, type BadgeCtx } from './achievements';
+import { LEVELS } from './wardrobe';
 
 /** Weekly quests, XP and Kiwi levels. Everything is derived from check-ins:
  *  each week's quests are picked from its Monday's date, so past weeks can be
@@ -36,8 +37,6 @@ export const QUEST_POOL: QuestId[] = [
 export const QUESTS_PER_WEEK = 3;
 export const XP = { visit: 10, animal: 15, rareAnimal: 25, badgeTier: 20, quest: 30 } as const;
 
-/** XP needed to reach each level (index 0 = level 1). */
-export const LEVELS = [0, 50, 120, 220, 350, 520, 740, 1000, 1300, 1650];
 
 const DAY = 86_400_000;
 const toDay = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / DAY;
@@ -137,23 +136,4 @@ export function progressOf(ctx: BadgeCtx): Progress {
     completedQuests(ctx).size * XP.quest;
   const level = LEVELS.filter((t) => xp >= t).length;
   return { xp, level, levelXp: LEVELS[level - 1], nextXp: LEVELS[level] };
-}
-
-/** Kiwi's wardrobe. One item per slot is worn at a time. */
-export type Outfit = { id: string; level: number; slot: 'head' | 'neck' | 'back' | 'face' | 'hand' };
-export const OUTFITS: Outfit[] = [
-  { id: 'scarf', level: 2, slot: 'neck' },
-  { id: 'hat', level: 3, slot: 'head' },
-  { id: 'backpack', level: 4, slot: 'back' },
-  { id: 'sunglasses', level: 5, slot: 'face' },
-  { id: 'pole', level: 6, slot: 'hand' },
-  { id: 'flower', level: 8, slot: 'head' },
-  { id: 'crown', level: 10, slot: 'head' },
-];
-
-/** Put an item on (replacing whatever is in its slot) or take it off. */
-export function toggleOutfit(worn: string[], id: string): string[] {
-  if (worn.includes(id)) return worn.filter((w) => w !== id);
-  const slot = OUTFITS.find((o) => o.id === id)?.slot;
-  return [...worn.filter((w) => OUTFITS.find((o) => o.id === w)?.slot !== slot), id];
 }

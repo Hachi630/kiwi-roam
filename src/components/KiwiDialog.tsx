@@ -1,15 +1,41 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { OUTFITS, XP } from '../lib/quests';
+import { ANIMAL_BY_ID } from '../config/animals';
+import { todayISO } from '../lib/format';
+import { XP } from '../lib/quests';
+import { inSeason, ITEMS, SLOTS, type Item, type Slot } from '../lib/wardrobe';
 import { useApp } from '../state/AppState';
 import { KiwiBird } from './icons';
+import { ShareButton } from './ShareButton';
 
 type Props = { open: boolean; onClose: () => void };
 
 /** Kiwi's profile: level, this week's quests and the wardrobe. */
 export function KiwiDialog({ open, onClose }: Props) {
   const { t } = useTranslation();
-  const { progress, quests, outfit, wearOutfit } = useApp();
+  const { progress, quests, outfit, wearOutfit, unlocked, index } = useApp();
+  const [slot, setSlot] = useState<Slot | 'all'>('all');
+  const today = todayISO();
+
+  const howTo = (it: Item): string => {
+    const u = it.unlock;
+    switch (u.kind) {
+      case 'level':
+        return t('wardrobe.level', { level: u.level });
+      case 'badge':
+        return t('wardrobe.badge', {
+          badge: t(`badges.${u.badge}.name`),
+          tier: t(`tiers.${(['bronze', 'silver', 'gold'] as const)[u.tier - 1]}`),
+        });
+      case 'animal':
+        return t('wardrobe.animal', { name: ANIMAL_BY_ID.get(u.animal)?.mi ?? u.animal });
+      case 'region':
+        return t('wardrobe.region', { region: index?.regions[u.region]?.name ?? u.region });
+      case 'season':
+        return t(`wardrobe.season.${it.id}`);
+    }
+  };
+  const shown = ITEMS.filter((it) => slot === 'all' || it.slot === slot);
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -25,7 +51,7 @@ export function KiwiDialog({ open, onClose }: Props) {
   return (
     <dialog ref={ref} className="dialog kiwi-dialog" onClose={onClose} onCancel={onClose}>
       <div className="kiwi-profile">
-        <KiwiBird size={120} outfit={outfit} />
+        <KiwiBird size={120} outfit={outfit} scene />
         <div className="kiwi-level">
           <h2>
             {t('kiwi.name')} <span className="level-tag">Lv.{level}</span>
@@ -56,25 +82,38 @@ export function KiwiDialog({ open, onClose }: Props) {
       </section>
 
       <section>
-        <h3>{t('kiwiCard.wardrobe')}</h3>
+        <h3>
+          {t('kiwiCard.wardrobe')}{' '}
+          <span className="wardrobe-count">{t('wardrobe.count', { n: unlocked.size, total: ITEMS.length })}</span>
+        </h3>
+        <div className="wardrobe-slots" role="tablist">
+          {(['all', ...SLOTS] as const).map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={slot === k} onClick={() => setSlot(k)}>
+              {k === 'all' ? t('wardrobe.all') : t(`wardrobe.slots.${k}`)}
+            </button>
+          ))}
+        </div>
         <div className="wardrobe">
-          {OUTFITS.map((o) => {
-            const locked = level < o.level;
-            const on = outfit.includes(o.id);
+          {shown.map((it) => {
+            const locked = !unlocked.has(it.id);
+            const on = outfit.includes(it.id);
+            const limited = it.unlock.kind === 'season' && inSeason(today, it.unlock.from, it.unlock.to);
             return (
               <button
-                key={o.id}
+                key={it.id}
                 type="button"
                 className="wardrobe-item"
                 disabled={locked}
                 aria-pressed={on}
-                onClick={() => wearOutfit(o.id)}
-                title={locked ? t('kiwiCard.unlockAt', { level: o.level }) : t(`outfits.${o.id}`)}
+                onClick={() => wearOutfit(it.id)}
+                title={locked ? t('kiwiCard.unlockAt', { how: howTo(it) }) : t(`outfits.${it.id}`)}
               >
+                {limited && <span className="wardrobe-limited">{t('wardrobe.limited')}</span>}
                 <span className={locked ? 'wardrobe-art locked' : 'wardrobe-art'}>
-                  <KiwiBird size={58} outfit={[o.id]} />
+                  <KiwiBird size={58} outfit={[it.id]} scene={it.slot === 'bg'} />
                 </span>
-                <span>{locked ? `Lv.${o.level}` : t(`outfits.${o.id}`)}</span>
+                <span className="wardrobe-name">{t(`outfits.${it.id}`)}</span>
+                {locked && <span className="wardrobe-how">{howTo(it)}</span>}
               </button>
             );
           })}
@@ -82,6 +121,7 @@ export function KiwiDialog({ open, onClose }: Props) {
       </section>
 
       <div className="dialog-actions">
+        <ShareButton />
         <span className="spacer" />
         <button type="button" className="btn btn-small btn-go" onClick={onClose}>
           {t('common.close')}

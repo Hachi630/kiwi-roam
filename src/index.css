@@ -171,6 +171,16 @@ a { color: #276b49; }
 /* ---------- place card ---------- */
 .place-card { height: 100%; display: flex; flex-direction: column; position: relative; }
 .card-art { width: 100%; height: 210px; flex: none; display: block; }
+.card-photo, .card-aerial { position: relative; overflow: hidden; background: #cfe9e2; }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aerial-anchor { position: absolute; left: 50%; top: 50%; }
+.aerial-anchor img { position: absolute; max-width: none; }
+.aerial-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)); }
+.photo-credit {
+  position: absolute; left: 8px; bottom: 6px; max-width: calc(100% - 16px); padding: 1px 8px; border-radius: 8px;
+  background: rgb(0 0 0 / 0.42); color: #fff; font-size: 10.5px; font-weight: 600; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .sticker {
   position: absolute; right: 16px; top: 14px; padding: 6px 14px; border-radius: 18px;
   background: var(--sticker); color: #fff; font-weight: 800; font-size: 15px;
@@ -405,6 +415,8 @@ a { color: #276b49; }
 }
 .passport-cover h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
 .passport-cover p { margin: 2px 0 0; font-weight: 700; opacity: 0.9; }
+.passport-share { margin-left: auto; flex: none; }
+.passport-cover > div { min-width: 0; }
 .passport-page { padding: 16px 20px; background: #fffdf6 repeating-linear-gradient(0deg, transparent 0 27px, #f1e6cc 27px 28px); }
 .passport-page h2 { margin: 0 0 8px; font-size: 18px; }
 .stamp-grid { display: flex; flex-wrap: wrap; gap: 4px 10px; }
@@ -452,7 +464,7 @@ a { color: #276b49; }
 .quest-list li.done .quest-name { color: var(--ink-soft); }
 .quest-xp { font-size: 12px; color: #7a5410; }
 .quest-reset { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); }
-.wardrobe { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+.wardrobe { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px 8px; padding-top: 6px; }
 .wardrobe-item {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border: 2px solid transparent;
   border-radius: 16px; background: #fff; box-shadow: 0 3px 0 var(--panel-lip); font: inherit; font-size: 12px;
@@ -461,6 +473,21 @@ a { color: #276b49; }
 .wardrobe-item[aria-pressed='true'] { border-color: var(--primary); background: #e8f6ec; }
 .wardrobe-item:disabled { cursor: default; color: var(--ink-soft); background: var(--panel-deep); }
 .wardrobe-art.locked { filter: grayscale(1) opacity(0.4); }
+.wardrobe-item { position: relative; }
+.wardrobe-name { line-height: 1.2; text-align: center; }
+.wardrobe-how { font-size: 10.5px; line-height: 1.2; color: var(--ink-soft); text-align: center; }
+.wardrobe-count { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.wardrobe-limited {
+  position: absolute; top: -6px; right: -4px; z-index: 1; padding: 0 7px; border-radius: 9px; background: var(--sticker);
+  color: #fff; font-size: 11px; font-weight: 800; transform: rotate(8deg); box-shadow: 0 2px 0 var(--sticker-lip);
+}
+.wardrobe-slots { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; padding-bottom: 4px; scrollbar-width: none; }
+.wardrobe-slots button {
+  flex: none; border: 0; padding: 4px 12px; border-radius: 14px; background: var(--panel-deep); color: var(--ink-soft);
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.wardrobe-slots button[aria-selected='true'] { background: var(--primary); color: #fff; }
+.kiwi-profile .kiwi-bird { flex: none; }
 .unlock-quests { margin: 0 auto 12px; max-width: 360px; text-align: left; }
 .unlock-level {
   display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 12px; padding: 10px 16px;
@@ -468,6 +495,23 @@ a { color: #276b49; }
 }
 .unlock-level div { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-soft); }
 .unlock-level b { font-size: 18px; color: #7a5410; }
+
+/* ---------- souvenir shelf ---------- */
+.shelf-panel { padding: 18px 20px 22px; }
+.shelf-head { display: flex; align-items: baseline; gap: 10px; }
+.shelf-head h2 { margin: 0; font-size: 22px; }
+.shelf-hint { margin: 4px 0 16px; color: var(--ink-soft); font-size: 14px; }
+.shelf { display: flex; flex-direction: column; gap: 22px; }
+.shelf-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 8px; position: relative;
+  border-bottom: 10px solid #C9935F; border-radius: 0 0 6px 6px; box-shadow: 0 5px 0 #A87444;
+}
+.shelf-slot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 6px; text-align: center; }
+.shelf-slot b { font-size: 13px; line-height: 1.2; }
+.shelf-slot span { font-size: 11px; color: var(--ink-soft); line-height: 1.2; }
+.shelf-slot.locked b { color: var(--ink-soft); }
+.souvenir-art.locked { filter: brightness(0) opacity(0.15); }
+.souvenir-art:not(.locked) { animation: none; filter: drop-shadow(0 3px 0 rgb(90 70 50 / 0.18)); }
 
 /* ---------- mobile ---------- */
 .bottom-nav { display: none; }

@@ -8,7 +8,7 @@ import { useApp } from '../state/AppState';
 import { typeChips } from '../theme/tokens';
 import type { Place, PlaceLite } from '../types';
 import { AnimalArt } from './animals';
-import { CardArt } from './icons';
+import { PlaceCover } from './PlaceCover';
 
 type Props = {
   place: PlaceLite;
@@ -40,7 +40,7 @@ export function PlaceCard({ place, sticker, compact, onCheckIn }: Props) {
 
   return (
     <article className={compact ? 'place-card compact' : 'place-card'}>
-      {!compact && <CardArt type={place.type} />}
+      {!compact && <PlaceCover place={place} detail={detail} />}
       {sticker && <div className="sticker">{t('deck.drawn')}</div>}
       <div className="place-body">
         <h2 className="place-name">{place.name}</h2>

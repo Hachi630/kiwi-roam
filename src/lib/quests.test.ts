@@ -7,11 +7,11 @@ import {
   progressOf,
   QUEST_POOL,
   questsForWeek,
-  toggleOutfit,
   weekQuests,
   weekStart,
   XP,
 } from './quests';
+import { toggleItem } from './wardrobe';
 
 const place = (id: string, type: PlaceLite['type'], region = 'auckland'): PlaceLite => ({
   id,
@@ -91,8 +91,8 @@ describe('xp and levels', () => {
 
 describe('outfits', () => {
   it('keeps one item per slot', () => {
-    expect(toggleOutfit([], 'hat')).toEqual(['hat']);
-    expect(toggleOutfit(['hat', 'scarf'], 'crown')).toEqual(['scarf', 'crown']);
-    expect(toggleOutfit(['scarf'], 'scarf')).toEqual([]);
+    expect(toggleItem([], 'hat')).toEqual(['hat']);
+    expect(toggleItem(['hat', 'scarf'], 'crown')).toEqual(['scarf', 'crown']);
+    expect(toggleItem(['scarf'], 'scarf')).toEqual([]);
   });
 });

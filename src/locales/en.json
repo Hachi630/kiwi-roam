@@ -152,7 +152,8 @@
     "badgesEarned": "{{n}} badges earned",
     "badgeNext": "Next: {{progress}}/{{next}}",
     "badgeMax": "Maxed out",
-    "tab_passport": "Passport"
+    "tab_passport": "Passport",
+    "tab_shelf": "Souvenirs"
   },
   "common": {
     "close": "Close",
@@ -364,7 +365,9 @@
     "stamped": "Stamped!",
     "newStamp": "New stamp added to your passport",
     "levelUp": "Kiwi reached Lv.{{level}}!",
-    "newOutfit": "New in the wardrobe: {{items}}"
+    "newOutfit": "New in the wardrobe: {{items}}",
+    "newSouvenir": "New souvenir",
+    "newItem": "New outfit"
   },
   "passport": {
     "title": "Kiwi passport",
@@ -393,8 +396,40 @@
     "backpack": "Backpack",
     "sunglasses": "Sunglasses",
     "pole": "Walking pole",
+    "beanie": "Beanie",
     "flower": "Flower",
-    "crown": "Crown"
+    "map": "Paper map",
+    "crown": "Crown",
+    "compass": "Compass pendant",
+    "golden": "Golden feathers",
+    "bandana": "Bandana",
+    "aurora": "Aurora backdrop",
+    "explorer": "Explorer hat",
+    "lantern": "Lantern",
+    "midnight": "Midnight feathers",
+    "headlamp": "Headlamp",
+    "stars": "Starry backdrop",
+    "starcrown": "Star circlet",
+    "iceaxe": "Ice axe",
+    "surfboard": "Surfboard",
+    "picnic": "Picnic basket",
+    "camera": "Camera",
+    "leafbrella": "Leaf umbrella",
+    "alps": "Alps backdrop",
+    "binoculars": "Binoculars",
+    "notebook": "Notebook",
+    "clover": "Four-leaf clover",
+    "keafeather": "Kea feather",
+    "tuituft": "Tūī tuft",
+    "ocean": "Ocean feathers",
+    "beachball": "Beach ball",
+    "kete": "Woven kete",
+    "kite": "Kite",
+    "goldpan": "Gold pan",
+    "goggles": "Ski goggles",
+    "pohutukawa": "Pōhutukawa crown",
+    "autumnleaf": "Autumn leaf",
+    "starcape": "Matariki star cape"
   },
   "kiwiCard": {
     "open": "See Kiwi's level and quests",
@@ -403,6 +438,117 @@
     "quests": "This week's quests",
     "resets": "New quests every Monday",
     "wardrobe": "Kiwi's wardrobe",
-    "unlockAt": "Unlocks at Lv.{{level}}"
+    "unlockAt": "Unlock: {{how}}"
+  },
+  "photo": {
+    "credit": "Photo: {{credit}} · {{licence}}",
+    "aerial": "Aerial: LINZ (CC BY 4.0)"
+  },
+  "wardrobe": {
+    "all": "All",
+    "slots": {
+      "head": "Head",
+      "face": "Face",
+      "neck": "Neck",
+      "back": "Back",
+      "hand": "Hand",
+      "colour": "Feathers",
+      "bg": "Backdrop"
+    },
+    "count": "{{n}} of {{total}} unlocked",
+    "level": "Lv.{{level}}",
+    "badge": "{{tier}} {{badge}}",
+    "animal": "Meet {{name}}",
+    "region": "Visit {{region}}",
+    "season": {
+      "pohutukawa": "Check in Dec-Jan",
+      "autumnleaf": "Check in Mar-May",
+      "starcape": "Check in at Matariki"
+    },
+    "limited": "Limited",
+    "new": "New"
+  },
+  "souvenirs": {
+    "northland": {
+      "name": "Lighthouse",
+      "desc": "A lighthouse at the top of the country, where two seas meet."
+    },
+    "auckland": {
+      "name": "City tower",
+      "desc": "A tall tower over the City of Sails."
+    },
+    "waikato": {
+      "name": "Glow-worm jar",
+      "desc": "Little blue lights from the caves below."
+    },
+    "bay-of-plenty": {
+      "name": "Geyser",
+      "desc": "Steam and bubbling mud from geothermal country."
+    },
+    "gisborne": {
+      "name": "First sunrise",
+      "desc": "One of the first places on Earth to see the sun rise."
+    },
+    "hawkes-bay": {
+      "name": "Art deco fan",
+      "desc": "From the art deco streets of Napier."
+    },
+    "taranaki": {
+      "name": "Snowy volcano",
+      "desc": "An almost perfect volcanic cone."
+    },
+    "manawatu-whanganui": {
+      "name": "River paddle",
+      "desc": "A paddle from a trip down the Whanganui River."
+    },
+    "wellington": {
+      "name": "Red cable car",
+      "desc": "The cable car up the hill in the windy city."
+    },
+    "tasman": {
+      "name": "Sea kayak",
+      "desc": "Kayaking between golden beaches."
+    },
+    "nelson": {
+      "name": "Sunny apple",
+      "desc": "An apple from one of the sunniest corners of the country."
+    },
+    "marlborough": {
+      "name": "Bunch of grapes",
+      "desc": "From rows and rows of vineyards."
+    },
+    "west-coast": {
+      "name": "Pancake rocks",
+      "desc": "Sea rocks stacked like pancakes."
+    },
+    "canterbury": {
+      "name": "Little sheep",
+      "desc": "A woolly friend from the wide plains."
+    },
+    "otago": {
+      "name": "Gondola",
+      "desc": "A gondola ride over lakes and mountains."
+    },
+    "southland": {
+      "name": "Oyster",
+      "desc": "An oyster from the far southern sea."
+    }
+  },
+  "shelf": {
+    "title": "Kiwi's souvenir shelf",
+    "count": "{{n}} of {{total}} regions",
+    "hint": "Check in somewhere in a new region to bring home a souvenir.",
+    "locked": "Check in in {{region}}"
+  },
+  "share": {
+    "button": "Share passport",
+    "making": "Making...",
+    "title": "My NZ passport",
+    "subtitle": "Exploring Aotearoa with Kiwi",
+    "stamps": "stamps",
+    "regions": "regions",
+    "animals": "animals",
+    "explored": "explored",
+    "recent": "Latest stamps"
   }
 }

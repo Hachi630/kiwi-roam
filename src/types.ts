@@ -14,6 +14,8 @@ export type PlaceLite = {
   durationMin?: number;
 };
 
+export type PlacePhoto = { url: string; credit: string; licence: string; page?: string };
+
 /** Full place from public/places/<region>.geojson. */
 export type Place = PlaceLite & {
   island: 'N' | 'S';
@@ -23,6 +25,8 @@ export type Place = PlaceLite & {
   highlights?: string[];
   /** Animal ids often seen nearby (iNaturalist), most sightings first. */
   wildlife?: string[];
+  /** A real photo (DOC or Wikimedia Commons), with its credit. */
+  photo?: PlacePhoto;
   source: 'doc' | 'osm' | 'council';
   sourceUrl?: string;
 };

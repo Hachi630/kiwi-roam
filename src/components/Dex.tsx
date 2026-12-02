@@ -9,6 +9,8 @@ import { PLACE_TYPES, type PlaceLite, type UserPlace } from '../types';
 import { AnimalArt } from './animals';
 import { badgeGoal, Medal } from './badges';
 import { KiwiBird, TypeIcon } from './icons';
+import { REGION_NAMES, SouvenirArt, SOUVENIRS } from './souvenirs';
+import { ShareButton } from './ShareButton';
 import { Stamp } from './stamps';
 
 function useDexStats() {
@@ -62,7 +64,7 @@ export function DexWidget({ onOpen }: { onOpen: () => void }) {
 }
 
 type Tab = 'visited' | 'want' | 'skipped';
-type View = 'passport' | 'places' | 'animals' | 'badges';
+type View = 'passport' | 'shelf' | 'places' | 'animals' | 'badges';
 type PageProps = { onShow: (p: PlaceLite) => void; onEdit: (p: PlaceLite) => void };
 
 export function DexPage(props: PageProps) {
@@ -71,13 +73,14 @@ export function DexPage(props: PageProps) {
   return (
     <div className="dex-page">
       <div className="seg dex-tabs" role="tablist">
-        {(['passport', 'places', 'animals', 'badges'] as View[]).map((v) => (
+        {(['passport', 'shelf', 'places', 'animals', 'badges'] as View[]).map((v) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}>
             {t(`dex.tab_${v}`)}
           </button>
         ))}
       </div>
       {view === 'passport' && <PassportView onShow={props.onShow} />}
+      {view === 'shelf' && <ShelfView />}
       {view === 'places' && <PlacesView {...props} />}
       {view === 'animals' && <AnimalsView />}
       {view === 'badges' && <BadgesView />}
@@ -106,6 +109,7 @@ function PassportView({ onShow }: { onShow: (p: PlaceLite) => void }) {
             {explored && ` · ${t('map.explored', { pct: formatPct(explored.pct) })}`}
           </p>
         </div>
+        <ShareButton className="btn btn-small btn-want passport-share" />
       </header>
       {byRegion.length === 0 && <p className="panel empty-note">{t('passport.empty')}</p>}
       {byRegion.map((r) => (
@@ -308,5 +312,43 @@ function PlacesView({ onShow, onEdit }: PageProps) {
         </ul>
       )}
     </>
+  );
+}
+
+function ShelfView() {
+  const { t } = useTranslation();
+  const { visited } = useDexStats();
+  const got = new Set(visited.map((v) => v.p.region));
+  const slugs = Object.keys(SOUVENIRS);
+  const rows: string[][] = [];
+  for (let i = 0; i < slugs.length; i += 4) rows.push(slugs.slice(i, i + 4));
+  return (
+    <section className="panel shelf-panel">
+      <header className="shelf-head">
+        <h2>{t('shelf.title')}</h2>
+        <span className="seg-n">{t('shelf.count', { n: slugs.filter((s) => got.has(s)).length, total: slugs.length })}</span>
+      </header>
+      <p className="shelf-hint">{t('shelf.hint')}</p>
+      <div className="shelf">
+        {rows.map((row) => (
+          <div key={row[0]} className="shelf-row">
+            {row.map((slug) => {
+              const has = got.has(slug);
+              return (
+                <div
+                  key={slug}
+                  className={has ? 'shelf-slot' : 'shelf-slot locked'}
+                  title={has ? t(`souvenirs.${slug}.desc`) : t('shelf.locked', { region: REGION_NAMES[slug] })}
+                >
+                  <SouvenirArt region={slug} size={56} locked={!has} />
+                  <b>{has ? t(`souvenirs.${slug}.name`) : '?'}</b>
+                  <span>{REGION_NAMES[slug]}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

@@ -6,15 +6,14 @@ import { candidates, draw, type DrawFilters, type LatLng, type RelaxHint } from 
 import { todayISO } from '../lib/format';
 import {
   completedQuests,
-  OUTFITS,
   progressOf,
-  toggleOutfit,
   weekQuests,
   weekStart,
   type Progress,
   type QuestState,
 } from '../lib/quests';
 import { loadIndex, type PlaceIndex } from '../lib/places';
+import { toggleItem, unlockedItems } from '../lib/wardrobe';
 import type { DrawLog, PlaceLite, UserPlace, UserStatus } from '../types';
 
 export const DRAW_ANIM_MS = 600;
@@ -65,7 +64,8 @@ export type Unlocks = {
   badges: BadgeState[];
   quests: string[]; // quest ids finished by this check-in
   level?: number; // new Kiwi level, if it went up
-  outfits: string[]; // wardrobe items unlocked by that level
+  outfits: string[]; // wardrobe items unlocked by this check-in
+  souvenir?: string; // region slug, on the first visit to a region
 };
 
 type Ctx = {
@@ -98,6 +98,8 @@ type Ctx = {
   quests: QuestState[];
   outfit: string[];
   wearOutfit: (id: string) => void;
+  /** Wardrobe items the user has unlocked. */
+  unlocked: Set<string>;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -232,14 +234,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const met = useMemo(() => metAnimals(user.values()), [user]);
   const progress = useMemo(() => progressOf(badgeCtx(user)), [badgeCtx, user]);
   const quests = useMemo(() => weekQuests(badgeCtx(user), weekStart(todayISO())), [badgeCtx, user]);
-  // only show items the current level allows, in case data was removed
-  const worn = useMemo(
-    () => outfit.filter((id) => (OUTFITS.find((o) => o.id === id)?.level ?? Infinity) <= progress.level),
-    [outfit, progress.level],
-  );
+  const unlocked = useMemo(() => unlockedItems(badgeCtx(user), progress.level), [badgeCtx, user, progress.level]);
+  // only wear what is still unlocked, in case check-ins were removed
+  const worn = useMemo(() => outfit.filter((id) => unlocked.has(id)), [outfit, unlocked]);
   const wearOutfit = useCallback((id: string) => {
     setOutfit((w) => {
-      const next = toggleOutfit(w, id);
+      const next = toggleItem(w, id);
       writeJSON(OUTFIT_KEY, next);
       return next;
     });
@@ -267,11 +267,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         .map((q) => q.split(':')[1]);
       const after = progressOf(badgeCtx(next));
       const levelUp = after.level > progress.level ? after.level : undefined;
-      const newOutfits = levelUp
-        ? OUTFITS.filter((o) => o.level > progress.level && o.level <= after.level).map((o) => o.id)
-        : [];
+      const newOutfits = [...unlockedItems(badgeCtx(next), after.level)].filter((id) => !unlocked.has(id));
+      const visitedRegion = (m: Map<string, UserPlace>) =>
+        [...m.values()].some((u) => u.status === 'visited' && index?.byId.get(u.placeId)?.region === p.region);
+      const souvenir = visitedRegion(user) ? undefined : p.region;
       await save(up);
-      const news = newAnimals.length + newBadges.length + newQuests.length + (levelUp ? 1 : 0);
+      const news =
+        newAnimals.length + newBadges.length + newQuests.length + newOutfits.length + (levelUp ? 1 : 0) + (souvenir ? 1 : 0);
       if (firstVisit || news) {
         setUnlocks({
           stamp: firstVisit ? p : undefined,
@@ -281,6 +283,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           quests: newQuests,
           level: levelUp,
           outfits: newOutfits,
+          souvenir,
         });
         const rare = newAnimals.find((a) => ANIMAL_BY_ID.get(a)?.rarity === 'rare');
         if (rare) say({ key: 'kiwi.rare', params: { name: ANIMAL_BY_ID.get(rare)!.mi } });
@@ -291,7 +294,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       return false;
     },
-    [save, draws, user, met, badges, badgeCtx, progress.level],
+    [save, draws, user, met, badges, badgeCtx, progress.level, unlocked, index],
   );
 
   const removeCheckIn = useCallback(
@@ -329,6 +332,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     quests,
     outfit: worn,
     wearOutfit,
+    unlocked,
   };
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
