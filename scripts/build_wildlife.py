@@ -37,6 +37,9 @@ RADIUS_M = 1500  # land animals
 SEA_RADIUS_M = 3000  # sea animals: beaches and headlands are points on a long coast
 MIN_SIGHTINGS = 2
 MAX_PER_PLACE = 6
+# a place lists at most MAX_PER_PLACE animals; without this the everyday
+# birds seen everywhere would always crowd out a nearby rarity
+RARITY_WEIGHT = {"common": 1.0, "uncommon": 2.0, "rare": 4.0}
 CELL_DEG = 0.05
 
 
@@ -139,7 +142,7 @@ def main() -> None:
             pts += sightings(sci, args.refresh)
         log(f"  {a['id']}: {len(pts)} sightings")
         radius = SEA_RADIUS_M if "sea" in a["tags"] else RADIUS_M
-        grids[a["id"]] = (grid(pts), radius)
+        grids[a["id"]] = (grid(pts), radius, RARITY_WEIGHT[a["rarity"]])
     if args.fetch_only:
         return
 
@@ -151,10 +154,10 @@ def main() -> None:
         for f in fc["features"]:
             lng, lat = f["geometry"]["coordinates"]
             hits = []
-            for aid, (g, radius) in grids.items():
+            for aid, (g, radius, weight) in grids.items():
                 n = count_near(g, lat, lng, radius)
                 if n >= MIN_SIGHTINGS:
-                    hits.append((n, aid))
+                    hits.append((n * weight, aid))
             hits.sort(reverse=True)
             ids = [aid for _, aid in hits[:MAX_PER_PLACE]]
             f["properties"].pop("wildlife", None)

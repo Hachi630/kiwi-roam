@@ -416,6 +416,298 @@ const ART: Record<string, () => ReactNode> = {
       <Blush x={76} y={63} />
     </>
   ),
+  riroriro: () => (
+    <Bird
+      body="#9A9C94"
+      belly="#EDEBE2"
+      head="#8E918A"
+      wing="#7E817A"
+      beak={<path d="M78 37 L87 40 L78 42 Z" fill="#3B3B3B" />}
+      eye={
+        <>
+          <circle cx="68" cy="35" r="3.6" fill="#B23A2E" />
+          <circle cx="68" cy="35" r="2" fill={INK} />
+          <circle cx="68.8" cy="34.2" r="0.7" fill="#fff" />
+        </>
+      }
+      front={<path d="M12 64 l-4 3 M14 67 l-4 4" stroke="#FBF7EE" strokeWidth="2" strokeLinecap="round" />}
+    />
+  ),
+  tauhou: () => (
+    <Bird
+      body="#8FA35A"
+      belly="#E9D9B8"
+      head="#9AAE62"
+      wing="#6E8244"
+      beak={<path d="M78 37 L87 40 L78 42 Z" fill="#3B3B3B" />}
+      front={<circle cx="68" cy="35" r="5.4" fill="none" stroke="#fff" strokeWidth="2.4" />}
+    />
+  ),
+  torea: () => (
+    <>
+      <Shadow />
+      <path d="M40 78 v11 M54 78 v11" stroke="#F0A6A0" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M24 60 L8 66 L12 54 Z" fill="#232323" />
+      <ellipse cx="46" cy="60" rx="26" ry="19" fill="#232323" />
+      <path d="M30 66 Q46 82 66 66 Q60 78 46 79 Q34 78 30 66 Z" fill="#FBF7EE" />
+      <circle cx="62" cy="38" r="15" fill="#232323" />
+      <path d="M74 36 L98 42 L74 44 Z" fill="#E86A2C" />
+      <circle cx="67" cy="35" r="3.6" fill="#E86A2C" />
+      <circle cx="67" cy="35" r="2" fill="#B21F1F" />
+      <circle cx="67.7" cy="34.3" r="0.7" fill="#fff" />
+      <Blush x={60} y={45} />
+    </>
+  ),
+  poaka: () => (
+    <>
+      <Shadow rx={20} />
+      <path d="M44 60 L40 90 M52 60 L58 90" stroke="#F08FA6" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M28 46 L8 50 L14 42 Z" fill="#232323" />
+      <ellipse cx="44" cy="46" rx="20" ry="13" fill="#FBF7EE" />
+      <path d="M26 42 q14 -10 30 0 q-14 8 -30 0 z" fill="#232323" />
+      <path d="M54 40 Q60 36 60 26" stroke="#232323" strokeWidth="9" strokeLinecap="round" fill="none" />
+      <circle cx="62" cy="24" r="11" fill="#FBF7EE" />
+      <path d="M60 14 Q72 12 72 22" fill="#232323" />
+      <path d="M71 24 L94 26" stroke="#232323" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="66" cy="22" r="2.6" fill="#C0392B" />
+      <circle cx="66" cy="22" r="1.4" fill={INK} />
+      <Blush x={61} y={30} />
+    </>
+  ),
+  kawau: () => (
+    <>
+      <Shadow rx={30} />
+      <rect x="40" y="78" width="16" height="14" rx="3" fill="#A98A64" />
+      <path d="M44 70 v8 M52 70 v8" stroke="#2A2A2A" strokeWidth="3" strokeLinecap="round" />
+      <path d="M38 50 Q4 30 6 58 Q22 52 38 60 Z" fill="#2B3236" />
+      <path d="M58 50 Q92 30 92 58 Q76 52 58 60 Z" fill="#2B3236" />
+      <ellipse cx="48" cy="58" rx="12" ry="16" fill="#353D42" />
+      <ellipse cx="50" cy="62" rx="7" ry="10" fill="#FBF7EE" />
+      <circle cx="50" cy="34" r="11" fill="#353D42" />
+      <path d="M58 34 L74 36 Q76 38 72 39 L58 38 Z" fill="#D9B25A" />
+      <Eye x={53} y={32} r={2.4} />
+      <Blush x={48} y={40} />
+    </>
+  ),
+  tarapunga: () => (
+    <Bird
+      body="#FBF7EE"
+      head="#FFFFFF"
+      wing="#B8C2C8"
+      legs="#D7262E"
+      tail={<path d="M24 62 L6 70 L10 58 Z" fill="#232323" />}
+      beak={<path d="M77 37 L91 40 L77 44 Z" fill="#D7262E" />}
+      front={<path d="M28 58 q6 2 10 6" stroke="#232323" strokeWidth="2.4" fill="none" strokeLinecap="round" />}
+    />
+  ),
+  titipounamu: () => (
+    <>
+      <Shadow rx={18} />
+      <rect x="10" y="10" width="20" height="84" rx="6" fill="#8A6B4A" />
+      <path d="M14 30 q6 4 12 0 M14 60 q6 4 12 0" stroke="#7FB069" strokeWidth="3" fill="none" />
+      <path d="M40 70 L34 78" stroke="#6B4B2E" strokeWidth="2.4" strokeLinecap="round" />
+      <ellipse cx="48" cy="56" rx="16" ry="14" fill="#9CC45A" />
+      <ellipse cx="52" cy="62" rx="9" ry="8" fill="#F1EAD0" />
+      <path d="M36 60 L30 66 L38 64 Z" fill="#7FA34A" />
+      <circle cx="58" cy="40" r="12" fill="#A8CC66" />
+      <path d="M69 40 L84 37 L69 43 Z" fill="#3B3B3B" />
+      <path d="M52 37 Q60 34 68 38" stroke="#F1EAD0" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <Eye x={61} y={40} r={2.4} />
+      <Blush x={57} y={47} />
+    </>
+  ),
+  kakariki: () => (
+    <Bird
+      body="#5DB04A"
+      head="#62B850"
+      wing="#3E8F3A"
+      belly="#8ED081"
+      tail={<path d="M24 64 L2 80 L8 64 Z" fill="#3E8F3A" />}
+      beak={<path d="M76 36 Q88 38 84 48 Q80 42 76 43 Z" fill="#8FA2B8" />}
+      front={<path d="M52 24 Q62 18 74 26 Q64 26 56 30 Z" fill="#D9342B" />}
+      eye={
+        <>
+          <circle cx="68" cy="36" r="3.4" fill="#D9342B" />
+          <circle cx="68" cy="36" r="2" fill={INK} />
+          <circle cx="68.7" cy="35.3" r="0.7" fill="#fff" />
+        </>
+      }
+    />
+  ),
+  tuturiwhatu: () => (
+    <>
+      <Shadow />
+      <path d="M2 86 Q20 80 50 84 T98 84 V96 H2 Z" fill="#F7E3A6" />
+      <path d="M42 76 v10 M54 76 v10" stroke="#6B6B6B" strokeWidth="3" strokeLinecap="round" />
+      <path d="M24 58 L10 62 L14 52 Z" fill="#9C8466" />
+      <ellipse cx="48" cy="60" rx="24" ry="18" fill="#B49B7A" />
+      <path d="M32 66 Q48 80 68 64 Q62 78 48 78 Q36 76 32 66 Z" fill="#E8A57A" />
+      <circle cx="62" cy="38" r="14" fill="#B49B7A" />
+      <path d="M58 46 Q66 52 74 44" fill="#FBF7EE" />
+      <path d="M75 37 L88 40 L75 42 Z" fill="#232323" />
+      <path d="M58 34 L76 36" stroke="#5A4632" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+      <Eye x={66} y={36} r={2.8} />
+      <Blush x={60} y={45} />
+    </>
+  ),
+  karearea: () => (
+    <>
+      <Shadow />
+      <path d="M40 80 v9 M53 80 v9" stroke="#E8C23A" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M26 62 L8 76 L14 60 Z" fill="#4A3A30" />
+      <ellipse cx="46" cy="62" rx="25" ry="21" fill="#5A4636" />
+      <ellipse cx="54" cy="68" rx="15" ry="13" fill="#E9D5B4" />
+      <path d="M46 62 l4 3 M54 66 l4 3 M48 72 l4 3 M58 72 l3 3" stroke="#7A5C44" strokeWidth="2" strokeLinecap="round" />
+      <path d="M28 58 q14 -12 28 2 q-13 10 -28 -2 z" fill="#3E302A" />
+      <circle cx="63" cy="38" r="16" fill="#4A3A30" />
+      <path d="M58 44 Q66 54 76 44 Q70 48 64 46 Z" fill="#E9D5B4" />
+      <path d="M76 34 Q88 34 86 46 L80 42 L76 44 Z" fill="#3B3B3B" />
+      <path d="M76 34 L80 36 L76 40 Z" fill="#E8C23A" />
+      <circle cx="68" cy="35" r="4.2" fill="#E8C23A" />
+      <Eye x={68} y={35} r={2.8} />
+      <Blush x={62} y={46} />
+    </>
+  ),
+  mokokakariki: () => (
+    <>
+      <Shadow rx={34} />
+      <path d="M2 82 Q30 74 60 80 T98 76" stroke="#8A6B4A" strokeWidth="8" fill="none" strokeLinecap="round" />
+      <path d="M22 66 Q6 60 8 72 Q12 82 24 74" stroke="#5DBE4E" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path d="M30 70 l-6 10 M44 72 l-2 8 M58 72 l4 8 M68 68 l8 8" stroke="#4FA844" strokeWidth="4" strokeLinecap="round" />
+      <ellipse cx="46" cy="64" rx="26" ry="11" fill="#5DBE4E" />
+      <path d="M30 62 h4 M42 60 h4 M54 62 h4" stroke="#FBF7EE" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
+      <ellipse cx="76" cy="56" rx="15" ry="10" fill="#62C653" />
+      <path d="M86 60 Q90 60 92 56" stroke="#3E8F3A" strokeWidth="1.6" fill="none" />
+      <Eye x={80} y={52} r={3.4} />
+      <Blush x={74} y={61} />
+    </>
+  ),
+  takahe: () => (
+    <>
+      <Shadow rx={30} />
+      <path d="M40 78 l-4 12 M56 78 l4 12" stroke="#E2683C" strokeWidth="4" strokeLinecap="round" />
+      <path d="M22 60 L10 54 L14 66 Z" fill="#FBF7EE" />
+      <ellipse cx="46" cy="60" rx="28" ry="22" fill="#2E5FA8" />
+      <path d="M26 56 q16 -14 32 2 q-15 12 -32 -2 z" fill="#3E8F5A" />
+      <path d="M30 52 q8 -6 18 -4" stroke="#6CC08A" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="64" cy="36" r="16" fill="#2D4E9A" />
+      <path d="M70 22 Q84 22 84 34 L94 42 Q86 48 76 44 Z" fill="#D7262E" />
+      <Eye x={68} y={34} />
+      <Blush x={61} y={44} />
+    </>
+  ),
+  tieke: () => (
+    <Bird
+      body="#1F1F22"
+      head="#232326"
+      wing="#1A1A1C"
+      beak={<path d="M77 36 L92 40 L77 44 Z" fill="#2A2A2A" />}
+      front={
+        <>
+          <path d="M28 52 q14 -10 30 0 q-6 12 -30 6 z" fill="#A0522D" />
+          <ellipse cx="76" cy="48" rx="3" ry="4.4" fill="#F08A24" />
+        </>
+      }
+    />
+  ),
+  hihi: () => (
+    <Bird
+      body="#6B5E3A"
+      belly="#C9BC8E"
+      head="#1E1E1E"
+      wing="#5A4E30"
+      beak={<path d="M78 37 L89 40 L78 43 Z" fill="#2A2A2A" />}
+      front={
+        <>
+          <path d="M42 50 Q50 46 58 52 Q52 56 42 54 Z" fill="#F2C230" />
+          <path d="M70 26 l6 -6 M73 29 l7 -4" stroke="#FBF7EE" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      }
+    />
+  ),
+  kokako: () => (
+    <Bird
+      body="#5E7385"
+      head="#677D90"
+      wing="#4E6272"
+      tail={<path d="M24 62 L2 72 L8 56 Z" fill="#4E6272" />}
+      beak={<path d="M76 35 Q90 38 78 45 Z" fill="#232323" />}
+      front={
+        <>
+          <path d="M60 32 L80 34" stroke="#232323" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="72" cy="50" r="4.4" fill="#3B6FD0" />
+        </>
+      }
+    />
+  ),
+  toroa: () => (
+    <>
+      <path d="M2 82 Q14 76 26 82 T50 82 T74 82 T98 82 V96 H2 Z" fill="#7FD3E0" />
+      <path d="M44 56 Q20 40 2 46 Q18 56 40 64 Z" fill="#3A3A3E" />
+      <path d="M56 56 Q80 40 98 46 Q82 56 60 64 Z" fill="#3A3A3E" />
+      <ellipse cx="50" cy="64" rx="18" ry="12" fill="#FBF7EE" />
+      <path d="M38 70 L32 76 L42 74 Z" fill="#D9D3C2" />
+      <circle cx="62" cy="52" r="11" fill="#FFFFFF" />
+      <path d="M71 50 L88 54 Q90 57 86 58 L71 56 Z" fill="#F2B8A0" />
+      <path d="M63 47 q3 -1 6 1" stroke="#7A7A7A" strokeWidth="1.4" fill="none" />
+      <Eye x={66} y={50} r={2.4} />
+      <Blush x={61} y={57} />
+    </>
+  ),
+  paraoa: () => (
+    <>
+      <path d="M2 80 Q14 74 26 80 T50 80 T74 80 T98 80 V96 H2 Z" fill="#7FD3E0" />
+      <path d="M14 56 L2 44 L6 62 Z M14 56 L4 70" fill="#4A4F5C" />
+      <path d="M12 58 Q20 40 50 38 L86 38 Q96 40 96 52 Q96 64 84 66 L40 68 Q20 68 12 58 Z" fill="#5E6474" />
+      <path d="M86 66 L56 64" stroke="#3F4450" strokeWidth="2" strokeLinecap="round" />
+      <path d="M50 66 Q56 72 50 76 Q46 72 48 66 Z" fill="#4A4F5C" />
+      <path d="M90 34 q2 -8 -2 -12 M90 34 q4 -6 8 -6" stroke="#BFE9F0" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <path d="M40 46 q6 -2 12 0 M56 46 q6 -2 12 0" stroke="#717889" strokeWidth="1.6" fill="none" />
+      <Eye x={78} y={54} r={2.4} />
+      <Blush x={80} y={60} />
+    </>
+  ),
+  kakahi: () => (
+    <>
+      <path d="M2 80 Q14 74 26 80 T50 80 T74 80 T98 80 V96 H2 Z" fill="#7FD3E0" />
+      <path d="M14 58 L2 46 L4 64 Z M14 58 L4 70" fill="#1F1F24" />
+      <path d="M12 58 Q30 36 62 38 Q86 40 94 54 Q86 66 58 68 Q30 70 12 58 Z" fill="#1F1F24" />
+      <path d="M30 62 Q52 72 86 58 Q70 68 48 68 Q36 68 30 62 Z" fill="#F4F4F2" />
+      <path d="M44 38 Q46 14 56 10 Q58 26 58 38 Z" fill="#1F1F24" />
+      <ellipse cx="80" cy="47" rx="6" ry="3" fill="#F4F4F2" />
+      <path d="M38 44 q8 -3 14 2" stroke="#9AA3AB" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <Eye x={82} y={52} r={2.2} />
+      <Blush x={80} y={58} />
+    </>
+  ),
+  tohora: () => (
+    <>
+      <path d="M2 80 Q14 74 26 80 T50 80 T74 80 T98 80 V96 H2 Z" fill="#7FD3E0" />
+      <path d="M14 58 L2 44 L6 62 Z M14 58 L4 70" fill="#2F3238" />
+      <path d="M12 60 Q24 38 54 38 Q82 38 94 54 Q86 68 56 68 Q28 70 12 60 Z" fill="#3A3D44" />
+      <path d="M70 40 Q86 42 94 54" stroke="#2A2C31" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <circle cx="80" cy="40" r="2.4" fill="#E9E2CF" />
+      <circle cx="86" cy="44" r="2" fill="#E9E2CF" />
+      <circle cx="90" cy="49" r="1.6" fill="#E9E2CF" />
+      <path d="M50 66 Q58 74 50 78 Q46 72 46 66 Z" fill="#2F3238" />
+      <path d="M68 34 q-4 -8 -10 -10 M68 34 q4 -8 10 -10" stroke="#BFE9F0" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <Eye x={78} y={56} r={2.2} />
+      <Blush x={76} y={62} />
+    </>
+  ),
+  pupurangi: () => (
+    <>
+      <Shadow rx={34} />
+      <path d="M14 84 Q20 72 40 72 L84 72 Q96 74 94 84 Z" fill="#C9A57A" />
+      <path d="M78 72 Q80 58 84 50 M86 72 Q90 60 94 54" stroke="#C9A57A" strokeWidth="3.4" fill="none" strokeLinecap="round" />
+      <circle cx="84" cy="49" r="3" fill={INK} />
+      <circle cx="94" cy="53" r="3" fill={INK} />
+      <circle cx="44" cy="54" r="26" fill="#6B3A22" />
+      <circle cx="44" cy="54" r="26" fill="none" stroke="#E0A040" strokeWidth="3" strokeDasharray="10 6" />
+      <path d="M44 54 m-16 0 a16 16 0 1 1 16 16 a10 10 0 1 1 -8 -16 a5 5 0 1 1 6 6" stroke="#E0A040" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <Blush x={86} y={64} />
+    </>
+  ),
 };
 
 export function AnimalArt({ id, size = 72, locked = false }: { id: string; size?: number; locked?: boolean }) {

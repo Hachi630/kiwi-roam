@@ -290,6 +290,106 @@
       "name": "Tuatara",
       "fact": "A living fossil from the age of dinosaurs that can live past 100.",
       "hint": "Sanctuaries and predator-free islands."
+    },
+    "riroriro": {
+      "name": "Grey warbler",
+      "fact": "A tiny grey bird with a long, trilling song that you hear far more often than you see it.",
+      "hint": "Bush edges, gardens and scrub. Listen for the trill."
+    },
+    "tauhou": {
+      "name": "Silvereye",
+      "fact": "A small green bird with a bright white ring around each eye. It travels in chatty flocks.",
+      "hint": "Gardens, parks and bush edges, often on fruit or flowers."
+    },
+    "torea": {
+      "name": "Oystercatcher",
+      "fact": "A black or pied shorebird with a long orange-red bill for prying open shellfish.",
+      "hint": "Beaches, estuaries and paddocks near the coast."
+    },
+    "poaka": {
+      "name": "Pied stilt",
+      "fact": "Black and white with the longest pink legs of any NZ bird, wading like it is on stilts.",
+      "hint": "Estuaries, wetlands and shallow lake edges."
+    },
+    "kawau": {
+      "name": "Shag",
+      "fact": "A dark diving bird that often stands with its wings spread out to dry.",
+      "hint": "Harbours, rivers and rocky coasts. Look on posts and rocks."
+    },
+    "tarapunga": {
+      "name": "Red-billed gull",
+      "fact": "The everyday NZ seagull, with a bright red bill and legs. It will happily eye up your chips.",
+      "hint": "Beaches, wharves and coastal towns."
+    },
+    "titipounamu": {
+      "name": "Rifleman",
+      "fact": "NZ's smallest bird, weighing about as much as a 50c coin. It creeps up tree trunks.",
+      "hint": "Beech and mountain forests. Look on mossy trunks."
+    },
+    "kakariki": {
+      "name": "Parakeet",
+      "fact": "A bright green parrot with a red or yellow crown, chattering as it flies through the canopy.",
+      "hint": "Island sanctuaries and some mainland forests."
+    },
+    "tuturiwhatu": {
+      "name": "NZ dotterel",
+      "fact": "A small plover that nests right on the sand. Chicks are tiny speckled balls of fluff.",
+      "hint": "Northern beaches and sandspits. Keep clear of fenced nests."
+    },
+    "karearea": {
+      "name": "NZ falcon",
+      "fact": "A fast, fearless falcon that can dive at around 200 km/h. It even appears on the $20 note.",
+      "hint": "High country, forests and pine plantations."
+    },
+    "mokokakariki": {
+      "name": "Green gecko",
+      "fact": "A bright green gecko that lives in trees and gives birth to live young.",
+      "hint": "Shrubland and forest edges, hard to spot in the leaves."
+    },
+    "takahe": {
+      "name": "Takahē",
+      "fact": "A big, flightless rainbow bird once thought extinct, rediscovered in 1948.",
+      "hint": "Predator-free sanctuaries and a few islands."
+    },
+    "tieke": {
+      "name": "Saddleback",
+      "fact": "A glossy black bird with a chestnut 'saddle' and orange wattles. Loud and bold.",
+      "hint": "Island sanctuaries and fenced reserves."
+    },
+    "hihi": {
+      "name": "Stitchbird",
+      "fact": "A rare honeyeater. Males have a black head and bright yellow shoulders.",
+      "hint": "A handful of island and mainland sanctuaries."
+    },
+    "kokako": {
+      "name": "Kōkako",
+      "fact": "A blue-grey bird with blue wattles and one of the most haunting songs in the forest.",
+      "hint": "North Island forests, best at dawn."
+    },
+    "toroa": {
+      "name": "Albatross",
+      "fact": "Huge seabirds with wings over 3 m across that can glide for hours without flapping.",
+      "hint": "Taiaroa Head near Dunedin, and boat trips off Kaikōura."
+    },
+    "paraoa": {
+      "name": "Sperm whale",
+      "fact": "The largest toothed whale. It dives over 1 km deep to hunt giant squid.",
+      "hint": "Off Kaikōura, where the deep canyon comes close to shore."
+    },
+    "kakahi": {
+      "name": "Orca",
+      "fact": "Black and white whales that sometimes cruise into harbours to hunt stingrays.",
+      "hint": "Harbours and coasts, usually a lucky surprise."
+    },
+    "tohora": {
+      "name": "Southern right whale",
+      "fact": "A slow, gentle whale that is coming back to the mainland after near extinction.",
+      "hint": "Coasts in winter and spring, now and then in city harbours."
+    },
+    "pupurangi": {
+      "name": "Giant land snail",
+      "fact": "A carnivorous snail as big as your palm that eats earthworms like spaghetti.",
+      "hint": "Wet mountain forests in the north-west of the South Island."
     }
   },
   "rarity": {
