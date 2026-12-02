@@ -1,0 +1,16 @@
+{
+  "name": "Kiwi Roam",
+  "short_name": "Kiwi Roam",
+  "description": "Draw a random hike, beach, park, sight or waterfall in New Zealand, then check in and fill your dex.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#BFE6DA",
+  "theme_color": "#BFE6DA",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

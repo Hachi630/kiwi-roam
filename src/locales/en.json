@@ -167,7 +167,8 @@
   },
   "common": {
     "close": "Close",
-    "error": "Something went wrong, please refresh"
+    "error": "Something went wrong, please refresh",
+    "cancel": "Cancel"
   },
   "animals": {
     "tui": {
@@ -580,5 +581,21 @@
     "wikiViews": "{{n}} Wikipedia views a year",
     "highlights": "{{count}} sights inside",
     "guide": "Travel guides love it: {{text}}"
+  },
+  "backup": {
+    "title": "My data",
+    "where": "Check-ins, ratings and notes are kept only in this browser on this device, never uploaded. Export a backup before clearing browser data or changing phones.",
+    "persisted": "✓ Your browser has agreed to keep your records",
+    "notPersisted": "Your browser hasn't agreed to keep your records yet and may clear them when space runs low. We ask after your first check-in or backup; adding the site to your home screen helps too.",
+    "export": "Export backup",
+    "import": "Import backup",
+    "exported": "Exported {{count}} place records to your downloads.",
+    "bad": "That isn't a Kiwi Roam backup file.",
+    "confirm": "Backup from {{date}} with {{total}} place records, {{changed}} of them newer than this device. Importing keeps the newer record for each place, so later check-ins are never overwritten.",
+    "doImport": "Import",
+    "installTitle": "Add to home screen",
+    "installWhy": "Open it like an app, see your dex without signal, and on iPhone stop Safari clearing your records after a quiet week.",
+    "install": "Install",
+    "installIos": "In Safari, tap Share at the bottom, then Add to Home Screen."
   }
 }

@@ -612,3 +612,19 @@ a { color: #276b49; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- backup ---------- */
+.backup { padding: 18px 22px; margin-top: 18px; }
+.backup h2 { margin: 0 0 6px; font-size: 18px; }
+.backup p { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+.backup .backup-state { font-weight: 700; color: #a65d1a; }
+.backup .backup-state.ok { color: var(--primary-lip); }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.backup-confirm { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: #FFF3CF; }
+.backup-confirm p { color: var(--ink); margin: 0; }
+.backup-msg { margin-top: 10px !important; font-weight: 700; }
+.backup-msg.ok { color: var(--primary-lip) !important; }
+.backup-msg.err { color: #c0505c !important; }
+.backup-install { margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--panel-lip); }
+.backup-install h3 { margin: 0 0 4px; font-size: 15px; }
+.backup .backup-ios { color: var(--ink); font-weight: 700; }

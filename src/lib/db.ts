@@ -29,6 +29,36 @@ export async function loadUserPlaces(): Promise<UserPlace[]> {
 
 export async function putUserPlace(up: UserPlace): Promise<void> {
   await (await db()).put('userPlaces', up);
+  void requestPersist();
+}
+
+/** Writes many records in one transaction (backup import). */
+export async function putUserPlaces(ups: UserPlace[]): Promise<void> {
+  const tx = (await db()).transaction('userPlaces', 'readwrite');
+  await Promise.all([...ups.map((u) => tx.store.put(u)), tx.done]);
+}
+
+export async function addDraws(logs: DrawLog[]): Promise<void> {
+  const tx = (await db()).transaction('draws', 'readwrite');
+  await Promise.all([...logs.map((l) => tx.store.add(l)), tx.done]);
+}
+
+export async function loadAllDraws(): Promise<DrawLog[]> {
+  return (await db()).getAll('draws');
+}
+
+let persistAsked = false;
+
+/** Asks the browser not to evict our data when space runs low. Done on the
+ *  first save rather than on load, as some browsers ask the user. */
+export async function requestPersist(): Promise<boolean> {
+  if (persistAsked || typeof navigator === 'undefined' || !navigator.storage?.persist) return false;
+  persistAsked = true;
+  try {
+    return (await navigator.storage.persisted()) || (await navigator.storage.persist());
+  } catch {
+    return false;
+  }
 }
 
 export async function deleteUserPlace(placeId: string): Promise<void> {

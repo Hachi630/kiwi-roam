@@ -111,9 +111,11 @@ export function useApp() {
   return c;
 }
 
-export function toDrawFilters(f: FilterState): DrawFilters {
+/** `hasTiers` is false for place data built before scoring existed: then
+ *  every place counts, rather than none of them being a top pick. */
+export function toDrawFilters(f: FilterState, hasTiers = true): DrawFilters {
   const buckets = { short: [0, 60], half: [60, 240], day: [240, 1440], multi: [1440, Infinity] } as const;
-  const { duration, ...rest } = f;
+  const { duration, ...rest } = hasTiers ? f : { ...f, tier: 'all' as const };
   return duration ? { ...rest, duration: { min: buckets[duration][0], max: buckets[duration][1] } } : rest;
 }
 
@@ -167,11 +169,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [index, user, draws, origin],
   );
 
-  const matchCount = useMemo(() => candidates(toDrawFilters(filters), drawCtx).length, [filters, drawCtx]);
+  const hasTiers = useMemo(() => !!index?.places.some((p) => p.tier), [index]);
+  const matchCount = useMemo(
+    () => candidates(toDrawFilters(filters, hasTiers), drawCtx).length,
+    [filters, hasTiers, drawCtx],
+  );
 
   const drawNext = useCallback(() => {
     if (!index || drawing) return;
-    const f = toDrawFilters(filters);
+    const f = toDrawFilters(filters, hasTiers);
     const result = draw(f, drawCtx);
     if (!result.ok) {
       setCurrent(null);
@@ -192,7 +198,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setRevealId((n) => n + 1);
       say({ key: `kiwi.suggest_${result.place.type}`, params: { name: result.place.name } });
     }, DRAW_ANIM_MS);
-  }, [index, drawing, filters, drawCtx]);
+  }, [index, drawing, filters, hasTiers, drawCtx]);
 
   const select = useCallback((p: PlaceLite | null) => {
     setCurrent(p);

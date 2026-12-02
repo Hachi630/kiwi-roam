@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BackupPanel } from './BackupPanel';
 import { ANIMALS } from '../config/animals';
 import { tierName } from '../lib/achievements';
 import { useApp } from '../state/AppState';
@@ -84,6 +85,7 @@ export function DexPage(props: PageProps) {
       {view === 'places' && <PlacesView {...props} />}
       {view === 'animals' && <AnimalsView />}
       {view === 'badges' && <BadgesView />}
+      <BackupPanel />
     </div>
   );
 }
