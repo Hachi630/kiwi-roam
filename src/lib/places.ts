@@ -51,7 +51,8 @@ export function navUrl(p: { lat: number; lng: number }) {
   return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 }
 
-/** Google Maps search for the place by name, centred on it, so photos and reviews show up. */
-export function mapsUrl(p: { name: string; lat: number; lng: number }) {
-  return `https://www.google.com/maps/search/${encodeURIComponent(p.name)}/@${p.lat},${p.lng},15z`;
+/** Google Maps pin at the place. Searching by name fails for small reserves
+ *  Google doesn't list, so use the coordinates (the official search URL). */
+export function mapsUrl(p: { lat: number; lng: number }) {
+  return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
 }
