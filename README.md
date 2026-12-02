@@ -2,6 +2,8 @@
 
 Random place picker for Aotearoa New Zealand - draw a hike, beach, park, sight or waterfall you haven't been to, then check in, rate it and fill your dex. See `CLAUDE.md` for the full spec.
 
+**Live:** https://kiwi-roam.xingyuan0630.workers.dev
+
 ## Develop
 
 ```bash
@@ -16,7 +18,7 @@ npm test
 ```bash
 python -m venv scripts/.venv
 scripts/.venv/Scripts/pip install -r scripts/requirements.txt   # Windows
-scripts/.venv/Scripts/python scripts/build_places.py            # Auckland + Canterbury
+scripts/.venv/Scripts/python scripts/build_places.py            # all 16 regions
 scripts/.venv/Scripts/python scripts/build_places.py --regions auckland canterbury otago --refresh
 ```
 
